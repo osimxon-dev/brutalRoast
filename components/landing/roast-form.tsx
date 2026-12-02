@@ -1,9 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Flame, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const MESSAGES = [
+  "Opening your site…",
+  "Judging your headline…",
+  "Counting the buzzwords…",
+  "Looking for social proof…",
+  "Sharpening the roast…",
+];
 
 export function RoastForm() {
   const router = useRouter();
@@ -11,10 +19,25 @@ export function RoastForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [msgIndex, setMsgIndex] = useState(0);
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!loading) return;
+    const rot = setInterval(() => setMsgIndex((i) => (i + 1) % MESSAGES.length), 2500);
+    const slowTimer = setTimeout(() => setSlow(true), 12_000);
+    return () => {
+      clearInterval(rot);
+      clearTimeout(slowTimer);
+    };
+  }, [loading]);
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (loading) return;
     setError(null);
+    setMsgIndex(0);
+    setSlow(false);
     setLoading(true);
     try {
       const res = await fetch("/api/roast", {
@@ -55,6 +78,11 @@ export function RoastForm() {
           {loading ? "Roasting…" : "Roast Me 🔥"}
         </Button>
       </div>
+      {loading && (
+        <p role="status" aria-live="polite" className="mt-3 text-sm text-muted-foreground">
+          {slow ? "Still working — good roasts take time…" : MESSAGES[msgIndex]}
+        </p>
+      )}
       {error && (
         <p id="url-error" role="alert" className="mt-3 text-sm text-danger">
           {error}
