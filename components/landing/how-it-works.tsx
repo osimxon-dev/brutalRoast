@@ -17,7 +17,7 @@ export function HowItWorks() {
             >
               <span
                 aria-hidden
-                className="font-display text-7xl font-extrabold text-transparent [-webkit-text-stroke:2px_#f97316] sm:text-8xl"
+                className="font-display text-7xl font-extrabold text-transparent [-webkit-text-stroke:2px_#d4ff3a] sm:text-8xl"
               >
                 0{i + 1}
               </span>

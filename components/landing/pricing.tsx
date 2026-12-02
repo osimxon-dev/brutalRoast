@@ -10,12 +10,12 @@ const PAID = [
   "7 fixes with the exact copy to paste",
 ];
 
-function List({ items }: { items: string[] }) {
+function List({ items, dark = false }: { items: string[]; dark?: boolean }) {
   return (
     <ul className="mt-8 space-y-3">
       {items.map((t) => (
         <li key={t} className="flex gap-3">
-          <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={3} aria-hidden />
+          <Check className={`mt-1 size-4 shrink-0 ${dark ? "text-brand" : "text-ink"}`} strokeWidth={3} aria-hidden />
           <span>{t}</span>
         </li>
       ))}
@@ -35,12 +35,12 @@ export function Pricing() {
             <p className="mt-2 font-display text-6xl font-extrabold">Free</p>
             <List items={FREE} />
           </div>
-          <div className="border-2 border-ink bg-ink p-8 text-paper shadow-[10px_10px_0_0_#f97316] md:col-span-7">
+          <div className="border-2 border-ink bg-ink p-8 text-paper shadow-[10px_10px_0_0_#09090b] md:col-span-7">
             <h3 className="font-display text-xl font-bold">The fix blueprint</h3>
             <p className="mt-2 font-display text-6xl font-extrabold">
               $5 <span className="text-xl font-medium text-paper/60">per roast</span>
             </p>
-            <List items={PAID} />
+            <List items={PAID} dark />
             <div aria-hidden className="mt-8 select-none border-2 border-paper/20 p-4">
               <p className="font-mono text-xs text-paper/50">Rewritten hero · locked until unlocked</p>
               <p className="mt-2 font-display text-xl font-bold blur-sm">Ship the pitch your visitors can repeat</p>

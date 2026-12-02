@@ -16,7 +16,7 @@ export function SiteFooter() {
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="font-display text-2xl font-extrabold tracking-tight">
-            BrutalRoast<span className="text-brand">.ai</span>
+            BrutalRoast<span className="bg-brand px-1 text-ink">.ai</span>
           </Link>
           <p className="mt-4 max-w-sm text-ink/70">
             Honest feedback on your landing page, and the exact copy to fix it.
