@@ -3,7 +3,9 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Flame } from "lucide-react";
+import { Blueprint } from "@/components/roast/blueprint";
 import { reportImageAlt, reportImageSize } from "@/components/roast/opengraph-image";
+import { getRoastCheckoutUrl } from "@/lib/lemonsqueezy";
 import { readRoastResult } from "@/lib/roast-results";
 import { ReportScore, ReportShare } from "./report-actions";
 import { ReportStatus } from "./status";
@@ -141,6 +143,12 @@ export default async function RoastResultPage({ params }: Props) {
           ))}
         </ul>
       </section>
+      <Blueprint
+        key={roast.id}
+        roastId={roast.id}
+        initialSolution={roast.is_paid ? roast.paid_solution : null}
+        checkoutUrl={roast.is_paid ? null : getRoastCheckoutUrl(roast.id)}
+      />
     </main>
   );
 }
