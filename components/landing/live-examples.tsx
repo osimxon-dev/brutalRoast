@@ -23,7 +23,7 @@ export function LiveExamples() {
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
           <h2 id="examples-title" className="text-4xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Sample <em className="font-serif font-normal text-brand-light italic">roasts</em>
+            Sample <span className="font-serif font-normal text-brand-light">roasts</span>
           </h2>
           <p className="mt-3 max-w-lg text-fg2">Illustrations of the tone. Move over the card.</p>
         </Reveal>

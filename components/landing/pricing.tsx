@@ -31,7 +31,7 @@ export function Pricing() {
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
           <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Pay only to <em className="font-serif font-normal text-brand-light italic">fix</em> it
+            Pay only to <span className="font-serif font-normal text-brand-light">fix</span> it
           </h2>
           <p className="mt-3 text-fg2">One payment per roast. No subscription.</p>
         </Reveal>
@@ -41,7 +41,7 @@ export function Pricing() {
             <p className="mt-2 text-6xl font-semibold tracking-tight">Free</p>
             <List items={FREE} />
           </div>
-          <div className="rounded-2xl border border-brand/60 bg-gradient-to-br from-brand/10 to-card2 p-8 shadow-[0_0_60px_-24px_rgb(139_92_246/0.7)] md:col-span-7">
+          <div className="rounded-2xl border border-brand/60 bg-card2 p-8 md:col-span-7">
             <h3 className="text-lg font-semibold">The fix blueprint</h3>
             <p className="mt-2 text-6xl font-semibold tracking-tight">
               $5 <span className="text-xl font-normal text-fg2">per roast</span>

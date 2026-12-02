@@ -99,8 +99,7 @@ export function TerminalDemo() {
 
   return (
     <div ref={rootRef} aria-hidden className="relative">
-      <div className="absolute -inset-6 rounded-[2rem] bg-brand/20 blur-3xl" />
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-card2 shadow-[0_30px_80px_-30px_rgb(139_92_246/0.55)]">
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-card2 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]">
         <div className="flex items-center gap-2 border-b border-line bg-bg2 px-4 py-3">
           <span className="size-2.5 rounded-full bg-fg3/40" />
           <span className="size-2.5 rounded-full bg-fg3/40" />
