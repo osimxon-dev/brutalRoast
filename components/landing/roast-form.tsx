@@ -55,7 +55,7 @@ export function RoastForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="w-full max-w-xl" noValidate>
+    <form onSubmit={onSubmit} className="w-full" noValidate>
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor="url" className="sr-only">
           Sayt manzili
@@ -71,15 +71,15 @@ export function RoastForm() {
           disabled={loading}
           aria-invalid={!!error}
           aria-describedby={error ? "url-error" : undefined}
-          className="h-12 flex-1 rounded-lg border border-border bg-surface px-4 text-base text-foreground placeholder:text-zinc-500 focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60"
+          className="h-14 flex-1 border-2 border-paper bg-paper px-4 text-lg text-ink placeholder:text-ink/40 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
         />
-        <Button type="submit" disabled={loading || !url.trim()} className="h-12 px-6 text-base font-semibold">
+        <Button type="submit" disabled={loading || !url.trim()} className="h-14 border-2 border-paper px-8 text-lg font-bold shadow-[5px_5px_0_0_#f4efe6]">
           {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Flame className="size-4" aria-hidden />}
-          {loading ? "Roasting…" : "Roast Me 🔥"}
+          {loading ? "Roasting" : "Roast it"}
         </Button>
       </div>
       {loading && (
-        <p role="status" aria-live="polite" className="mt-3 text-sm text-muted-foreground">
+        <p role="status" aria-live="polite" className="mt-3 text-sm text-paper/60">
           {slow ? "Still working — good roasts take time…" : MESSAGES[msgIndex]}
         </p>
       )}
