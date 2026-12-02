@@ -25,15 +25,15 @@ export default async function ReportImage({ params }: { params: Promise<{ id: st
           width: "100%",
           height: "100%",
           padding: "58px 74px",
-          border: "10px solid #d4ff3a",
-          background: "#09090b",
-          color: "#fafafa",
+          border: "10px solid #8b5cf6",
+          background: "#0b0b10",
+          color: "#f5f3ff",
         }}
       >
         <div style={{ fontSize: 35, fontWeight: 700 }}>BrutalRoast AI</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-            <span style={{ color: "#d4ff3a", fontSize: 156, lineHeight: 1, fontWeight: 700 }}>
+            <span style={{ color: "#8b5cf6", fontSize: 156, lineHeight: 1, fontWeight: 700 }}>
               {roast.score.toFixed(1)}
             </span>
             <span style={{ color: "#a1a1aa", fontSize: 42 }}>/ 10</span>

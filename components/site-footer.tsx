@@ -12,32 +12,25 @@ const PRODUCT = [
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t-2 border-ink bg-paper text-ink">
+    <footer className="overflow-hidden border-t border-line bg-bg2 text-fg">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Link href="/" className="font-display text-2xl font-extrabold tracking-tight">
-            BrutalRoast<span className="bg-brand px-1 text-ink">.ai</span>
+          <Link href="/" className="text-2xl font-semibold tracking-tight">
+            BrutalRoast<span className="text-brand-light">.ai</span>
           </Link>
-          <p className="mt-4 max-w-sm text-ink/70">
-            Honest feedback on your landing page, and the exact copy to fix it.
-          </p>
-          <Link
-            href="/roast"
-            className={
-              buttonVariants() + " mt-6 h-12 border-2 border-ink px-6 text-base font-bold shadow-[4px_4px_0_0_#09090b]"
-            }
-          >
+          <p className="mt-4 max-w-sm text-fg2">Honest feedback on your landing page, and the exact copy to fix it.</p>
+          <Link href="/roast" className={buttonVariants() + " btn-glow mt-6 h-11 rounded-lg px-5 font-semibold"}>
             Roast my site
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
 
         <nav aria-label="Product">
-          <p className="font-mono text-sm text-ink/60">Product</p>
+          <p className="text-sm text-fg3">Product</p>
           <ul className="mt-4 space-y-3">
             {PRODUCT.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="font-medium underline-offset-4 hover:underline hover:decoration-brand hover:decoration-2">
+                <Link href={l.href} className="text-fg2 transition-colors hover:text-brand-light">
                   {l.label}
                 </Link>
               </li>
@@ -46,8 +39,8 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <p className="font-mono text-sm text-ink/60">Good to know</p>
-          <ul className="mt-4 space-y-3 text-ink/80">
+          <p className="text-sm text-fg3">Good to know</p>
+          <ul className="mt-4 space-y-3 text-fg2">
             <li>Free roast, no signup</li>
             <li>$5 per fix blueprint, one-time</li>
             <li>Public pages only</li>
@@ -57,15 +50,15 @@ export function SiteFooter() {
       </div>
 
       <div aria-hidden className="mx-auto w-full max-w-7xl select-none px-4 sm:px-6">
-        <p className="font-display -mb-[0.1em] text-[17vw] leading-[0.8] font-extrabold tracking-tighter text-ink md:text-[13rem]">
+        <p className="-mb-[0.1em] text-[17vw] leading-[0.8] font-semibold tracking-tighter text-line md:text-[13rem]">
           BrutalRoast
         </p>
       </div>
 
-      <div className="border-t-2 border-ink bg-ink text-paper/70">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-sm sm:flex-row sm:px-6">
+      <div className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-sm text-fg3 sm:flex-row sm:px-6">
           <p>© BrutalRoast AI</p>
-          <p className="font-mono">Made for founders who can take it</p>
+          <p>Made for founders who can take it</p>
         </div>
       </div>
     </footer>

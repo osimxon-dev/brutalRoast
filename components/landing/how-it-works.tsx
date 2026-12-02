@@ -6,23 +6,23 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-16 bg-ink text-paper">
+    <section id="how" className="scroll-mt-16 border-t border-line bg-bg2 text-fg">
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
-        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">How it works</h2>
-        <ol className="mt-12 border-t-2 border-paper/20">
+        <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">How it works</h2>
+        <ol className="mt-12 border-t border-line">
           {STEPS.map((s, i) => (
             <li
               key={s.title}
-              className="grid items-center gap-4 border-b-2 border-paper/20 py-8 md:grid-cols-[10rem_1fr_1fr] md:gap-8"
+              className="group grid items-center gap-4 border-b border-line py-8 md:grid-cols-[10rem_1fr_1fr] md:gap-8"
             >
               <span
                 aria-hidden
-                className="font-display text-7xl font-extrabold text-transparent [-webkit-text-stroke:2px_#d4ff3a] sm:text-8xl"
+                className="text-7xl font-semibold text-transparent transition-colors [-webkit-text-stroke:1.5px_#8b5cf6] group-hover:text-brand/20 sm:text-8xl"
               >
                 0{i + 1}
               </span>
-              <h3 className="font-display text-2xl font-bold sm:text-3xl">{s.title}</h3>
-              <p className="max-w-md text-paper/70">{s.text}</p>
+              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{s.title}</h3>
+              <p className="max-w-md text-fg2">{s.text}</p>
             </li>
           ))}
         </ol>

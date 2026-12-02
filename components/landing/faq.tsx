@@ -9,17 +9,17 @@ const ITEMS = [
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-16 bg-ink text-paper">
+    <section id="faq" className="scroll-mt-16 border-t border-line bg-bg2 text-fg">
       <div className="mx-auto w-full max-w-4xl px-4 py-20 sm:px-6 sm:py-28">
-        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Questions</h2>
-        <div className="mt-10 border-t-2 border-paper/20">
+        <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">Questions</h2>
+        <div className="mt-10 border-t border-line">
           {ITEMS.map((it) => (
-            <details key={it.q} className="group border-b-2 border-paper/20 py-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl font-bold marker:hidden sm:text-2xl">
+            <details key={it.q} className="group border-b border-line py-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-medium marker:hidden sm:text-2xl">
                 {it.q}
-                <Plus className="size-6 shrink-0 text-brand transition-transform group-open:rotate-45" aria-hidden />
+                <Plus className="size-6 shrink-0 text-brand-light transition-transform duration-200 group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="mt-4 max-w-2xl text-paper/70">{it.a}</p>
+              <p className="mt-4 max-w-2xl text-fg2">{it.a}</p>
             </details>
           ))}
         </div>
