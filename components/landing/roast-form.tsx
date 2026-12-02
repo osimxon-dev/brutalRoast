@@ -1,0 +1,65 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Flame, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function RoastForm() {
+  const router = useRouter();
+  const [url, setUrl] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (loading) return;
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/roast", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { id?: string; error?: string };
+      if (!res.ok || !data.id) throw new Error(data.error ?? "Xatolik yuz berdi");
+      router.push(`/roast/${data.id}`);
+    } catch (err) {
+      setError((err as Error).message);
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="w-full max-w-xl" noValidate>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <label htmlFor="url" className="sr-only">
+          Sayt manzili
+        </label>
+        <input
+          id="url"
+          type="text"
+          inputMode="url"
+          autoComplete="url"
+          placeholder="yourstartup.com"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          disabled={loading}
+          aria-invalid={!!error}
+          aria-describedby={error ? "url-error" : undefined}
+          className="h-12 flex-1 rounded-lg border border-border bg-surface px-4 text-base text-foreground placeholder:text-zinc-500 focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60"
+        />
+        <Button type="submit" disabled={loading || !url.trim()} className="h-12 px-6 text-base font-semibold">
+          {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Flame className="size-4" aria-hidden />}
+          {loading ? "Roasting…" : "Roast Me 🔥"}
+        </Button>
+      </div>
+      {error && (
+        <p id="url-error" role="alert" className="mt-3 text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}
