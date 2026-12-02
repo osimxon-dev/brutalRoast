@@ -21,11 +21,11 @@ const EXAMPLES = [
 
 export function LiveExamples() {
   return (
-    <section aria-labelledby="examples-title" className="w-full max-w-5xl">
+    <section id="examples" aria-labelledby="examples-title" className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-20">
       <h2 id="examples-title" className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
         Live Examples
       </h2>
-      <p className="mt-2 text-center text-muted-foreground">Sample roasts. Yours will be worse.</p>
+      <p className="mt-2 text-center text-muted-foreground">Sample roasts for illustration. Yours will be about your page.</p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {EXAMPLES.map((ex) => (
           <li key={ex.site} className="flex flex-col rounded-xl border border-border bg-surface p-5">
