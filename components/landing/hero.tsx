@@ -33,7 +33,7 @@ export function Hero() {
 
           <div className="order-3 lg:pl-4">
             <p className="text-6xl leading-[0.95] font-semibold tracking-[-0.04em] sm:text-7xl 2xl:text-8xl">
-              <ScrambleText text="Fix it." />
+              <ScrambleText text="Fix it." className="font-serif font-normal text-brand-light italic" />
             </p>
             <HoverWords
               text="Get the damage report, then the exact copy to paste in. Your visitors will notice."
@@ -42,7 +42,19 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center gap-4">
+        <div className="relative mt-14 flex flex-col items-center gap-4">
+          <svg
+            aria-hidden
+            viewBox="0 0 120 120"
+            className="pointer-events-none absolute -top-10 left-1/2 hidden size-28 translate-x-[7.5rem] animate-[spin_22s_linear_infinite] text-brand-light sm:block"
+          >
+            <defs>
+              <path id="badge" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" />
+            </defs>
+            <text fill="currentColor" fontSize="10" fontWeight="600">
+              <textPath href="#badge" textLength="270" lengthAdjust="spacing">FREE ROAST • NO SIGNUP • 20 SECONDS •</textPath>
+            </text>
+          </svg>
           <Link href="/roast" className={buttonVariants({ size: "lg" }) + " btn-glow h-14 rounded-xl px-8 text-lg font-semibold"}>
             Roast my site
             <ArrowRight className="size-5" aria-hidden />

@@ -49,9 +49,13 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div aria-hidden className="mx-auto w-full max-w-7xl select-none px-4 sm:px-6">
+      <div aria-hidden className="mx-auto w-full max-w-7xl px-4 select-none sm:px-6">
         <p className="-mb-[0.1em] text-[17vw] leading-[0.8] font-semibold tracking-tighter text-line md:text-[13rem]">
-          BrutalRoast
+          {"BrutalRoast".split("").map((c, i) => (
+            <span key={i} className="inline-block transition-colors duration-300 hover:text-brand">
+              {c}
+            </span>
+          ))}
         </p>
       </div>
 
