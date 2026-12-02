@@ -7,6 +7,8 @@ const PRODUCT = [
   { href: "/#examples", label: "Sample roasts" },
   { href: "/#how", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
+  { href: "/models", label: "AI models" },
+  { href: "/vendors", label: "AI labs" },
   { href: "/#faq", label: "FAQ" },
 ];
 

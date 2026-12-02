@@ -21,7 +21,7 @@ function Mark({ className }: { className: string }) {
 function Note({ children, className }: { children: React.ReactNode; className: string }) {
   return (
     <span
-      className={`absolute z-10 whitespace-nowrap rounded-md bg-brand px-2 py-1 text-[11px] font-semibold text-white shadow-[0_4px_16px_-4px_rgb(139_92_246/0.7)] sm:text-xs ${className}`}
+      className={`absolute z-10 whitespace-nowrap rounded-md bg-brand px-2 py-1 text-[11px] font-semibold text-white sm:text-xs ${className}`}
     >
       {children}
     </span>
@@ -31,7 +31,7 @@ function Note({ children, className }: { children: React.ReactNode; className: s
 /** Illustrative sample of a roast report. Not a real site. */
 export function RoastMock() {
   return (
-    <div className="relative mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-card2 shadow-[0_30px_80px_-30px_rgb(139_92_246/0.5)]">
+    <div className="relative mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-card2 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]">
       <div className="flex items-center gap-2 border-b border-line px-3 py-2.5">
         <span className="size-2.5 rounded-full bg-fg3/50" />
         <span className="size-2.5 rounded-full bg-fg3/50" />

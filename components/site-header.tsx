@@ -15,6 +15,9 @@ export function SiteHeader() {
           <Link href="/#how" className="hidden text-sm text-fg2 transition-colors hover:text-fg sm:block">
             How it works
           </Link>
+          <Link href="/models" className="hidden text-sm text-fg2 transition-colors hover:text-fg sm:block">
+            Models
+          </Link>
           <Link href="/#pricing" className="hidden text-sm text-fg2 transition-colors hover:text-fg sm:block">
             Pricing
           </Link>

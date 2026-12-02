@@ -42,7 +42,7 @@ export function HowItWorks() {
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:h-fit">
           <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            How it <em className="font-serif font-normal text-brand-light italic">works</em>
+            How it <span className="font-serif font-normal text-brand-light">works</span>
           </h2>
           <div aria-hidden className="mt-10 hidden lg:block">
             <p
@@ -75,7 +75,7 @@ export function HowItWorks() {
               <div
                 className={`w-full rounded-2xl border p-8 transition-all duration-500 ${
                   i === active
-                    ? "border-brand/60 bg-card2 shadow-[0_0_60px_-24px_rgb(139_92_246/0.7)]"
+                    ? "border-brand/60 bg-card2"
                     : "border-line bg-bg/40 lg:opacity-40"
                 }`}
               >
