@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assertPublicUrl } from "@/lib/validate-url";
 import { scrapeSite } from "@/lib/microlink";
+import { generateRoast } from "@/lib/gemini";
 import { createServiceClient } from "@/lib/supabase/server";
 
 export const maxDuration = 120;
@@ -29,10 +30,20 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Saytni o'qib bo'lmadi. Keyinroq urinib ko'ring." }, { status: 502 });
   }
 
-  // Bosqich 2 da bu yerga AI chaqiruvi qo'shiladi (scraped.text + screenshot).
+  let ai;
+  try {
+    ai = await generateRoast(url, scraped);
+  } catch (e) {
+    console.error("[roast] AI failed", url, e);
+    return NextResponse.json(
+      { error: "AI roast yarata olmadi. Iltimos, qayta urinib ko'ring." },
+      { status: 500 },
+    );
+  }
+
   const { data, error } = await createServiceClient()
     .from("roasts")
-    .insert({ url, screenshot_url: scraped.screenshotUrl })
+    .insert({ url, screenshot_url: scraped.screenshotUrl, score: ai.score, ai_data: ai })
     .select("id")
     .single();
   if (error || !data) {
