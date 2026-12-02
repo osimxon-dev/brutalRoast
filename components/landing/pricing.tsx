@@ -12,10 +12,10 @@ const PAID = [
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="mt-6 space-y-3 text-sm">
+    <ul className="mt-8 space-y-3">
       {items.map((t) => (
-        <li key={t} className="flex gap-2">
-          <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+        <li key={t} className="flex gap-3">
+          <Check className="mt-1 size-4 shrink-0 text-brand" strokeWidth={3} aria-hidden />
           <span>{t}</span>
         </li>
       ))}
@@ -25,26 +25,37 @@ function List({ items }: { items: string[] }) {
 
 export function Pricing() {
   return (
-    <section id="pricing" className="mx-auto w-full max-w-4xl scroll-mt-20 px-4 py-20">
-      <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">Simple pricing</h2>
-      <p className="mt-2 text-center text-muted-foreground">Pay once per roast. No subscription.</p>
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-border bg-surface p-6">
-          <h3 className="font-semibold">Roast</h3>
-          <p className="mt-2 text-4xl font-bold">Free</p>
-          <List items={FREE} />
+    <section id="pricing" className="scroll-mt-16 bg-paper text-ink">
+      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Pay only to fix it</h2>
+        <p className="mt-3 text-ink/70">One payment per roast. No subscription.</p>
+        <div className="mt-12 grid gap-8 md:grid-cols-12">
+          <div className="self-start border-2 border-ink bg-paper p-8 md:col-span-5">
+            <h3 className="font-display text-xl font-bold">The roast</h3>
+            <p className="mt-2 font-display text-6xl font-extrabold">Free</p>
+            <List items={FREE} />
+          </div>
+          <div className="border-2 border-ink bg-ink p-8 text-paper shadow-[10px_10px_0_0_#f97316] md:col-span-7">
+            <h3 className="font-display text-xl font-bold">The fix blueprint</h3>
+            <p className="mt-2 font-display text-6xl font-extrabold">
+              $5 <span className="text-xl font-medium text-paper/60">per roast</span>
+            </p>
+            <List items={PAID} />
+            <div aria-hidden className="mt-8 select-none border-2 border-paper/20 p-4">
+              <p className="font-mono text-xs text-paper/50">Rewritten hero · locked until unlocked</p>
+              <p className="mt-2 font-display text-xl font-bold blur-sm">Ship the pitch your visitors can repeat</p>
+              <p className="mt-1 text-sm text-paper/70 blur-sm">One sentence on who it is for and what changes for them.</p>
+            </div>
+          </div>
         </div>
-        <div className="rounded-xl border border-brand bg-surface p-6">
-          <h3 className="font-semibold">Fix Blueprint</h3>
-          <p className="mt-2 text-4xl font-bold">
-            $5 <span className="text-base font-normal text-muted-foreground">per roast</span>
-          </p>
-          <List items={PAID} />
-        </div>
-      </div>
-      <div className="mt-8 flex justify-center">
-        <Link href="/roast" className={buttonVariants({ size: "lg" }) + " h-12 px-7 text-base font-semibold"}>
-          Start with a free roast
+        <Link
+          href="/roast"
+          className={
+            buttonVariants({ size: "lg" }) +
+            " mt-12 h-14 border-2 border-ink px-8 text-lg font-bold shadow-[5px_5px_0_0_#09090b]"
+          }
+        >
+          Start with the free roast
         </Link>
       </div>
     </section>

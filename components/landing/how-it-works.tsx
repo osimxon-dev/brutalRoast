@@ -1,27 +1,32 @@
-import { Link2, ScanSearch, Wrench } from "lucide-react";
-
 const STEPS = [
-  { icon: Link2, title: "Paste your URL", text: "Any public landing page. No signup, no code to install." },
-  { icon: ScanSearch, title: "We read it like a visitor", text: "The AI looks at a real screenshot and your page copy, then scores it." },
-  { icon: Wrench, title: "Get the fixes", text: "Three free hits right away. Unlock the full blueprint with rewritten copy for $5." },
+  { title: "Paste your URL", text: "Any public landing page. No signup, nothing to install." },
+  { title: "We read it like a stranger", text: "The AI looks at a real screenshot and your page copy, then scores it out of 10." },
+  { title: "Fix what it found", text: "Three problems free, right away. The full blueprint with rewritten copy is $5." },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-20">
-      <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">How it works</h2>
-      <ol className="mt-10 grid gap-4 md:grid-cols-3">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="rounded-xl border border-border bg-surface p-6">
-            <div className="flex items-center gap-3">
-              <s.icon className="size-5 text-brand" aria-hidden />
-              <span className="font-mono text-sm text-muted-foreground">0{i + 1}</span>
-            </div>
-            <h3 className="mt-4 font-semibold">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-          </li>
-        ))}
-      </ol>
+    <section id="how" className="scroll-mt-16 bg-ink text-paper">
+      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">How it works</h2>
+        <ol className="mt-12 border-t-2 border-paper/20">
+          {STEPS.map((s, i) => (
+            <li
+              key={s.title}
+              className="grid items-center gap-4 border-b-2 border-paper/20 py-8 md:grid-cols-[10rem_1fr_1fr] md:gap-8"
+            >
+              <span
+                aria-hidden
+                className="font-display text-7xl font-extrabold text-transparent [-webkit-text-stroke:2px_#f97316] sm:text-8xl"
+              >
+                0{i + 1}
+              </span>
+              <h3 className="font-display text-2xl font-bold sm:text-3xl">{s.title}</h3>
+              <p className="max-w-md text-paper/70">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
