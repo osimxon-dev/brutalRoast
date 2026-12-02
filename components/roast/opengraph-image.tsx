@@ -1,17 +1,10 @@
 import { ImageResponse } from "next/og";
-import { readRoastResult } from "@/lib/roast-results";
+import type { RoastPublic } from "@/lib/types";
 
-export const alt = "BrutalRoast AI report score";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const reportImageAlt = "BrutalRoast AI report score";
+export const reportImageSize = { width: 1200, height: 630 };
 
-export default async function ReportImage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const result = await readRoastResult(id).catch(() => null);
-  if (!result) return new Response("Report unavailable.", { status: 503 });
-  if (result.status !== "ready") return new Response("Report not found.", { status: 404 });
-
-  const { roast } = result;
+export function createReportImage(roast: Pick<RoastPublic, "url" | "score_label" | "score">) {
   const host = new URL(roast.url).host.slice(0, 80);
   const label = roast.score_label.slice(0, 70);
 
@@ -43,6 +36,6 @@ export default async function ReportImage({ params }: { params: Promise<{ id: st
         <div style={{ fontSize: 29, color: "#a1a1aa" }}>{host}</div>
       </div>
     ),
-    size,
+    reportImageSize,
   );
 }

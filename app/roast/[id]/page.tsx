@@ -1,14 +1,24 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Flame } from "lucide-react";
+import { Blueprint } from "@/components/roast/blueprint";
+import { reportImageAlt, reportImageSize } from "@/components/roast/opengraph-image";
+import { getRoastCheckoutUrl } from "@/lib/lemonsqueezy";
 import { readRoastResult } from "@/lib/roast-results";
 import { ReportScore, ReportShare } from "./report-actions";
 import { ReportStatus } from "./status";
 
 type Props = Pick<PageProps<"/roast/[id]">, "params">;
+
+// Let crawlers receive a 404 before streaming a missing report.
+export const instant = false;
+
+const unavailableMetadata: Metadata = {
+  title: "Report unavailable | BrutalRoast AI",
+  robots: { index: false },
+};
 
 async function reportUrl(id: string) {
   const path = "/roast/" + id;
@@ -27,46 +37,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const result = await readRoastResult(id);
     if (result.status === "missing") {
-      return { title: "Roast not found | BrutalRoast AI", robots: { index: false } };
+      return { ...unavailableMetadata, title: "Roast not found | BrutalRoast AI" };
     }
-    if (result.status === "incomplete") {
-      return { title: "Report unavailable | BrutalRoast AI", robots: { index: false } };
-    }
+    if (result.status === "incomplete") return unavailableMetadata;
 
     const { roast } = result;
     const url = await reportUrl(roast.id);
     const image = new URL(url.pathname + "/opengraph-image", url);
     const title = roast.score.toFixed(1) + "/10 · " + roast.score_label + " | BrutalRoast AI";
     const description = roast.savage_summary;
+    const previewImage = { url: image, ...reportImageSize, alt: reportImageAlt };
 
     return {
       metadataBase: new URL(url.origin),
       title,
       description,
       alternates: { canonical: url },
-      openGraph: { title, description, url, type: "website", siteName: "BrutalRoast AI" },
+      openGraph: {
+        title,
+        description,
+        url,
+        type: "website",
+        siteName: "BrutalRoast AI",
+        images: [previewImage],
+      },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };
   } catch {
-    return { title: "Report unavailable | BrutalRoast AI", robots: { index: false } };
+    return unavailableMetadata;
   }
 }
 
-export default function RoastResultPage({ params }: Props) {
-  return (
-    <Suspense
-      fallback={
-        <main className="mx-auto w-full max-w-5xl px-5 py-16">
-          <p role="status" className="text-muted-foreground">Loading roast report…</p>
-        </main>
-      }
-    >
-      <Report params={params} />
-    </Suspense>
-  );
-}
-
-async function Report({ params }: Props) {
+export default async function RoastResultPage({ params }: Props) {
   const { id } = await params;
   const result = await readRoastResult(id).catch(() => null);
 
@@ -141,6 +143,12 @@ async function Report({ params }: Props) {
           ))}
         </ul>
       </section>
+      <Blueprint
+        key={roast.id}
+        roastId={roast.id}
+        initialSolution={roast.is_paid ? roast.paid_solution : null}
+        checkoutUrl={roast.is_paid ? null : getRoastCheckoutUrl(roast.id)}
+      />
     </main>
   );
 }
