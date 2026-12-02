@@ -6,6 +6,11 @@
 
 @theme {
   --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-rev: marquee-rev 46s linear infinite;
+  @keyframes marquee-rev {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -26,6 +31,7 @@
   --color-danger: #ef4444;
   --color-surface: #191722;
   --font-display: var(--font-geist-sans);
+  --font-serif: var(--font-instrument);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
@@ -71,7 +77,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }
