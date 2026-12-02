@@ -3,8 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const POINTS = 1700;
-const PAPER = "244,239,230";
-const LIME = "212,255,58";
+const BASE = "245,243,255";
+const LIT = "167,139,250";
+const ACCENT = "139,92,246";
 
 type P = { x: number; y: number; z: number; accent: boolean };
 
@@ -89,7 +90,7 @@ export function PixelSphere({ className }: { className?: string }) {
         py = Math.round(py / cell) * cell;
         const size = Math.max(2, Math.round(cell * (0.45 + 0.55 * depth)));
         const alpha = 0.16 + 0.84 * depth;
-        ctx.fillStyle = `rgba(${lit || p.accent ? LIME : PAPER},${alpha.toFixed(2)})`;
+        ctx.fillStyle = `rgba(${lit ? LIT : p.accent ? ACCENT : BASE},${alpha.toFixed(2)})`;
         ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
     }

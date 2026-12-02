@@ -71,15 +71,15 @@ export function RoastForm() {
           disabled={loading}
           aria-invalid={!!error}
           aria-describedby={error ? "url-error" : undefined}
-          className="h-14 flex-1 border-2 border-paper bg-paper px-4 text-lg text-ink placeholder:text-ink/40 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
+          className="h-14 flex-1 rounded-xl border border-line bg-card2 px-4 text-lg text-fg placeholder:text-fg3 transition-shadow focus-visible:border-brand focus-visible:shadow-[0_0_0_4px_rgb(139_92_246/0.25)] focus-visible:outline-none disabled:opacity-60"
         />
-        <Button type="submit" disabled={loading || !url.trim()} className="h-14 border-2 border-paper px-8 text-lg font-bold shadow-[5px_5px_0_0_#f4efe6]">
+        <Button type="submit" disabled={loading || !url.trim()} className="btn-glow h-14 rounded-xl px-8 text-lg font-semibold">
           {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Flame className="size-4" aria-hidden />}
           {loading ? "Roasting" : "Roast it"}
         </Button>
       </div>
       {loading && (
-        <p role="status" aria-live="polite" className="mt-3 text-sm text-paper/60">
+        <p role="status" aria-live="polite" className="mt-3 text-sm text-fg2">
           {slow ? "Still working — good roasts take time…" : MESSAGES[msgIndex]}
         </p>
       )}
