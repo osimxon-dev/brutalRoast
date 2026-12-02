@@ -3,8 +3,8 @@ import { buttonVariants } from "@/components/ui/button";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-paper/15 bg-ink/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-30 bg-ink px-3 pt-3 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between rounded-2xl border-2 border-paper/25 bg-ink/90 px-4 backdrop-blur sm:px-6">
         <Link href="/" className="font-display text-xl font-extrabold tracking-tight text-paper">
           BrutalRoast<span className="text-brand">.ai</span>
         </Link>

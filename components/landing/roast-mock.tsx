@@ -9,7 +9,7 @@ function Mark({ className }: { className: string }) {
     >
       <path
         d="M6 52C4 22 30 6 58 6c30 0 40 18 36 40-4 24-30 46-58 46C14 92 8 74 6 52Z"
-        stroke="#f97316"
+        stroke="#ef4444"
         strokeWidth="3.5"
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
@@ -31,7 +31,7 @@ function Note({ children, className }: { children: React.ReactNode; className: s
 /** Illustrative sample of a roast report. Not a real site. */
 export function RoastMock() {
   return (
-    <div className="relative mx-auto w-full max-w-lg rotate-2 border-2 border-ink bg-paper text-ink shadow-[10px_10px_0_0_#f97316]">
+    <div className="relative mx-auto w-full max-w-lg rotate-1 border-2 border-ink bg-paper text-ink shadow-[10px_10px_0_0_#09090b]">
       <div className="flex items-center gap-2 border-b-2 border-ink px-3 py-2">
         <span className="size-2.5 rounded-full border-2 border-ink" />
         <span className="size-2.5 rounded-full border-2 border-ink" />
