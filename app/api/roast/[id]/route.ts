@@ -1,0 +1,30 @@
+import { NextResponse } from "next/server";
+import { readRoastResult } from "@/lib/roast-results";
+
+const headers = { "Cache-Control": "private, no-store" };
+
+export async function GET(_request: Request, context: RouteContext<"/api/roast/[id]">) {
+  const { id } = await context.params;
+
+  try {
+    const result = await readRoastResult(id);
+
+    if (result.status === "ready") {
+      return NextResponse.json(result.roast, { headers });
+    }
+
+    if (result.status === "incomplete") {
+      return NextResponse.json(
+        { error: "This roast has no report yet." },
+        { status: 409, headers },
+      );
+    }
+
+    return NextResponse.json({ error: "Roast not found." }, { status: 404, headers });
+  } catch {
+    return NextResponse.json(
+      { error: "Unable to load this roast right now." },
+      { status: 503, headers },
+    );
+  }
+}
