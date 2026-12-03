@@ -23,12 +23,12 @@ export const readRoastResult = cache(async (id: string): Promise<RoastResult> =>
 
   const { data, error } = await createServiceClient()
     .from("roasts")
-    .select("id,url,screenshot_url,ai_data,is_paid")
+    .select("id,url,screenshot_url,ai_data,is_paid,flagged")
     .eq("id", id)
     .maybeSingle();
 
   if (error) throw new Error("Could not read roast result.", { cause: error });
-  if (!data) return { status: "missing" };
+  if (!data || data.flagged === true) return { status: "missing" };
   if (data.ai_data === null) return { status: "incomplete" };
 
   const isPaid = data.is_paid === true;

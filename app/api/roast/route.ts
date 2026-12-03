@@ -4,6 +4,8 @@ import { assertPublicUrl } from "@/lib/validate-url";
 import { scrapeSite } from "@/lib/microlink";
 import { generateRoast } from "@/lib/gemini";
 import { createServiceClient } from "@/lib/supabase/server";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { isFlagged } from "@/lib/moderation";
 
 export const maxDuration = 120;
 
@@ -20,6 +22,36 @@ export async function POST(req: Request) {
     url = await assertPublicUrl(body.data.url);
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+  }
+
+  const db = createServiceClient();
+
+  // 24 soatlik kesh: shu URL uchun tayyor roast bo'lsa, AI chaqirilmaydi.
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const { data: cached, error: cacheError } = await db
+    .from("roasts")
+    .select("id")
+    .eq("url", url)
+    .eq("flagged", false)
+    .not("ai_data", "is", null)
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (cacheError) console.error("[roast] cache lookup failed", cacheError);
+  if (cached) return NextResponse.json({ id: cached.id, cached: true });
+
+  try {
+    const limit = await checkRateLimit(getClientIp(req));
+    if (!limit.ok) {
+      return NextResponse.json(
+        { error: "Juda ko'p so'rov. Keyinroq urinib ko'ring." },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
+      );
+    }
+  } catch (e) {
+    console.error("[roast] rate limit failed", e);
+    return NextResponse.json({ error: "Xizmat vaqtincha ishlamayapti" }, { status: 503 });
   }
 
   let scraped;
@@ -41,9 +73,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const { data, error } = await createServiceClient()
+  const flagged = isFlagged(ai);
+  if (flagged) console.warn("[roast] moderation flagged", url);
+
+  const { data, error } = await db
     .from("roasts")
-    .insert({ url, screenshot_url: scraped.screenshotUrl, score: ai.score, ai_data: ai })
+    .insert({ url, screenshot_url: scraped.screenshotUrl, score: ai.score, ai_data: ai, flagged })
     .select("id")
     .single();
   if (error || !data) {
