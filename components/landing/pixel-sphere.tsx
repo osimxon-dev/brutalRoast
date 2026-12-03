@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const POINTS = 1700;
-const BASE = "245,243,255";
-const LIT = "167,139,250";
-const ACCENT = "139,92,246";
+const BASE = "242,241,238";
+const LIT = "255,255,255";
+const ACCENT = "217,65,63";
 
 type P = { x: number; y: number; z: number; accent: boolean };
 

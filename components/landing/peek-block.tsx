@@ -37,7 +37,7 @@ export function PeekBlock() {
       <div className="absolute inset-0 p-4 [clip-path:circle(90px_at_var(--mx,-300px)_var(--my,-300px))]">
         {copy}
       </div>
-      <p className="mt-3 text-xs text-brand-light">Move your cursor to peek</p>
+      <p className="mt-3 text-xs text-fg3">Move your cursor to peek</p>
     </div>
   );
 }

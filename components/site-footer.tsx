@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link href="/" className="text-2xl font-semibold tracking-tight">
-            BrutalRoast<span className="text-brand-light">.ai</span>
+            BrutalRoast<span className="text-fg3">.ai</span>
           </Link>
           <p className="mt-4 max-w-sm text-fg2">Honest feedback on your landing page, and the exact copy to fix it.</p>
           <Link href="/roast" className={buttonVariants() + " mt-6 h-11 rounded-lg px-5 font-semibold"}>
@@ -32,7 +32,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-3">
             {PRODUCT.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-fg2 transition-colors hover:text-brand-light">
+                <Link href={l.href} className="text-fg2 transition-colors hover:text-fg">
                   {l.label}
                 </Link>
               </li>
@@ -54,7 +54,7 @@ export function SiteFooter() {
       <div aria-hidden className="mx-auto w-full max-w-7xl px-4 select-none sm:px-6">
         <p className="-mb-[0.1em] text-[17vw] leading-[0.8] font-semibold tracking-tighter text-line md:text-[13rem]">
           {"BrutalRoast".split("").map((c, i) => (
-            <span key={i} className="inline-block transition-colors duration-300 hover:text-brand">
+            <span key={i} className="inline-block">
               {c}
             </span>
           ))}

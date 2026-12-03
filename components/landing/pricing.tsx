@@ -17,7 +17,7 @@ function List({ items }: { items: string[] }) {
     <ul className="mt-8 space-y-3 text-fg2">
       {items.map((t) => (
         <li key={t} className="flex gap-3">
-          <Check className="mt-1 size-4 shrink-0 text-brand-light" strokeWidth={2.5} aria-hidden />
+          <Check className="mt-1 size-4 shrink-0 text-fg2" strokeWidth={2.5} aria-hidden />
           <span>{t}</span>
         </li>
       ))}
@@ -30,8 +30,8 @@ export function Pricing() {
     <section id="pricing" className="scroll-mt-16 bg-bg text-fg">
       <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Pay only to <span className="font-serif font-normal text-brand-light">fix</span> it
+          <h2 className="text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
+            Pay only to fix it
           </h2>
           <p className="mt-3 text-fg2">One payment per roast. No subscription.</p>
         </Reveal>
@@ -41,7 +41,7 @@ export function Pricing() {
             <p className="mt-2 text-6xl font-semibold tracking-tight">Free</p>
             <List items={FREE} />
           </div>
-          <div className="rounded-2xl border border-brand/60 bg-card2 p-8 md:col-span-7">
+          <div className="rounded-2xl border border-fg3/40 bg-card2 p-8 md:col-span-7">
             <h3 className="text-lg font-semibold">The fix blueprint</h3>
             <p className="mt-2 text-6xl font-semibold tracking-tight">
               $5 <span className="text-xl font-normal text-fg2">per roast</span>

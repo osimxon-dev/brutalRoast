@@ -10,8 +10,8 @@ export function ModelsTeaser() {
     <section id="models" className="scroll-mt-16 border-t border-line bg-bg text-fg">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <Reveal>
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] sm:text-7xl">
-            Which <span className="font-serif font-normal text-brand-light">model</span> reads your page
+          <h2 className="text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
+            Which model reads your page
           </h2>
           <p className="mt-6 max-w-md text-lg text-fg2">
             Today {live.name} writes every roast. We track {MODELS.length} models from {VENDORS.length} labs, so you
@@ -31,7 +31,7 @@ export function ModelsTeaser() {
                 <li key={v.id}>
                   <Link
                     href={`/vendors/${v.id}`}
-                    className="group flex items-center justify-between gap-6 py-4 transition-colors hover:text-brand-light"
+                    className="group flex items-center justify-between gap-6 py-4 transition-colors hover:text-fg"
                   >
                     <span className="text-xl font-medium tracking-tight">{v.name}</span>
                     <span className="truncate text-sm text-fg3">{list.map((m) => m.name).join(" · ")}</span>

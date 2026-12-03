@@ -9,7 +9,7 @@ function Mark({ className }: { className: string }) {
     >
       <path
         d="M6 52C4 22 30 6 58 6c30 0 40 18 36 40-4 24-30 46-58 46C14 92 8 74 6 52Z"
-        stroke="#ef4444"
+        stroke="#d9413f"
         strokeWidth="3"
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
