@@ -16,12 +16,12 @@ const SCRIPT: Line[] = [
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function LineView({ line, caret }: { line: Line; caret: boolean }) {
-  const cursor = caret ? <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-brand-light" /> : null;
+  const cursor = caret ? <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-fg2" /> : null;
   switch (line.kind) {
     case "cmd":
       return (
         <p className="text-fg">
-          <span className="text-brand-light">$ </span>
+          <span className="text-fg3">$ </span>
           {line.text}
           {cursor}
         </p>
@@ -43,7 +43,7 @@ function LineView({ line, caret }: { line: Line; caret: boolean }) {
       );
     case "score":
       return (
-        <p className="mt-3 text-lg font-semibold text-brand-light">
+        <p className="mt-3 text-lg font-medium text-fg">
           {line.text}
           {cursor}
         </p>
@@ -113,7 +113,7 @@ export function TerminalDemo() {
         </div>
         <div className="flex items-center justify-between border-t border-line bg-bg2 px-5 py-3 text-xs text-fg3">
           <span>Sample output</span>
-          <span className="rounded-full border border-brand/40 px-2 py-0.5 text-brand-light">your page is next</span>
+          <span className="font-mono text-fg2">your page is next</span>
         </div>
       </div>
     </div>

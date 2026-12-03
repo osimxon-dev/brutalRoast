@@ -7,43 +7,35 @@ import { ScrambleText, HoverWords } from "@/components/landing/scramble-text";
 export function Hero() {
   return (
     <section className="bg-bg text-fg">
-      <div className="mx-auto w-full max-w-7xl px-4 pt-10 pb-20 sm:px-6 lg:pt-14">
-        <h1 className="sr-only">BrutalRoast AI: a brutally honest AI roast of your landing page</h1>
-
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(360px,520px)_1fr] lg:gap-6">
-          <div className="order-2 lg:order-none lg:pr-4">
-            <p className="text-6xl leading-[0.95] font-semibold tracking-[-0.04em] sm:text-7xl 2xl:text-8xl">
-              <ScrambleText text="Roast it." />
-            </p>
-            <HoverWords
-              text="Paste a URL. An AI reads your page like a stranger would and scores it."
-              className="mt-5 max-w-sm text-lg text-fg2"
-            />
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-16 lg:pt-10">
+        <div>
+          <h1 className="sr-only">BrutalRoast AI: a brutally honest AI roast of your landing page</h1>
+          <p className="text-6xl leading-[0.95] font-semibold tracking-[-0.04em] sm:text-7xl 2xl:text-8xl">
+            <ScrambleText text="Roast it" />
+            <br />
+            <ScrambleText text="Fix it" className="text-fg2" />
+          </p>
+          <HoverWords
+            text="Paste a URL. An AI reads your page like a stranger would, scores it, then gives you the exact copy to fix it."
+            className="mt-6 max-w-md text-lg text-fg2"
+          />
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="/roast" className={buttonVariants({ size: "lg" }) + " h-12 rounded-xl px-6 font-semibold"}>
+              Roast my site
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link href="/#examples" className="text-sm text-fg2 transition-colors hover:text-fg">
+              See a sample roast
+            </Link>
           </div>
-
-          <div className="order-1 mx-auto w-full max-w-[520px] lg:order-none">
-            <div className="aspect-square rounded-full border border-line">
-              <PixelSphere className="size-full cursor-crosshair rounded-full" />
-            </div>
-          </div>
-
-          <div className="order-3 lg:pl-4">
-            <p className="text-6xl leading-[0.95] font-semibold tracking-[-0.04em] sm:text-7xl 2xl:text-8xl">
-              <ScrambleText text="Fix it." className="font-serif font-normal text-brand-light" />
-            </p>
-            <HoverWords
-              text="Get the damage report, then the exact copy to paste in. Your visitors will notice."
-              className="mt-5 max-w-sm text-lg text-fg2"
-            />
-          </div>
+          <p className="mt-4 text-sm text-fg3">Free roast, no signup</p>
         </div>
 
-        <div className="relative mt-14 flex flex-col items-center gap-4">
-          <Link href="/roast" className={buttonVariants({ size: "lg" }) + " btn-glow h-14 rounded-xl px-8 text-lg font-semibold"}>
-            Roast my site
-            <ArrowRight className="size-5" aria-hidden />
-          </Link>
-          <p className="text-sm text-fg3">Free roast · No signup · Drag over the sphere</p>
+        <div className="mx-auto w-full max-w-[540px]">
+          <div className="aspect-square">
+            <PixelSphere className="size-full cursor-crosshair" />
+          </div>
+          <p className="mt-3 text-center font-mono text-xs text-fg3">Move over the sphere</p>
         </div>
       </div>
     </section>

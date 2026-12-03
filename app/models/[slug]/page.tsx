@@ -98,7 +98,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
                   </div>
                 ))}
               </dl>
-              <Link href="/roast" className={buttonVariants({ size: "lg" }) + " btn-glow mt-8 h-12 rounded-xl px-6 font-semibold"}>
+              <Link href="/roast" className={buttonVariants({ size: "lg" }) + " mt-8 h-12 rounded-xl px-6 font-semibold"}>
                 Roast my site
                 <ArrowRight className="size-4" aria-hidden />
               </Link>

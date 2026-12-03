@@ -3,10 +3,10 @@ import { buttonVariants } from "@/components/ui/button";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between rounded-2xl border border-line bg-bg2/80 px-4 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="text-lg font-semibold tracking-tight text-fg">
-          BrutalRoast<span className="text-brand-light">.ai</span>
+          BrutalRoast<span className="text-fg3">.ai</span>
         </Link>
         <nav aria-label="Asosiy" className="flex items-center gap-2 sm:gap-6">
           <Link href="/#examples" className="hidden text-sm text-fg2 transition-colors hover:text-fg sm:block">
@@ -21,7 +21,7 @@ export function SiteHeader() {
           <Link href="/#pricing" className="hidden text-sm text-fg2 transition-colors hover:text-fg sm:block">
             Pricing
           </Link>
-          <Link href="/roast" className={buttonVariants() + " btn-glow h-9 rounded-lg px-4 font-semibold"}>
+          <Link href="/roast" className={buttonVariants() + " h-9 rounded-lg px-4 font-semibold"}>
             Roast my site
           </Link>
         </nav>

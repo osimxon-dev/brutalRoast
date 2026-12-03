@@ -1,3 +1,5 @@
+import { X } from "lucide-react";
+
 const ITEMS = [
   "Vague headline",
   "No social proof",
@@ -9,40 +11,18 @@ const ITEMS = [
   "Mobile is an afterthought",
 ];
 
-function Band({ reverse = false, tone }: { reverse?: boolean; tone: "violet" | "dark" }) {
-  const row = [...ITEMS, ...ITEMS];
-  return (
-    <div
-      className={`absolute left-[-10%] flex w-[120%] overflow-hidden py-3 ${
-        tone === "violet"
-          ? "top-[34%] -rotate-2 bg-gradient-to-r from-brand-deep to-brand text-white"
-          : "top-[44%] rotate-2 border-y border-line bg-card2 text-fg2"
-      }`}
-    >
-      <div className={`flex w-max ${reverse ? "animate-marquee-rev" : "animate-marquee"}`}>
-        {[0, 1].map((k) => (
-          <div key={k} className="flex shrink-0">
-            {row.map((t, i) => (
-              <span
-                key={`${k}-${i}`}
-                className="flex items-center text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl"
-              >
-                {t}
-                <span className="mx-6 text-base opacity-70">✕</span>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/** The problems the roast looks for, as one quiet row. */
 export function Ticker() {
   return (
-    <div aria-hidden className="relative h-44 overflow-hidden bg-bg sm:h-52">
-      <Band tone="dark" reverse />
-      <Band tone="violet" />
+    <div className="border-y border-line bg-bg">
+      <ul className="mx-auto flex w-full max-w-7xl flex-wrap gap-x-8 gap-y-3 px-4 py-6 sm:px-6">
+        {ITEMS.map((t) => (
+          <li key={t} className="flex items-center gap-2 text-fg2">
+            <X className="size-4 text-brand" aria-hidden />
+            {t}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

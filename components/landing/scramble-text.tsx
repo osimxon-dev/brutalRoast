@@ -42,7 +42,7 @@ export function ScrambleText({ text, className }: { text: string; className?: st
   return (
     <span
       onPointerEnter={run}
-      className={`inline-block cursor-default whitespace-nowrap transition-colors ${active ? "text-brand-light" : ""} ${className ?? ""}`}
+      className={`inline-block cursor-default whitespace-nowrap transition-colors ${active ? "text-fg2" : ""} ${className ?? ""}`}
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden>{out}</span>
@@ -57,7 +57,7 @@ export function HoverWords({ text, className }: { text: string; className?: stri
       {text.split(" ").map((w, i) => (
         <span
           key={i}
-          className="mr-[0.25em] inline-block rounded-sm px-0.5 transition-colors duration-150 hover:bg-brand/20 hover:text-fg"
+          className="mr-[0.25em] inline-block rounded-sm px-0.5 transition-colors duration-150 hover:bg-fg/10 hover:text-fg"
         >
           {w}
         </span>
