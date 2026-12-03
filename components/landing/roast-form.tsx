@@ -77,7 +77,7 @@ export function RoastForm() {
           aria-describedby={error ? "url-error" : undefined}
           className="h-14 flex-1 rounded-xl border border-line bg-card2 px-4 text-lg text-fg placeholder:text-fg3 transition-shadow focus-visible:border-brand focus-visible:shadow-[0_0_0_4px_rgb(139_92_246/0.25)] focus-visible:outline-none disabled:opacity-60"
         />
-        <Button type="submit" disabled={loading} className="btn-glow h-14 rounded-xl px-8 text-lg font-semibold">
+        <Button type="submit" disabled={loading} className="h-14 rounded-xl px-8 text-lg font-semibold">
           {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Flame className="size-4" aria-hidden />}
           {loading ? "Roasting" : "Roast it"}
         </Button>

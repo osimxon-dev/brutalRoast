@@ -14,8 +14,6 @@ export function Tilt({ children, className = "" }: { children: React.ReactNode; 
     const py = (e.clientY - r.top) / r.height;
     el.style.setProperty("--ry", `${((px - 0.5) * 14).toFixed(2)}deg`);
     el.style.setProperty("--rx", `${((0.5 - py) * 12).toFixed(2)}deg`);
-    el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
   }
   function onLeave() {
     const el = ref.current;
@@ -34,10 +32,6 @@ export function Tilt({ children, className = "" }: { children: React.ReactNode; 
         className="relative transition-transform duration-200 ease-out will-change-transform"
       >
         {children}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(320px_circle_at_var(--mx,50%)_var(--my,0%),rgb(245_243_255/0.1),transparent_60%)]"
-        />
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ export function PeekBlock() {
       className="relative mt-8 cursor-crosshair overflow-hidden rounded-xl border border-line bg-bg/60 p-4 select-none"
     >
       <div className="blur-md">{copy}</div>
-      <div className="absolute inset-0 p-4 [mask-image:radial-gradient(90px_circle_at_var(--mx,-300px)_var(--my,-300px),black,transparent)]">
+      <div className="absolute inset-0 p-4 [clip-path:circle(90px_at_var(--mx,-300px)_var(--my,-300px))]">
         {copy}
       </div>
       <p className="mt-3 text-xs text-brand-light">Move your cursor to peek</p>

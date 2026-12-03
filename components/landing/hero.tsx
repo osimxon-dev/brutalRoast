@@ -39,7 +39,7 @@ export function Hero() {
         </div>
 
         <div className="relative mt-14 flex flex-col items-center gap-4">
-          <Link href="/roast" className={buttonVariants({ size: "lg" }) + " btn-glow h-14 rounded-xl px-8 text-lg font-semibold"}>
+          <Link href="/roast" className={buttonVariants({ size: "lg" }) + " h-14 rounded-xl px-8 text-lg font-semibold"}>
             Roast my site
             <ArrowRight className="size-5" aria-hidden />
           </Link>

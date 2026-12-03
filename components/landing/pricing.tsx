@@ -50,7 +50,7 @@ export function Pricing() {
             <PeekBlock />
           </div>
         </div>
-        <Link href="/roast" className={buttonVariants({ size: "lg" }) + " btn-glow mt-12 h-14 rounded-xl px-8 text-lg font-semibold"}>
+        <Link href="/roast" className={buttonVariants({ size: "lg" }) + " mt-12 h-14 rounded-xl px-8 text-lg font-semibold"}>
           Start with the free roast
         </Link>
       </div>
