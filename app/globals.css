@@ -90,7 +90,7 @@
   --popover: #12111a;
   --popover-foreground: #f5f3ff;
   --primary: #8b5cf6;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #0b0b10;
   --secondary: #12111a;
   --secondary-foreground: #f5f3ff;
   --muted: #191722;
@@ -126,25 +126,5 @@
   }
   html {
     @apply font-sans;
-  }
-}
-
-/* Primary action: deep-to-electric violet with a restrained glow */
-@utility btn-glow {
-  background-image: linear-gradient(180deg, #8b5cf6, #6d28d9);
-  color: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px rgb(167 139 250 / 0.4),
-    0 6px 20px -10px rgb(139 92 246 / 0.5);
-  transition:
-    box-shadow 0.25s ease,
-    transform 0.25s ease,
-    filter 0.25s ease;
-  &:hover {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 0 0 1px rgb(196 181 253 / 0.55),
-      0 8px 24px -10px rgb(139 92 246 / 0.6);
   }
 }

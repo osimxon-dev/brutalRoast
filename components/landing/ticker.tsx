@@ -15,7 +15,7 @@ function Band({ reverse = false, tone }: { reverse?: boolean; tone: "violet" | "
     <div
       className={`absolute left-[-10%] flex w-[120%] overflow-hidden py-3 ${
         tone === "violet"
-          ? "top-[34%] -rotate-2 bg-gradient-to-r from-brand-deep to-brand text-white"
+          ? "top-[34%] -rotate-2 bg-brand text-bg"
           : "top-[44%] rotate-2 border-y border-line bg-card2 text-fg2"
       }`}
     >

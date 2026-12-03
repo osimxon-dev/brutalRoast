@@ -47,7 +47,7 @@ export function HowItWorks() {
           <div aria-hidden className="mt-10 hidden lg:block">
             <p
               key={active}
-              className="animate-in fade-in slide-in-from-bottom-6 text-[12rem] leading-none font-semibold tracking-tighter text-transparent duration-500 [-webkit-text-stroke:1.5px_#8b5cf6]"
+              className="animate-in fade-in slide-in-from-bottom-6 text-[12rem] leading-none font-semibold tracking-tighter text-brand duration-500"
             >
               0{active + 1}
             </p>

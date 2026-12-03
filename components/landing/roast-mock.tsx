@@ -21,7 +21,7 @@ function Mark({ className }: { className: string }) {
 function Note({ children, className }: { children: React.ReactNode; className: string }) {
   return (
     <span
-      className={`absolute z-10 whitespace-nowrap rounded-md bg-brand px-2 py-1 text-[11px] font-semibold text-white sm:text-xs ${className}`}
+      className={`absolute z-10 whitespace-nowrap rounded-md bg-brand px-2 py-1 text-[11px] font-semibold text-bg sm:text-xs ${className}`}
     >
       {children}
     </span>

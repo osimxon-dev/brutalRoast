@@ -21,7 +21,7 @@ export function SiteFooter() {
             BrutalRoast<span className="text-brand-light">.ai</span>
           </Link>
           <p className="mt-4 max-w-sm text-fg2">Honest feedback on your landing page, and the exact copy to fix it.</p>
-          <Link href="/roast" className={buttonVariants() + " btn-glow mt-6 h-11 rounded-lg px-5 font-semibold"}>
+          <Link href="/roast" className={buttonVariants() + " mt-6 h-11 rounded-lg px-5 font-semibold"}>
             Roast my site
             <ArrowRight className="size-4" aria-hidden />
           </Link>

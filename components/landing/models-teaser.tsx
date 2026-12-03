@@ -17,7 +17,7 @@ export function ModelsTeaser() {
             Today {live.name} writes every roast. We track {MODELS.length} models from {VENDORS.length} labs, so you
             can see which ones read screenshots and which only read text.
           </p>
-          <Link href="/models" className={buttonVariants({ size: "lg" }) + " btn-glow mt-8 h-12 rounded-xl px-6 font-semibold"}>
+          <Link href="/models" className={buttonVariants({ size: "lg" }) + " mt-8 h-12 rounded-xl px-6 font-semibold"}>
             Browse all models
             <ArrowRight className="size-4" aria-hidden />
           </Link>
