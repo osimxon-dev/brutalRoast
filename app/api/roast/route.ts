@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assertPublicUrl } from "@/lib/validate-url";
@@ -12,6 +13,7 @@ export const maxDuration = 120;
 const bodySchema = z.object({ url: z.string() });
 
 export async function POST(req: Request) {
+  const requestId = randomUUID();
   const body = bodySchema.safeParse(await req.json().catch(() => null));
   if (!body.success) {
     return NextResponse.json({ error: "URL kerak" }, { status: 400 });
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
 
   let scraped;
   try {
-    scraped = await scrapeSite(url);
+    scraped = await scrapeSite(url, { requestId });
   } catch (e) {
     console.error("[roast] scrape failed", url, e);
     return NextResponse.json({ error: "Saytni o'qib bo'lmadi. Keyinroq urinib ko'ring." }, { status: 502 });
@@ -64,7 +66,7 @@ export async function POST(req: Request) {
 
   let ai;
   try {
-    ai = await generateRoast(url, scraped);
+    ai = await generateRoast(url, scraped, { requestId });
   } catch (e) {
     console.error("[roast] AI failed", url, e);
     return NextResponse.json(

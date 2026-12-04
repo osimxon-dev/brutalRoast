@@ -1,4 +1,5 @@
 import "server-only";
+import { logMetric } from "@/lib/metric";
 
 export type ScrapeResult = {
   screenshotUrl: string | null;
@@ -9,7 +10,36 @@ export type ScrapeResult = {
 
 const MAX_TEXT = 8000;
 
-export async function scrapeSite(url: string): Promise<ScrapeResult> {
+class MicrolinkError extends Error {
+  constructor(
+    message: string,
+    readonly status: string | number,
+  ) {
+    super(message);
+  }
+}
+
+export async function scrapeSite(url: string, ctx: { requestId?: string } = {}): Promise<ScrapeResult> {
+  const started = Date.now();
+  let status: string | number = "ok";
+  try {
+    return await fetchSite(url);
+  } catch (e) {
+    if (e instanceof MicrolinkError) status = e.status;
+    else status = e instanceof Error && e.name === "TimeoutError" ? "timeout" : "error";
+    throw e;
+  } finally {
+    logMetric({
+      service: "microlink",
+      op: "scrape",
+      status,
+      durationMs: Date.now() - started,
+      request_id: ctx.requestId,
+    });
+  }
+}
+
+async function fetchSite(url: string): Promise<ScrapeResult> {
   const params = new URLSearchParams({
     url,
     screenshot: "true",
@@ -25,7 +55,7 @@ export async function scrapeSite(url: string): Promise<ScrapeResult> {
     headers,
     signal: AbortSignal.timeout(30_000),
   });
-  if (!res.ok) throw new Error(`Microlink xatosi: ${res.status}`);
+  if (!res.ok) throw new MicrolinkError(`Microlink xatosi: ${res.status}`, res.status);
   const json = (await res.json()) as {
     status: string;
     data?: {
@@ -35,7 +65,9 @@ export async function scrapeSite(url: string): Promise<ScrapeResult> {
       text?: { text?: string } | string | null;
     };
   };
-  if (json.status !== "success" || !json.data) throw new Error("Saytni o'qib bo'lmadi");
+  if (json.status !== "success" || !json.data) {
+    throw new MicrolinkError("Saytni o'qib bo'lmadi", `microlink:${json.status}`);
+  }
 
   const raw = json.data.text;
   const text = (typeof raw === "string" ? raw : raw?.text ?? "").replace(/\s+/g, " ").trim();
