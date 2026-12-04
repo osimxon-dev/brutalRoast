@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assertPublicUrl } from "@/lib/validate-url";
@@ -6,12 +7,14 @@ import { generateRoast } from "@/lib/gemini";
 import { createServiceClient } from "@/lib/supabase/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { isFlagged } from "@/lib/moderation";
+import { persistRoast } from "@/lib/persist-roast";
 
 export const maxDuration = 120;
 
 const bodySchema = z.object({ url: z.string() });
 
 export async function POST(req: Request) {
+  const requestId = randomUUID();
   const body = bodySchema.safeParse(await req.json().catch(() => null));
   if (!body.success) {
     return NextResponse.json({ error: "URL kerak" }, { status: 400 });
@@ -76,14 +79,15 @@ export async function POST(req: Request) {
   const flagged = isFlagged(ai);
   if (flagged) console.warn("[roast] moderation flagged", url);
 
-  const { data, error } = await db
-    .from("roasts")
-    .insert({ url, screenshot_url: scraped.screenshotUrl, score: ai.score, ai_data: ai, flagged })
-    .select("id")
-    .single();
-  if (error || !data) {
-    console.error("[roast] insert failed", error);
-    return NextResponse.json({ error: "Saqlashda xato" }, { status: 500 });
+  // id oldindan beriladi: qayta urinishda dublikat yozuv bo'lmasligi uchun.
+  const id = randomUUID();
+  const saved = await persistRoast(
+    db,
+    { id, url, screenshot_url: scraped.screenshotUrl, score: ai.score, ai_data: ai, flagged },
+    requestId,
+  );
+  if (!saved.ok) {
+    return NextResponse.json({ error: "Saqlashda xato", request_id: requestId }, { status: 500 });
   }
-  return NextResponse.json({ id: data.id });
+  return NextResponse.json({ id });
 }
