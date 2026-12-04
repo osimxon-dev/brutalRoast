@@ -4,6 +4,7 @@ import { ROAST_SYSTEM_INSTRUCTION } from "@/lib/prompts/roast-system";
 import { roastAIDataSchema } from "@/lib/schemas";
 import type { RoastAIData } from "@/lib/types";
 import type { ScrapeResult } from "@/lib/microlink";
+import { logMetric } from "@/lib/metric";
 
 const MODEL = "gemini-2.5-flash";
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -47,7 +48,11 @@ function fence(value: string | null | undefined, max: number): string {
   return (value ?? "-").replace(/<\/?site_data>/gi, "").slice(0, max) || "-";
 }
 
-export async function generateRoast(url: string, site: ScrapeResult): Promise<RoastAIData> {
+export async function generateRoast(
+  url: string,
+  site: ScrapeResult,
+  ctx: { requestId?: string } = {},
+): Promise<RoastAIData> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new RoastGenerationError("GEMINI_API_KEY o'rnatilmagan");
   const ai = new GoogleGenAI({ apiKey });
@@ -65,27 +70,59 @@ export async function generateRoast(url: string, site: ScrapeResult): Promise<Ro
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     // Tarmoq/API xatosi retry qilinmaydi: darhol yuqoriga chiqadi.
-    const response = await ai.models.generateContent({
-      model: MODEL,
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: prompt }, ...(image ? [{ inlineData: image }] : [])],
+    const started = Date.now();
+    let response;
+    try {
+      response = await ai.models.generateContent({
+        model: MODEL,
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: prompt }, ...(image ? [{ inlineData: image }] : [])],
+          },
+        ],
+        config: {
+          systemInstruction: ROAST_SYSTEM_INSTRUCTION + INJECTION_GUARD,
+          responseMimeType: "application/json",
+          temperature: 0.7,
+          safetySettings: SAFETY_SETTINGS,
         },
-      ],
-      config: {
-        systemInstruction: ROAST_SYSTEM_INSTRUCTION + INJECTION_GUARD,
-        responseMimeType: "application/json",
-        temperature: 0.7,
-        safetySettings: SAFETY_SETTINGS,
-      },
-    });
+      });
+    } catch (e) {
+      logMetric({
+        service: "gemini",
+        op: "generate",
+        status: "error",
+        attempt: attempt + 1,
+        durationMs: Date.now() - started,
+        request_id: ctx.requestId,
+      });
+      throw e;
+    }
     // Faqat JSON/zod validatsiya xatosida qayta urinamiz.
     try {
       const parsed = roastAIDataSchema.parse(extractJson(response.text ?? ""));
+      logMetric({
+        service: "gemini",
+        op: "generate",
+        status: "ok",
+        valid: true,
+        attempt: attempt + 1,
+        durationMs: Date.now() - started,
+        request_id: ctx.requestId,
+      });
       return { ...parsed, score: Math.round(parsed.score * 10) / 10 };
     } catch (e) {
       lastError = e;
+      logMetric({
+        service: "gemini",
+        op: "generate",
+        status: "ok",
+        valid: false,
+        attempt: attempt + 1,
+        durationMs: Date.now() - started,
+        request_id: ctx.requestId,
+      });
       console.error(`[gemini] invalid output, attempt ${attempt + 1}`, e);
     }
   }

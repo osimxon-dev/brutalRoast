@@ -59,7 +59,7 @@ export async function POST(req: Request) {
 
   let scraped;
   try {
-    scraped = await scrapeSite(url);
+    scraped = await scrapeSite(url, { requestId });
   } catch (e) {
     console.error("[roast] scrape failed", url, e);
     return NextResponse.json({ error: "Saytni o'qib bo'lmadi. Keyinroq urinib ko'ring." }, { status: 502 });
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
 
   let ai;
   try {
-    ai = await generateRoast(url, scraped);
+    ai = await generateRoast(url, scraped, { requestId });
   } catch (e) {
     console.error("[roast] AI failed", url, e);
     return NextResponse.json(
