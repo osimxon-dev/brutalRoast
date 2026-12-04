@@ -1,20 +1,25 @@
-import type { Metadata } from "next";
-import { AuthForm } from "@/components/auth/auth-form";
-
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { AuthForm } from "@/components/auth/auth-form";
+import { authErrorText } from "@/lib/auth-messages";
+import { getCurrentUser } from "@/lib/supabase/auth-server";
 
 export const metadata: Metadata = {
   title: "Sign up | BrutalRoast AI",
   robots: { index: false },
 };
 
-async function SignupContent({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+type SearchParams = Promise<{ error?: string }>;
+
+async function SignupContent({ searchParams }: { searchParams: SearchParams }) {
+  if (await getCurrentUser()) redirect("/roast");
   const { error } = await searchParams;
-  return <AuthForm mode="signup" error={error} />;
+  return <AuthForm mode="signup" error={authErrorText(error)} />;
 }
 
-// searchParams Suspense ichida o'qiladi (cacheComponents talabi).
-export default function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+// searchParams va cookie Suspense ichida o'qiladi (cacheComponents talabi).
+export default function SignupPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <Suspense fallback={null}>
       <SignupContent searchParams={searchParams} />

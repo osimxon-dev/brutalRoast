@@ -1,5 +1,5 @@
 import "server-only";
-import { logMetric } from "@/lib/metric";
+import { logMetric, metricIds, type CallContext } from "@/lib/metric";
 
 export type ScrapeResult = {
   screenshotUrl: string | null;
@@ -19,7 +19,7 @@ class MicrolinkError extends Error {
   }
 }
 
-export async function scrapeSite(url: string, ctx: { requestId?: string } = {}): Promise<ScrapeResult> {
+export async function scrapeSite(url: string, ctx: CallContext = {}): Promise<ScrapeResult> {
   const started = Date.now();
   let status: string | number = "ok";
   try {
@@ -34,7 +34,7 @@ export async function scrapeSite(url: string, ctx: { requestId?: string } = {}):
       op: "scrape",
       status,
       durationMs: Date.now() - started,
-      request_id: ctx.requestId,
+      ...metricIds(ctx),
     });
   }
 }

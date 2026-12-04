@@ -14,9 +14,12 @@ export function getClientIp(req: Request): string {
 
 export type RateLimitResult = { ok: true } | { ok: false; retryAfter: number };
 
-/** Soatiga 5, kuniga 20 so'rov. Xato bo'lsa throw qiladi (chaqiruvchi 503 qaytaradi). */
-export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
-  const hashed = createHash("sha256").update(ip).digest("hex").slice(0, 32);
+/**
+ * Har bir kalit uchun soatiga 5, kuniga 20 so'rov. Kalit: `user:<id>` yoki `ip:<manzil>`.
+ * Kalit hash qilinadi (IP DB'da ochiq saqlanmaydi). Xato bo'lsa throw qiladi (chaqiruvchi 503 qaytaradi).
+ */
+export async function checkRateLimit(key: string): Promise<RateLimitResult> {
+  const hashed = createHash("sha256").update(key).digest("hex").slice(0, 32);
   const db = createServiceClient();
   for (const limit of LIMITS) {
     const { data, error } = await db.rpc("rate_limit_hit", {

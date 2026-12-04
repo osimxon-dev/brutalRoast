@@ -1,67 +1,95 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createAuthClient } from "@/lib/supabase/auth-server";
+import { fromSupabaseError, type AuthErrorCode, type AuthNoticeCode } from "@/lib/auth-messages";
 
-const credentials = z.object({
-  email: z.email("Email noto'g'ri"),
-  password: z.string().min(8, "Parol kamida 8 belgi bo'lsin"),
+const signUpInput = z.object({
+  email: z.email(),
+  password: z.string().min(8),
 });
 
-function appUrl() {
+// Login'da parol uzunligini tekshirmaymiz: noto'g'ri parol baribir Supabase'da rad etiladi.
+const signInInput = z.object({
+  email: z.email(),
+  password: z.string().min(1),
+});
+
+type AuthPath = "/login" | "/signup";
+
+function fail(path: AuthPath, code: AuthErrorCode): never {
+  redirect(`${path}?error=${code}`);
+}
+
+function notice(path: AuthPath, code: AuthNoticeCode): never {
+  redirect(`${path}?message=${code}`);
+}
+
+/**
+ * Callback manzili uchun saytning haqiqiy origin'i (so'rovdan).
+ * NEXT_PUBLIC_APP_URL faqat zaxira: lokal ishlaganda production domenga qaytib ketmaslik uchun.
+ * Server Action'larda Next.js Origin va Host mosligini o'zi tekshiradi (CSRF himoyasi).
+ */
+async function siteOrigin(): Promise<string> {
+  const h = await headers();
+  const origin = h.get("origin");
+  if (origin) return origin;
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (host) return `${h.get("x-forwarded-proto") ?? "http"}://${host}`;
   return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 }
 
-function back(path: "/login" | "/signup", message: string): never {
-  redirect(`${path}?error=${encodeURIComponent(message)}`);
+function readCredentials(formData: FormData) {
+  return { email: formData.get("email"), password: formData.get("password") };
 }
 
 export async function signUp(formData: FormData) {
-  const parsed = credentials.safeParse({
-    email: formData.get("email"),
-    password: formData.get("password"),
-  });
-  if (!parsed.success) back("/signup", parsed.error.issues[0].message);
+  const parsed = signUpInput.safeParse(readCredentials(formData));
+  if (!parsed.success) fail("/signup", "invalid_input");
 
   const supabase = await createAuthClient();
-  const { error } = await supabase.auth.signUp({
+  if (!supabase) fail("/signup", "unavailable");
+
+  const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { emailRedirectTo: `${appUrl()}/auth/callback` },
+    options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
   });
-  if (error) back("/signup", error.message);
-  redirect("/login?message=" + encodeURIComponent("Email'ingizga tasdiqlash havolasi yuborildi."));
+  if (error) fail("/signup", fromSupabaseError(error.code, "signup_failed"));
+
+  // Supabase'da "Confirm email" o'chiq bo'lsa, sessiya darhol beriladi.
+  if (data.session) redirect("/roast");
+  notice("/login", "check_email");
 }
 
 export async function signIn(formData: FormData) {
-  const parsed = credentials.safeParse({
-    email: formData.get("email"),
-    password: formData.get("password"),
-  });
-  if (!parsed.success) back("/login", parsed.error.issues[0].message);
+  const parsed = signInInput.safeParse(readCredentials(formData));
+  if (!parsed.success) fail("/login", "invalid_input");
 
   const supabase = await createAuthClient();
-  const { error } = await supabase.auth.signInWithPassword({
-    email: parsed.data.email,
-    password: parsed.data.password,
-  });
-  if (error) back("/login", "Email yoki parol noto'g'ri");
+  if (!supabase) fail("/login", "unavailable");
+
+  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) fail("/login", fromSupabaseError(error.code, "invalid_credentials"));
   redirect("/roast");
 }
 
 export async function signInWithGoogle() {
   const supabase = await createAuthClient();
+  if (!supabase) fail("/login", "unavailable");
+
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: `${appUrl()}/auth/callback` },
+    options: { redirectTo: `${await siteOrigin()}/auth/callback` },
   });
-  if (error || !data.url) back("/login", "Google bilan kirib bo'lmadi");
+  if (error || !data.url) fail("/login", "google_failed");
   redirect(data.url);
 }
 
 export async function signOut() {
   const supabase = await createAuthClient();
-  await supabase.auth.signOut();
+  if (supabase) await supabase.auth.signOut();
   redirect("/");
 }
