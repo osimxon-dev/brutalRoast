@@ -12,6 +12,8 @@ export const AUTH_ERRORS = {
   google_failed: "Google sign-in failed. Please try again.",
   link_invalid: "This link has expired or is invalid. Please sign in again.",
   signup_failed: "Could not create your account. Please try again.",
+  email_invalid: "Supabase rejected this email address. Use a real email address.",
+  signup_disabled: "Sign-up is currently disabled.",
   unavailable: "Sign-in is temporarily unavailable. Please try again later.",
 } as const;
 
@@ -46,6 +48,10 @@ export function fromSupabaseError(code: string | undefined, fallback: AuthErrorC
     case "over_request_rate_limit":
     case "over_email_send_rate_limit":
       return "rate_limited";
+    case "email_address_invalid":
+      return "email_invalid";
+    case "signup_disabled":
+      return "signup_disabled";
     default:
       return fallback;
   }
