@@ -44,6 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical: url },
+      // Natija shaxsiy: qidiruvga chiqmasin (sitemap'da ham yo'q).
+      robots: { index: false },
       openGraph: { title, description, url, type: "website", siteName: "BrutalRoast AI" },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };
