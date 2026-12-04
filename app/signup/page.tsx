@@ -2,8 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth/auth-form";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { authErrorText } from "@/lib/auth-messages";
 import { getCurrentUser } from "@/lib/supabase/auth-server";
 
@@ -23,14 +21,8 @@ async function SignupContent({ searchParams }: { searchParams: SearchParams }) {
 // searchParams va cookie Suspense ichida o'qiladi (cacheComponents talabi).
 export default function SignupPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <>
-      <SiteHeader />
-      <main className="flex flex-1 flex-col bg-bg text-fg">
-        <Suspense fallback={null}>
-          <SignupContent searchParams={searchParams} />
-        </Suspense>
-      </main>
-      <SiteFooter />
-    </>
+    <Suspense fallback={null}>
+      <SignupContent searchParams={searchParams} />
+    </Suspense>
   );
 }

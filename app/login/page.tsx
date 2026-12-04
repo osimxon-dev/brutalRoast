@@ -2,8 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth/auth-form";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { authErrorText, authNoticeText } from "@/lib/auth-messages";
 import { getCurrentUser } from "@/lib/supabase/auth-server";
 
@@ -20,17 +18,11 @@ async function LoginContent({ searchParams }: { searchParams: SearchParams }) {
   return <AuthForm mode="login" error={authErrorText(error)} message={authNoticeText(message)} />;
 }
 
-// searchParams va cookie Suspense ichida o'qiladi (cacheComponents talabi).
+// searchParams va cookie Suspense ichida o'qiladi (cacheComponents talabi), shuning uchun build'da prerender bo'lmaydi.
 export default function LoginPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <>
-      <SiteHeader />
-      <main className="flex flex-1 flex-col bg-bg text-fg">
-        <Suspense fallback={null}>
-          <LoginContent searchParams={searchParams} />
-        </Suspense>
-      </main>
-      <SiteFooter />
-    </>
+    <Suspense fallback={null}>
+      <LoginContent searchParams={searchParams} />
+    </Suspense>
   );
 }
