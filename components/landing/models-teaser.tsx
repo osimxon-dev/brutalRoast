@@ -8,7 +8,7 @@ export function ModelsTeaser() {
   const live = liveModel();
   return (
     <section id="models" className="scroll-mt-16 border-t border-line bg-bg text-fg">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <Reveal>
           <h2 className="text-4xl font-medium tracking-[-0.03em] sm:text-6xl">
             Which model reads your page
