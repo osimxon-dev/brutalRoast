@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createAuthClient } from "@/lib/supabase/auth-server";
+import { createAuthClient, getPublishableKey } from "@/lib/supabase/auth-server";
 import { fromSupabaseError, type AuthErrorCode, type AuthNoticeCode } from "@/lib/auth-messages";
 
 const signUpInput = z.object({
@@ -90,7 +90,12 @@ export async function signInWithGoogle() {
     options: { redirectTo: `${await siteOrigin()}/auth/callback` },
   });
   if (error || !data.url) fail("/login", "google_failed");
-  redirect(data.url);
+
+  // Supabase /auth/v1/authorize brauzerdan ochiladi va apikey so'raydi (URL parametri sifatida).
+  const target = new URL(data.url);
+  const key = getPublishableKey();
+  if (key) target.searchParams.set("apikey", key);
+  redirect(target.toString());
 }
 
 export async function signOut() {
