@@ -18,6 +18,11 @@ function config(): { url: string; key: string } | null {
   return { url, key };
 }
 
+/** Publishable kalit (ochiq, NEXT_PUBLIC_). OAuth manzilida apikey parametri sifatida ishlatiladi. */
+export function getPublishableKey(): string | null {
+  return process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || null;
+}
+
 /** Env sozlanmagan bo'lsa null qaytaradi (xato tashlamaydi): sayt ishlayveradi, auth o'chiq bo'ladi. */
 export async function createAuthClient() {
   const cfg = config();
