@@ -26,6 +26,7 @@ function fakeDb(results: Record<string, Result[] | (() => Promise<Result>)>) {
 
 const row: RoastRow = {
   id: "11111111-1111-4111-8111-111111111111",
+  user_id: "22222222-2222-4222-8222-222222222222",
   url: "https://example.com/",
   screenshot_url: null,
   score: 4.2,

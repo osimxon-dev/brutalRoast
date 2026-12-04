@@ -2,9 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowUpRight, Flame } from "lucide-react";
 import { readRoastResult } from "@/lib/roast-results";
+import { getCurrentUser } from "@/lib/supabase/auth-server";
 import { ReportScore, ReportShare } from "./report-actions";
 import { ReportStatus } from "./status";
 
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
 
   try {
-    const result = await readRoastResult(id);
+    const user = await getCurrentUser();
+    const result = await readRoastResult(id, user?.id ?? null);
     if (result.status === "missing") {
       return { title: "Roast not found | BrutalRoast AI", robots: { index: false } };
     }
@@ -70,7 +72,11 @@ export default function RoastResultPage({ params }: Props) {
 
 async function Report({ params }: Props) {
   const { id } = await params;
-  const result = await readRoastResult(id).catch(() => null);
+  const user = await getCurrentUser();
+  // Natija faqat egasiga: login qilmagan foydalanuvchi avval kirishi kerak.
+  if (!user) redirect(`/login?message=${encodeURIComponent("Natijani ko'rish uchun tizimga kiring.")}`);
+
+  const result = await readRoastResult(id, user.id).catch(() => null);
 
   if (!result) {
     return (

@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 const LINKS = [
   { href: "/models", label: "Models" },
   { href: "/#pricing", label: "Pricing" },
+  { href: "/login", label: "Sign in" },
 ];
 
 const linkClass = "text-sm text-fg2 transition-colors hover:text-fg";

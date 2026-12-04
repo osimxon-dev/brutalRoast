@@ -102,7 +102,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
                 Roast my site
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
-              <p className="mt-3 text-sm text-fg3">Free, no signup, public pages only.</p>
+              <p className="mt-3 text-sm text-fg3">Free to browse, public pages only.</p>
             </aside>
           </div>
 

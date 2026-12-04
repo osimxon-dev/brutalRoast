@@ -8,6 +8,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { isFlagged } from "@/lib/moderation";
 import { persistRoast } from "@/lib/persist-roast";
+import { getCurrentUser } from "@/lib/supabase/auth-server";
 
 export const maxDuration = 120;
 
@@ -15,6 +16,12 @@ const bodySchema = z.object({ url: z.string() });
 
 export async function POST(req: Request) {
   const requestId = randomUUID();
+  // Sign up majburiy: login qilmagan so'rov roast yarata olmaydi.
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json({ error: "Roast yaratish uchun tizimga kiring." }, { status: 401 });
+  }
+
   const body = bodySchema.safeParse(await req.json().catch(() => null));
   if (!body.success) {
     return NextResponse.json({ error: "URL kerak" }, { status: 400 });
@@ -29,11 +36,13 @@ export async function POST(req: Request) {
 
   const db = createServiceClient();
 
-  // 24 soatlik kesh: shu URL uchun tayyor roast bo'lsa, AI chaqirilmaydi.
+  // 24 soatlik kesh: shu foydalanuvchining shu URL bo'yicha tayyor roast'i bo'lsa, AI chaqirilmaydi.
+  // Kesh foydalanuvchi bo'yicha: boshqa odamning roast'i ko'rinmasligi kerak.
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { data: cached, error: cacheError } = await db
     .from("roasts")
     .select("id")
+    .eq("user_id", user.id)
     .eq("url", url)
     .eq("flagged", false)
     .not("ai_data", "is", null)
@@ -83,7 +92,15 @@ export async function POST(req: Request) {
   const id = randomUUID();
   const saved = await persistRoast(
     db,
-    { id, url, screenshot_url: scraped.screenshotUrl, score: ai.score, ai_data: ai, flagged },
+    {
+      id,
+      user_id: user.id,
+      url,
+      screenshot_url: scraped.screenshotUrl,
+      score: ai.score,
+      ai_data: ai,
+      flagged,
+    },
     requestId,
   );
   if (!saved.ok) {

@@ -28,7 +28,7 @@ export function Hero() {
               See a sample roast
             </Link>
           </div>
-          <p className="mt-4 text-sm text-fg3">Free roast, no signup</p>
+          <p className="mt-4 text-sm text-fg3">Sign up free. Get your roast in under a minute.</p>
         </div>
 
         <div className="mx-auto w-full max-w-[540px]">

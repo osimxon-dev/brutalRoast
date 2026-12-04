@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readRoastResult } from "@/lib/roast-results";
+import { getCurrentUser } from "@/lib/supabase/auth-server";
 
 const headers = { "Cache-Control": "private, no-store" };
 
@@ -7,7 +8,8 @@ export async function GET(_request: Request, context: RouteContext<"/api/roast/[
   const { id } = await context.params;
 
   try {
-    const result = await readRoastResult(id);
+    const user = await getCurrentUser();
+    const result = await readRoastResult(id, user?.id ?? null);
 
     if (result.status === "ready") {
       return NextResponse.json(result.roast, { headers });

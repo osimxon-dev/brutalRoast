@@ -7,7 +7,8 @@ export const contentType = "image/png";
 
 export default async function ReportImage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const result = await readRoastResult(id).catch(() => null);
+  // Natija shaxsiy: OG rasm ommaga ochiq emas, shuning uchun standart rasm chiqadi.
+  const result = await readRoastResult(id, null).catch(() => null);
   if (!result) return new Response("Report unavailable.", { status: 503 });
   if (result.status !== "ready") return new Response("Report not found.", { status: 404 });
 
