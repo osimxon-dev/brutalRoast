@@ -6,7 +6,7 @@ const STEPS = [
   {
     tag: "Input",
     title: "Paste your URL",
-    text: "Any public landing page. No signup, nothing to install, nothing to configure.",
+    text: "Any public landing page. Sign up once, nothing to install, nothing to configure.",
   },
   {
     tag: "Analysis",

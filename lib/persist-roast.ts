@@ -12,6 +12,7 @@ const UNIQUE_VIOLATION = "23505";
 
 export type RoastRow = {
   id: string;
+  user_id: string;
   url: string;
   screenshot_url: string | null;
   score: number;

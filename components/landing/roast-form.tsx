@@ -49,6 +49,11 @@ export function RoastForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
       });
+      if (res.status === 401) {
+        // Sign up majburiy: login qilmagan foydalanuvchi avval kiradi.
+        router.push("/login?message=" + encodeURIComponent("Roast uchun avval tizimga kiring."));
+        return;
+      }
       const data = (await res.json().catch(() => ({}))) as { id?: string; error?: string };
       if (!res.ok || !data.id) throw new Error(data.error ?? "Xatolik yuz berdi");
       router.push(`/roast/${data.id}`);

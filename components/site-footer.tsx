@@ -43,7 +43,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm text-fg3">Good to know</p>
           <ul className="mt-4 space-y-3 text-fg2">
-            <li>Free roast, no signup</li>
+            <li>Sign up free. Get your roast in under a minute.</li>
             <li>$5 per fix blueprint, one-time</li>
             <li>Public pages only</li>
             <li>AI feedback is opinionated. Test your changes.</li>
