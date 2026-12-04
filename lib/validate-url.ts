@@ -37,36 +37,38 @@ export function isPrivateIp(ip: string): boolean {
 export const urlSchema = z
   .string()
   .trim()
-  .min(1, "URL kiriting")
-  .max(2048, "URL juda uzun")
+  .min(1, "Enter your site address.")
+  .max(2048, "That address is too long.")
   .transform((v) => (/^https?:\/\//i.test(v) ? v : `https://${v}`))
-  .pipe(z.url({ protocol: /^https?$/, error: "To'g'ri URL kiriting" }));
+  .pipe(z.url({ protocol: /^https?$/, error: "Enter a valid site address." }));
+
+const PRIVATE_ADDRESS = "Private and internal addresses are not allowed.";
 
 /** Returns normalized URL string, or throws Error with a user-facing message. */
 export async function assertPublicUrl(input: string): Promise<string> {
   const parsed = urlSchema.safeParse(input);
-  if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Noto'g'ri URL");
+  if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Enter a valid site address.");
   const u = new URL(parsed.data);
-  if (u.username || u.password) throw new Error("URL ichida login/parol bo'lmasligi kerak");
+  if (u.username || u.password) throw new Error("The address must not contain a username or password.");
 
   const host = u.hostname.replace(/^\[|\]$/g, "").toLowerCase();
   if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) {
-    throw new Error("Ichki manzillar ruxsat etilmaydi");
+    throw new Error(PRIVATE_ADDRESS);
   }
   if (isIP(host)) {
-    if (isPrivateIp(host)) throw new Error("Ichki manzillar ruxsat etilmaydi");
+    if (isPrivateIp(host)) throw new Error(PRIVATE_ADDRESS);
     return u.toString();
   }
-  if (!host.includes(".")) throw new Error("To'g'ri domen kiriting");
+  if (!host.includes(".")) throw new Error("Enter a full domain, like example.com.");
 
   let addrs: { address: string }[];
   try {
     addrs = await lookup(host, { all: true });
   } catch {
-    throw new Error("Bu domen topilmadi");
+    throw new Error("We could not find that domain.");
   }
   if (addrs.length === 0 || addrs.some((a) => isPrivateIp(a.address))) {
-    throw new Error("Ichki manzillar ruxsat etilmaydi");
+    throw new Error(PRIVATE_ADDRESS);
   }
   return u.toString();
 }

@@ -18,9 +18,13 @@ type RoastResult =
   | { status: "incomplete" }
   | { status: "ready"; roast: RoastPublic };
 
-// Faqat egasi (viewerId) ko'ra oladi. Boshqalar va login qilmaganlar uchun "missing".
+/**
+ * Bepul qism (ball, xulosa, 3 ta fikr) havolasi bor har kimga ochiq: ulashish va OG preview uchun.
+ * Pullik qism (paid_solution) faqat is_paid=true VA ko'ruvchi roast egasi bo'lsa qaytadi.
+ * viewerId: joriy foydalanuvchi id'si, login qilmagan bo'lsa null.
+ */
 export const readRoastResult = cache(async (id: string, viewerId: string | null): Promise<RoastResult> => {
-  if (!roastId.safeParse(id).success || viewerId === null) return { status: "missing" };
+  if (!roastId.safeParse(id).success) return { status: "missing" };
 
   const { data, error } = await createServiceClient()
     .from("roasts")
@@ -29,14 +33,14 @@ export const readRoastResult = cache(async (id: string, viewerId: string | null)
     .maybeSingle();
 
   if (error) throw new Error("Could not read roast result.", { cause: error });
-  if (!data || data.flagged === true || data.user_id !== viewerId) return { status: "missing" };
+  if (!data || data.flagged === true) return { status: "missing" };
   if (data.ai_data === null) return { status: "incomplete" };
 
   const isPaid = data.is_paid === true;
+  const isOwner = viewerId !== null && data.user_id === viewerId;
   const fields = publicFields.parse(data.ai_data);
-  const paidSolution = isPaid
-    ? roastAIDataSchema.shape.paid_solution.parse(data.ai_data.paid_solution)
-    : null;
+  const paidSolution =
+    isPaid && isOwner ? roastAIDataSchema.shape.paid_solution.parse(data.ai_data.paid_solution) : null;
 
   return {
     status: "ready",

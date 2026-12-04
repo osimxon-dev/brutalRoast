@@ -19,12 +19,12 @@ export async function POST(req: Request) {
   // Sign up majburiy: login qilmagan so'rov roast yarata olmaydi.
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Roast yaratish uchun tizimga kiring." }, { status: 401 });
+    return NextResponse.json({ error: "Sign in to roast your site." }, { status: 401 });
   }
 
   const body = bodySchema.safeParse(await req.json().catch(() => null));
   if (!body.success) {
-    return NextResponse.json({ error: "URL kerak" }, { status: 400 });
+    return NextResponse.json({ error: "Enter your site address." }, { status: 400 });
   }
 
   let url: string;
@@ -54,42 +54,44 @@ export async function POST(req: Request) {
   if (cached) return NextResponse.json({ id: cached.id, cached: true });
 
   try {
-    const limit = await checkRateLimit(getClientIp(req));
-    if (!limit.ok) {
-      return NextResponse.json(
-        { error: "Juda ko'p so'rov. Keyinroq urinib ko'ring." },
-        { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
-      );
+    // Foydalanuvchi bo'yicha limit (asosiy) + IP bo'yicha (bir odam ko'p akkaunt ochsa).
+    for (const key of [`user:${user.id}`, `ip:${getClientIp(req)}`]) {
+      const limit = await checkRateLimit(key);
+      if (!limit.ok) {
+        return NextResponse.json(
+          { error: "Too many roasts. Try again later." },
+          { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
+        );
+      }
     }
   } catch (e) {
     console.error("[roast] rate limit failed", e);
-    return NextResponse.json({ error: "Xizmat vaqtincha ishlamayapti" }, { status: 503 });
+    return NextResponse.json({ error: "Service is temporarily unavailable." }, { status: 503 });
   }
+
+  // id oldindan beriladi: qayta urinishda dublikat yozuv bo'lmasligi va metrikalarni bog'lash uchun.
+  const id = randomUUID();
+  const ctx = { requestId, roastId: id };
 
   let scraped;
   try {
-    scraped = await scrapeSite(url, { requestId });
+    scraped = await scrapeSite(url, ctx);
   } catch (e) {
     console.error("[roast] scrape failed", url, e);
-    return NextResponse.json({ error: "Saytni o'qib bo'lmadi. Keyinroq urinib ko'ring." }, { status: 502 });
+    return NextResponse.json({ error: "Could not open your site. Try again later." }, { status: 502 });
   }
 
   let ai;
   try {
-    ai = await generateRoast(url, scraped, { requestId });
+    ai = await generateRoast(url, scraped, ctx);
   } catch (e) {
     console.error("[roast] AI failed", url, e);
-    return NextResponse.json(
-      { error: "AI roast yarata olmadi. Iltimos, qayta urinib ko'ring." },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "The AI could not roast your site. Please try again." }, { status: 500 });
   }
 
   const flagged = isFlagged(ai);
   if (flagged) console.warn("[roast] moderation flagged", url);
 
-  // id oldindan beriladi: qayta urinishda dublikat yozuv bo'lmasligi uchun.
-  const id = randomUUID();
   const saved = await persistRoast(
     db,
     {
@@ -104,7 +106,7 @@ export async function POST(req: Request) {
     requestId,
   );
   if (!saved.ok) {
-    return NextResponse.json({ error: "Saqlashda xato", request_id: requestId }, { status: 500 });
+    return NextResponse.json({ error: "Could not save your roast.", request_id: requestId }, { status: 500 });
   }
   return NextResponse.json({ id });
 }

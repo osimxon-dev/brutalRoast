@@ -51,11 +51,11 @@ export function RoastForm() {
       });
       if (res.status === 401) {
         // Sign up majburiy: login qilmagan foydalanuvchi avval kiradi.
-        router.push("/login?message=" + encodeURIComponent("Roast uchun avval tizimga kiring."));
+        router.push("/login?message=sign_in_to_roast");
         return;
       }
       const data = (await res.json().catch(() => ({}))) as { id?: string; error?: string };
-      if (!res.ok || !data.id) throw new Error(data.error ?? "Xatolik yuz berdi");
+      if (!res.ok || !data.id) throw new Error(data.error ?? "Something went wrong. Please try again.");
       router.push(`/roast/${data.id}`);
     } catch (err) {
       setError((err as Error).message);
@@ -67,7 +67,7 @@ export function RoastForm() {
     <form onSubmit={onSubmit} className="w-full" noValidate>
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor="url" className="sr-only">
-          Sayt manzili
+          Site address
         </label>
         <input
           id="url"

@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import { AccountStatus } from "@/components/auth/account-status";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RoastForm } from "@/components/landing/roast-form";
@@ -21,6 +23,9 @@ export default function RoastPage() {
           <div className="mt-10">
             <RoastForm />
           </div>
+          <Suspense fallback={null}>
+            <AccountStatus />
+          </Suspense>
         </div>
       </main>
       <SiteFooter />

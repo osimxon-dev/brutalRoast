@@ -4,7 +4,7 @@ import { ROAST_SYSTEM_INSTRUCTION } from "@/lib/prompts/roast-system";
 import { roastAIDataSchema } from "@/lib/schemas";
 import type { RoastAIData } from "@/lib/types";
 import type { ScrapeResult } from "@/lib/microlink";
-import { logMetric } from "@/lib/metric";
+import { logMetric, metricIds, type CallContext } from "@/lib/metric";
 
 const MODEL = "gemini-2.5-flash";
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -15,6 +15,12 @@ async function fetchScreenshot(url: string): Promise<{ data: string; mimeType: s
     if (!res.ok) return null;
     const mimeType = res.headers.get("content-type")?.split(";")[0] ?? "image/png";
     if (!mimeType.startsWith("image/")) return null;
+    // Katta rasmni xotiraga yuklamaslik uchun avval e'lon qilingan hajmni tekshiramiz.
+    const declared = Number(res.headers.get("content-length") ?? 0);
+    if (declared > MAX_IMAGE_BYTES) {
+      await res.body?.cancel();
+      return null;
+    }
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > MAX_IMAGE_BYTES) return null;
     return { data: buf.toString("base64"), mimeType };
@@ -51,7 +57,7 @@ function fence(value: string | null | undefined, max: number): string {
 export async function generateRoast(
   url: string,
   site: ScrapeResult,
-  ctx: { requestId?: string } = {},
+  ctx: CallContext = {},
 ): Promise<RoastAIData> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new RoastGenerationError("GEMINI_API_KEY o'rnatilmagan");
@@ -95,7 +101,7 @@ export async function generateRoast(
         status: "error",
         attempt: attempt + 1,
         durationMs: Date.now() - started,
-        request_id: ctx.requestId,
+        ...metricIds(ctx),
       });
       throw e;
     }
@@ -109,7 +115,7 @@ export async function generateRoast(
         valid: true,
         attempt: attempt + 1,
         durationMs: Date.now() - started,
-        request_id: ctx.requestId,
+        ...metricIds(ctx),
       });
       return { ...parsed, score: Math.round(parsed.score * 10) / 10 };
     } catch (e) {
@@ -121,7 +127,7 @@ export async function generateRoast(
         valid: false,
         attempt: attempt + 1,
         durationMs: Date.now() - started,
-        request_id: ctx.requestId,
+        ...metricIds(ctx),
       });
       console.error(`[gemini] invalid output, attempt ${attempt + 1}`, e);
     }
