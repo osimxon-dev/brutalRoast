@@ -72,7 +72,8 @@ export async function signIn(formData: FormData) {
   if (!supabase) fail("/login", "unavailable");
 
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) fail("/login", fromSupabaseError(error.code, "invalid_credentials"));
+  // Faqat aniq "noto'g'ri parol" kodi "wrong password" deb ko'rsatiladi; tarmoq/server xatosi esa "unavailable".
+  if (error) fail("/login", fromSupabaseError(error.code, "unavailable"));
   redirect("/roast");
 }
 
