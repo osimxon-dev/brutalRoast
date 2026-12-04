@@ -57,7 +57,11 @@ export async function signUp(formData: FormData) {
     password: parsed.data.password,
     options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
   });
-  if (error) fail("/signup", fromSupabaseError(error.code, "signup_failed"));
+  if (error) {
+    // Haqiqiy sabab Vercel Runtime Logs da ko'rinishi uchun (foydalanuvchiga umumiy xabar boriladi).
+    console.error("[auth] signUp failed", error.code ?? "no-code", error.status ?? "no-status", error.message);
+    fail("/signup", fromSupabaseError(error.code, "signup_failed"));
+  }
 
   // Supabase'da "Confirm email" o'chiq bo'lsa, sessiya darhol beriladi.
   if (data.session) redirect("/roast");
