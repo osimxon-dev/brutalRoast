@@ -30,6 +30,11 @@ export async function createAuthClient() {
 
 /** Joriy foydalanuvchi, login qilmagan bo'lsa null. */
 export async function getCurrentUser(): Promise<{ id: string; email: string | null } | null> {
+  // Auth env sozlanmagan bo'lsa sahifa yiqilmasin: foydalanuvchi "login qilmagan" deb hisoblanadi.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    console.error("[auth] NEXT_PUBLIC_SUPABASE_URL yoki NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY o'rnatilmagan");
+    return null;
+  }
   const supabase = await createAuthClient();
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
