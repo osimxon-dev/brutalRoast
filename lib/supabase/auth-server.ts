@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { supabaseOrigin } from "@/lib/supabase/url";
 
 // Sessiya cookie'lari bilan ishlaydigan Supabase client (foydalanuvchi nomidan).
 // Service role bu yerda ishlatilmaydi: u faqat roasts jadvali uchun, lib/supabase/server.ts da.
@@ -9,7 +10,7 @@ import { cookies } from "next/headers";
 export type CurrentUser = { id: string; email: string | null };
 
 function config(): { url: string; key: string } | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = supabaseOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) {
     console.error("[auth] NEXT_PUBLIC_SUPABASE_URL yoki NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY o'rnatilmagan");
