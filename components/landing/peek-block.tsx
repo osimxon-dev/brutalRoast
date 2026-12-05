@@ -19,8 +19,8 @@ export function PeekBlock() {
 
   const copy = (
     <>
-      <p className="text-xs text-fg3">Rewritten hero · sample</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight">Ship the pitch your visitors can repeat</p>
+      <p className="font-mono text-xs text-fg3">Rewritten hero · sample</p>
+      <p className="display-tight mt-2 text-2xl">Ship the pitch your visitors can repeat</p>
       <p className="mt-1 text-sm text-fg2">One sentence on who it is for and what changes for them.</p>
     </>
   );
@@ -31,13 +31,13 @@ export function PeekBlock() {
       onPointerMove={move}
       onPointerLeave={leave}
       aria-hidden
-      className="relative mt-8 cursor-crosshair overflow-hidden rounded-xl border border-line bg-bg/60 p-4 select-none"
+      className="relative mt-6 cursor-crosshair overflow-hidden border-2 border-dashed border-ink bg-bg p-4 select-none"
     >
       <div className="blur-md">{copy}</div>
-      <div className="absolute inset-0 p-4 [clip-path:circle(90px_at_var(--mx,-300px)_var(--my,-300px))]">
+      <div className="absolute inset-0 p-4 [clip-path:circle(80px_at_var(--mx,-300px)_var(--my,-300px))] bg-bg">
         {copy}
       </div>
-      <p className="mt-3 text-xs text-fg3">Move your cursor to peek</p>
+      <p className="hand mt-3 text-xl">← move your cursor to peek</p>
     </div>
   );
 }

@@ -10,11 +10,11 @@ export async function AccountStatus() {
   if (!user) {
     return (
       <p className="mt-6 text-sm text-fg2">
-        <Link href="/login" className="underline underline-offset-4 hover:text-fg">
+        <Link href="/login" className="font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4">
           Sign in
         </Link>{" "}
         or{" "}
-        <Link href="/signup" className="underline underline-offset-4 hover:text-fg">
+        <Link href="/signup" className="font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4">
           sign up
         </Link>{" "}
         to roast your site.

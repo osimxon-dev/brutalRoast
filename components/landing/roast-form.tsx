@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Flame, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const MESSAGES = [
   "Opening your site…",
@@ -13,8 +12,11 @@ const MESSAGES = [
   "Sharpening the roast…",
 ];
 
-export function RoastForm() {
+/** tone="brand": qizil fon ustida (pastki CTA) tugma qora bo'ladi, aks holda qizil fonda ko'rinmaydi. */
+export function RoastForm({ tone = "paper" }: { tone?: "paper" | "brand" }) {
   const router = useRouter();
+  // Bitta sahifada forma ikki marta bo'lishi mumkin (hero va pastki CTA): id takrorlanmasin.
+  const id = useId();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,35 +67,61 @@ export function RoastForm() {
 
   return (
     <form onSubmit={onSubmit} className="w-full" noValidate>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <label htmlFor="url" className="sr-only">
+      <div className="flex flex-col gap-3 sm:flex-row sm:gap-0">
+        <label htmlFor={id} className="sr-only">
           Site address
         </label>
-        <input
-          id="url"
-          type="text"
-          inputMode="url"
-          autoComplete="url"
-          placeholder="yourstartup.com"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
+        <div
+          className={`flex h-16 min-w-0 flex-1 items-center border-2 border-ink bg-card2 shadow-[6px_6px_0_var(--color-ink)] transition-shadow ${
+            tone === "brand" ? "focus-within:shadow-[6px_6px_0_var(--color-paper)]" : "focus-within:shadow-[6px_6px_0_var(--color-brand)]"
+          } sm:border-r-0`}
+        >
+          <span aria-hidden className="hidden pl-4 font-mono text-sm text-fg3 sm:block">
+            https://
+          </span>
+          <input
+            id={id}
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            placeholder="yourstartup.com"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            disabled={loading}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${id}-error` : undefined}
+            className="h-full min-w-0 flex-1 bg-transparent px-4 font-mono text-lg text-fg placeholder:text-fg3 focus-visible:outline-none disabled:opacity-60 sm:pl-1"
+          />
+        </div>
+        <button
+          type="submit"
           disabled={loading}
-          aria-invalid={!!error}
-          aria-describedby={error ? "url-error" : undefined}
-          className="h-14 flex-1 rounded-xl border border-line bg-card2 px-4 text-lg text-fg placeholder:text-fg3 transition-colors focus-visible:border-fg3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 disabled:opacity-60"
-        />
-        <Button type="submit" disabled={loading} className="h-14 rounded-xl px-8 text-lg font-semibold">
-          {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Flame className="size-4" aria-hidden />}
+          className={`h-16 px-8 text-lg ${tone === "brand" ? "btn-ink" : "btn-red sm:shadow-[6px_6px_0_var(--color-ink)]"}`}
+        >
+          {loading ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Flame className="size-5" aria-hidden />}
           {loading ? "Roasting" : "Roast it"}
-        </Button>
+        </button>
       </div>
       {loading && (
-        <p role="status" aria-live="polite" className="mt-3 text-sm text-fg2">
+        <p
+          role="status"
+          aria-live="polite"
+          className={`mt-4 font-mono text-sm ${tone === "brand" ? "text-paper" : "text-fg"}`}
+        >
+          <span className={tone === "brand" ? "" : "text-brand-deep"}>&gt; </span>
           {slow ? "Still working — good roasts take time…" : MESSAGES[msgIndex]}
+          <span
+            aria-hidden
+            className={`ml-1 inline-block h-4 w-2 translate-y-0.5 animate-[caret_1s_steps(1)_infinite] ${tone === "brand" ? "bg-paper" : "bg-fg"}`}
+          />
         </p>
       )}
       {error && (
-        <p id="url-error" role="alert" className="mt-3 text-sm text-danger">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="mt-4 inline-block border-2 border-danger bg-card2 px-3 py-2 text-sm font-semibold text-danger"
+        >
           {error}
         </p>
       )}

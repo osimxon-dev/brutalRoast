@@ -1,38 +1,40 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { FooterWordmark } from "@/components/footer-wordmark";
 
 const PRODUCT = [
   { href: "/roast", label: "Roast my site" },
-  { href: "/#examples", label: "Sample roasts" },
   { href: "/#how", label: "How it works" },
+  { href: "/#test", label: "Test a headline" },
+  { href: "/#sins", label: "What it catches" },
   { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
+];
+const MODELS = [
   { href: "/models", label: "AI models" },
   { href: "/vendors", label: "AI labs" },
-  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-line bg-bg2 text-fg">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <Link href="/" className="text-2xl font-semibold tracking-tight">
-            BrutalRoast<span className="text-fg3">.ai</span>
-          </Link>
-          <p className="mt-4 max-w-sm text-fg2">Honest feedback on your landing page, and the exact copy to fix it.</p>
-          <Link href="/roast" className={buttonVariants() + " mt-6 h-11 rounded-lg px-5 font-semibold"}>
+    <footer className="overflow-hidden bg-ink text-paper">
+      <div className="mx-auto grid w-full max-w-[90rem] gap-12 px-5 pt-20 pb-12 sm:px-8 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="display-tight text-3xl sm:text-4xl">
+            Honest feedback on your landing page, and the exact copy to fix it.
+          </p>
+          <Link href="/roast" className="btn-red mt-8">
             Roast my site
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
 
-        <nav aria-label="Product">
-          <p className="text-sm text-fg3">Product</p>
-          <ul className="mt-4 space-y-3">
+        <nav aria-label="Product" className="md:col-span-3 md:col-start-7">
+          <p className="font-mono text-xs text-paper/60 uppercase">Product</p>
+          <ul className="mt-4 space-y-1">
             {PRODUCT.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-fg2 transition-colors hover:text-fg">
+                <Link href={l.href} className="link-draw inline-flex min-h-11 items-center text-lg">
                   {l.label}
                 </Link>
               </li>
@@ -40,10 +42,21 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <div>
-          <p className="text-sm text-fg3">Good to know</p>
-          <ul className="mt-4 space-y-3 text-fg2">
-            <li>Sign up free. Get your roast in under a minute.</li>
+        <div className="md:col-span-3">
+          <nav aria-label="Models">
+            <p className="font-mono text-xs text-paper/60 uppercase">Models</p>
+            <ul className="mt-4 space-y-1">
+              {MODELS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="link-draw inline-flex min-h-11 items-center text-lg">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="mt-8 font-mono text-xs text-paper/60 uppercase">Good to know</p>
+          <ul className="mt-4 space-y-2 text-paper/80">
             <li>$5 per fix blueprint, one-time</li>
             <li>Public pages only</li>
             <li>AI feedback is opinionated. Test your changes.</li>
@@ -51,18 +64,12 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div aria-hidden className="mx-auto w-full max-w-7xl px-4 select-none sm:px-6">
-        <p className="-mb-[0.1em] text-[17vw] leading-[0.8] font-semibold tracking-tighter text-line md:text-[13rem]">
-          {"BrutalRoast".split("").map((c, i) => (
-            <span key={i} className="inline-block">
-              {c}
-            </span>
-          ))}
-        </p>
+      <div className="mx-auto w-full max-w-[90rem] px-5 sm:px-8">
+        <FooterWordmark />
       </div>
 
-      <div className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-sm text-fg3 sm:flex-row sm:px-6">
+      <div className="mt-6 border-t-2 border-paper/20">
+        <div className="mx-auto flex w-full max-w-[90rem] flex-col justify-between gap-2 px-5 py-5 font-mono text-xs text-paper/60 sm:flex-row sm:px-8">
           <p>© BrutalRoast AI</p>
           <p>Made for founders who can take it</p>
         </div>

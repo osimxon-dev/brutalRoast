@@ -7,6 +7,8 @@ import { ArrowUpRight, Flame } from "lucide-react";
 import { readRoastResult } from "@/lib/roast-results";
 import { ReportScore, ReportShare } from "./report-actions";
 import { ReportStatus } from "./status";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
 type Props = Pick<PageProps<"/roast/[id]">, "params">;
 
@@ -57,15 +59,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function RoastResultPage({ params }: Props) {
   return (
-    <Suspense
-      fallback={
-        <main className="mx-auto w-full max-w-5xl px-5 py-16">
-          <p role="status" className="text-muted-foreground">Loading roast report…</p>
-        </main>
-      }
-    >
-      <Report params={params} />
-    </Suspense>
+    <>
+      <SiteHeader />
+      <Suspense
+        fallback={
+          <main id="main" className="paper-ruled flex-1 bg-bg">
+            <p role="status" className="mx-auto w-full max-w-[90rem] px-5 py-16 font-mono text-fg2 sm:px-8 sm:pl-14">
+              Loading roast report…
+            </p>
+          </main>
+        }
+      >
+        <Report params={params} />
+      </Suspense>
+      <SiteFooter />
+    </>
   );
 }
 
@@ -98,54 +106,86 @@ async function Report({ params }: Props) {
   const site = new URL(roast.url);
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
-      <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center gap-2 text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-        >
-          <Flame className="size-5 text-brand" aria-hidden="true" /> BrutalRoast AI
-        </Link>
-        <ReportShare url={url.href} />
-      </header>
-
-      <section
-        aria-labelledby="verdict"
-        className="grid gap-6 rounded-2xl border border-brand/30 bg-linear-to-br from-brand/10 to-surface p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-8"
-      >
-        <div className="border-b border-border pb-5 sm:border-r sm:border-b-0 sm:pr-8 sm:pb-0">
-          <p className="mb-2 text-sm font-semibold text-muted-foreground">Roast score</p>
-          <ReportScore value={roast.score} />
-          <p className="mt-3 max-w-52 text-sm font-bold wrap-anywhere">{roast.score_label}</p>
+    <main
+      id="main"
+      className="paper-ruled flex-1 bg-bg text-fg [--margin-x:1.25rem] sm:[--margin-x:2.25rem]"
+    >
+      <div className="mx-auto w-full max-w-[90rem] px-5 py-12 sm:px-8 sm:py-16 sm:pl-14">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <p className="kicker flex flex-wrap items-center gap-2">
+            Roast report ·
+            <a
+              href={site.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-draw inline-flex min-h-11 max-w-full items-center gap-1 font-semibold text-fg"
+            >
+              <span className="truncate">{site.host}</span>
+              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+            </a>
+          </p>
+          <ReportShare url={url.href} />
         </div>
-        <div className="min-w-0">
-          <a
-            href={site.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mb-3 inline-flex min-h-11 max-w-full items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            <span className="truncate">{site.host}</span><ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-          </a>
-          <h1 id="verdict" className="text-2xl leading-tight font-bold tracking-tight wrap-anywhere sm:text-3xl">
-            {roast.savage_summary}
-          </h1>
-        </div>
-      </section>
 
-      <section aria-labelledby="free-roast" className="mt-10 sm:mt-12">
-        <h2 id="free-roast" className="mb-4 text-xl font-bold tracking-tight sm:text-2xl">
-          Where your page falls short
-        </h2>
-        <ul className="grid gap-3 md:grid-cols-3">
-          {roast.free_points.map((point, index) => (
-            <li key={index} className="min-w-0 rounded-xl border border-border bg-surface p-5 wrap-anywhere">
-              <h3 className="font-semibold">{point.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.roast}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section aria-labelledby="verdict" className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="lg:col-span-4">
+            <div className="relative w-fit px-4 py-2">
+              <ReportScore value={roast.score} />
+              <svg
+                aria-hidden
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -inset-3 size-[calc(100%+1.5rem)] overflow-visible"
+                fill="none"
+              >
+                <path
+                  d="M10 55C5 25 30 7 58 8c28 1 38 20 34 42-4 25-30 42-55 40C15 88 6 70 9 50 11 36 25 22 44 18"
+                  pathLength={1}
+                  stroke="var(--color-brand)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  className="enter-draw [--d:700ms]"
+                />
+              </svg>
+            </div>
+            <p className="hand mt-4 -rotate-2 text-3xl wrap-anywhere">{roast.score_label}</p>
+          </div>
+          <div className="min-w-0 lg:col-span-8">
+            <p className="kicker">The verdict</p>
+            <h1 id="verdict" className="display-tight mt-3 text-3xl wrap-anywhere sm:text-4xl xl:text-5xl">
+              {roast.savage_summary}
+            </h1>
+          </div>
+        </section>
+
+        <section aria-labelledby="free-roast" className="mt-20">
+          <h2 id="free-roast" className="display text-3xl sm:text-4xl">
+            Where your page falls short
+          </h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            {roast.free_points.map((point, index) => (
+              <li
+                key={index}
+                style={{ "--d": `${200 + index * 120}ms` } as React.CSSProperties}
+                className="card-ink enter-rise min-w-0 p-6 wrap-anywhere"
+              >
+                <p className="hand text-3xl leading-none">✕ {String(index + 1).padStart(2, "0")}</p>
+                <h3 className="display-tight mt-4 text-2xl">{point.title}</h3>
+                <p className="mt-3 leading-relaxed text-fg2">{point.roast}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="mt-16 flex flex-wrap items-center gap-6 border-t-2 border-ink pt-8">
+          <Link href="/roast" className="btn-ink">
+            <Flame className="size-4" aria-hidden="true" />
+            Roast another page
+          </Link>
+          <p className="hand -rotate-2 text-2xl">it only stings the first time.</p>
+        </div>
+      </div>
     </main>
   );
 }

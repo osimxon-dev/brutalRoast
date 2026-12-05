@@ -16,34 +16,34 @@ const SCRIPT: Line[] = [
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function LineView({ line, caret }: { line: Line; caret: boolean }) {
-  const cursor = caret ? <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-fg2" /> : null;
+  const cursor = caret ? <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-paper" /> : null;
   switch (line.kind) {
     case "cmd":
       return (
-        <p className="text-fg">
-          <span className="text-fg3">$ </span>
+        <p className="text-paper">
+          <span className="text-brand">$ </span>
           {line.text}
           {cursor}
         </p>
       );
     case "info":
       return (
-        <p className="text-fg3">
+        <p className="text-paper/60">
           {line.text}
           {cursor}
         </p>
       );
     case "bad":
       return (
-        <p className="text-fg2">
-          <span className="text-danger">✕ </span>
+        <p className="text-paper/85">
+          <span className="text-brand">✕ </span>
           {line.text}
           {cursor}
         </p>
       );
     case "score":
       return (
-        <p className="mt-3 text-lg font-medium text-fg">
+        <p className="mt-3 text-lg font-bold text-paper">
           {line.text}
           {cursor}
         </p>
@@ -99,21 +99,21 @@ export function TerminalDemo() {
 
   return (
     <div ref={rootRef} aria-hidden className="relative">
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-card2 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]">
-        <div className="flex items-center gap-2 border-b border-line bg-bg2 px-4 py-3">
-          <span className="size-2.5 rounded-full bg-fg3/40" />
-          <span className="size-2.5 rounded-full bg-fg3/40" />
-          <span className="size-2.5 rounded-full bg-fg3/40" />
-          <span className="ml-3 text-xs text-fg3">brutalroast</span>
+      <div className="relative overflow-hidden border-2 border-ink bg-ink text-paper shadow-[8px_8px_0_var(--color-ink)]">
+        <div className="flex items-center gap-2 border-b-2 border-paper/20 px-4 py-3">
+          <span className="size-2.5 rounded-full bg-brand" />
+          <span className="size-2.5 rounded-full border-2 border-paper/50" />
+          <span className="size-2.5 rounded-full border-2 border-paper/50" />
+          <span className="ml-3 font-mono text-xs text-paper/60">brutalroast — zsh</span>
         </div>
         <div className="h-[17rem] space-y-2 p-5 font-mono text-sm sm:h-[19rem] sm:p-6 sm:text-base">
           {lines.map((l, i) => (
             <LineView key={i} line={l} caret={i === lines.length - 1} />
           ))}
         </div>
-        <div className="flex items-center justify-between border-t border-line bg-bg2 px-5 py-3 text-xs text-fg3">
-          <span>Sample output</span>
-          <span className="font-mono text-fg2">your page is next</span>
+        <div className="flex items-center justify-between border-t-2 border-paper/20 px-5 py-3 font-mono text-xs text-paper/60">
+          <span>sample output</span>
+          <span className="text-brand">your page is next</span>
         </div>
       </div>
     </div>

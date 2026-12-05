@@ -4,27 +4,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * "Red pen" tizimi: qog'oz fon, qora siyoh, bitta qizil ruchka.
+ * Hamma sahifa shu tokenlardan foydalanadi (bg-bg, text-fg2, border-line ...).
+ */
 @theme inline {
-  --color-bg: #0e0e0f;
-  --color-bg2: #141416;
-  --color-card2: #1a1a1d;
-  --color-line: #2a2a2e;
-  --color-fg: #f2f1ee;
-  --color-fg2: #a4a4a0;
-  --color-fg3: #737370;
-  --color-brand: #d9413f;
-  --color-brand-deep: #a8302e;
-  --color-brand-light: #f0706c;
-  --color-danger: #ef4444;
-  --color-surface: #1a1a1d;
-  --font-display: var(--font-geist-sans);
-  --font-serif: var(--font-instrument);
+  --color-bg: #f1ece1;
+  --color-bg2: #e7e0d0;
+  --color-card2: #faf7f1;
+  --color-line: #cdc3af;
+  --color-fg: #15130f;
+  --color-fg2: #47433b;
+  --color-fg3: #6b655a;
+  --color-ink: #15130f;
+  --color-paper: #f1ece1;
+  --color-brand: #e2311b;
+  --color-brand-deep: #b5240f;
+  --color-brand-light: #b5240f;
+  --color-danger: #c4261a;
+  --color-surface: #faf7f1;
+  --font-display: var(--font-archivo);
+  --font-hand: var(--font-caveat);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-jetbrains);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -62,56 +68,349 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 :root {
-  --background: #0e0e0f;
-  --foreground: #f2f1ee;
-  --card: #1a1a1d;
-  --card-foreground: #f2f1ee;
-  --popover: #141416;
-  --popover-foreground: #f2f1ee;
-  --primary: #f2f1ee;
-  --primary-foreground: #0e0e0f;
-  --secondary: #1a1a1d;
-  --secondary-foreground: #f2f1ee;
-  --muted: #1a1a1d;
-  --muted-foreground: #a4a4a0;
-  --accent: #1a1a1d;
-  --accent-foreground: #f2f1ee;
-  --destructive: #ef4444;
-  --border: #2a2a2e;
-  --input: #2a2a2e;
-  --ring: #d9413f;
-  --chart-1: #d9413f;
-  --chart-2: #a4a4a0;
-  --chart-3: #737370;
-  --chart-4: #4a4a48;
-  --chart-5: #2a2a2e;
-  --radius: 0.75rem;
-  --sidebar: #141416;
-  --sidebar-foreground: #f2f1ee;
-  --sidebar-primary: #f2f1ee;
-  --sidebar-primary-foreground: #0e0e0f;
-  --sidebar-accent: #1a1a1d;
-  --sidebar-accent-foreground: #f2f1ee;
-  --sidebar-border: #2a2a2e;
-  --sidebar-ring: #d9413f;
+  --background: #f1ece1;
+  --foreground: #15130f;
+  --card: #faf7f1;
+  --card-foreground: #15130f;
+  --popover: #faf7f1;
+  --popover-foreground: #15130f;
+  --primary: #15130f;
+  --primary-foreground: #f1ece1;
+  --secondary: #e7e0d0;
+  --secondary-foreground: #15130f;
+  --muted: #e7e0d0;
+  --muted-foreground: #47433b;
+  --accent: #e7e0d0;
+  --accent-foreground: #15130f;
+  --destructive: #c4261a;
+  --border: #cdc3af;
+  --input: #15130f;
+  --ring: #e2311b;
+  --chart-1: #e2311b;
+  --chart-2: #47433b;
+  --chart-3: #6b655a;
+  --chart-4: #cdc3af;
+  --chart-5: #e7e0d0;
+  --radius: 0.375rem;
+  --sidebar: #e7e0d0;
+  --sidebar-foreground: #15130f;
+  --sidebar-primary: #15130f;
+  --sidebar-primary-foreground: #f1ece1;
+  --sidebar-accent: #faf7f1;
+  --sidebar-accent-foreground: #15130f;
+  --sidebar-border: #cdc3af;
+  --sidebar-ring: #e2311b;
+  --header-h: 4rem;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-variation-settings: "wdth" 100;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Qog'oz donadorligi: butun sahifa ustida juda yengil shovqin. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* Katta, keng sarlavha harflari. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    line-height: 0.86;
+  }
+  .display-tight {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  /* Qizil ruchka yozuvi. */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    color: var(--color-brand);
+    line-height: 1;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--color-fg2);
+  }
+
+  /* Daftar varag'i: gorizontal chiziqlar va qizil hoshiya chizig'i. */
+  .paper-ruled {
+    background-image:
+      linear-gradient(to right, transparent calc(var(--margin-x, 2.25rem) - 1px), rgb(226 49 27 / 0.45) calc(var(--margin-x, 2.25rem) - 1px), rgb(226 49 27 / 0.45) calc(var(--margin-x, 2.25rem) + 1px), transparent calc(var(--margin-x, 2.25rem) + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0 39px, rgb(21 19 15 / 0.07) 39px 40px);
+  }
+
+  /* Tugmalar: qattiq soya, hover'da ko'tariladi, bosilganda botadi. */
+  .btn-ink,
+  .btn-paper,
+  .btn-red {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border: 2px solid var(--color-ink);
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      transform 0.14s ease,
+      box-shadow 0.14s ease,
+      background-color 0.14s ease;
+    user-select: none;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 4px 4px 0 var(--color-brand);
+  }
+  .btn-paper {
+    background: var(--color-card2);
+    color: var(--color-ink);
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+  .btn-red {
+    background: var(--color-brand);
+    color: var(--color-paper);
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+  .btn-ink:hover,
+  .btn-paper:hover,
+  .btn-red:hover {
+    transform: translate(-2px, -2px);
+  }
+  .btn-ink:hover {
+    box-shadow: 6px 6px 0 var(--color-brand);
+  }
+  .btn-paper:hover,
+  .btn-red:hover {
+    box-shadow: 6px 6px 0 var(--color-ink);
+  }
+  .btn-ink:active,
+  .btn-paper:active,
+  .btn-red:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  .btn-ink:disabled,
+  .btn-paper:disabled,
+  .btn-red:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Qattiq ramkali karta; havola bo'lsa 2px ko'tariladi. */
+  .card-ink {
+    border: 2px solid var(--color-ink);
+    background: var(--color-card2);
+    box-shadow: 6px 6px 0 var(--color-ink);
+  }
+  a.card-ink {
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  a.card-ink:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--color-ink);
+  }
+
+  /* Pastki chiziq hover'da chiziladi. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.25s ease;
+    padding-bottom: 2px;
+  }
+  .link-draw:hover,
+  .link-draw[aria-current="page"] {
+    background-size: 100% 2px;
+  }
+
+  /* Katakli to'r: tekshirish varag'idagi kataklar. */
+  .grid-ink {
+    background-image:
+      linear-gradient(rgb(21 19 15 / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(21 19 15 / 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .grid-paper {
+    background-image:
+      linear-gradient(rgb(241 236 225 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(241 236 225 / 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Tishli chekka: chekdagi qog'oz uzilishi. */
+  .receipt-edge {
+    --tooth: 14px;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) / 2 + 1px) no-repeat;
+  }
+}
+
+/* ---------- Yuklanishda bir marta: chizish, yozish, muhr ---------- */
+
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(var(--r, -8deg));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--r, -8deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, -8deg));
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.enter-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-strike {
+  transform-origin: left center;
+  animation: strike 0.45s cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-write {
+  animation: write 0.9s steps(14, end) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-draw {
+  stroke-dasharray: 1;
+  animation: draw 0.8s cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-stamp {
+  animation: stamp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Sarlavha ostidagi qizil chiziq: o'qish jarayonini ko'rsatadi (faqat qo'llab-quvvatlovchi brauzerlarda). */
+.scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-progress {
+    display: none;
+  }
+  .hscroll {
+    height: auto !important;
+  }
+  .hscroll-sticky {
+    position: static !important;
+    height: auto !important;
+  }
+  .hscroll-track {
+    transform: none !important;
+    flex-wrap: wrap;
   }
 }
