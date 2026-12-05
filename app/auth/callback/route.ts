@@ -8,6 +8,13 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const fail = (reason: AuthErrorCode) => NextResponse.redirect(`${origin}/login?error=${reason}`);
 
+  // Supabase xatoni query orqali yuboradi, masalan havola ikkinchi marta bosilganda
+  // error_code=flow_state_already_used. Sababi Vercel log'ida ko'rinsin.
+  const supabaseError = searchParams.get("error_code") ?? searchParams.get("error");
+  if (supabaseError) {
+    console.error("[auth] callback error", supabaseError);
+    return fail("link_invalid");
+  }
   if (!code) return fail("link_invalid");
 
   const supabase = await createAuthClient();
