@@ -30,6 +30,7 @@ Create `.env.local` in the project root:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 MICROLINK_API_KEY=
 GEMINI_API_KEY=
@@ -39,6 +40,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 | Variable | Used for |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key for sign-up, login, Google OAuth and session refresh in `proxy.ts`. Without it auth is off and roasting returns 401 |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-side database access. Never expose it to the client |
 | `MICROLINK_API_KEY` | Screenshot and text scraping |
 | `GEMINI_API_KEY` | Roast generation |
