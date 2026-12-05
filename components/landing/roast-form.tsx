@@ -12,12 +12,18 @@ const MESSAGES = [
   "Sharpening the roast…",
 ];
 
-/** tone="brand": qizil fon ustida (pastki CTA) tugma qora bo'ladi, aks holda qizil fonda ko'rinmaydi. */
-export function RoastForm({ tone = "paper" }: { tone?: "paper" | "brand" }) {
+type ModelOption = { slug: string; label: string };
+
+/**
+ * tone="brand": qizil fon ustida (pastki CTA) tugma qora bo'ladi, aks holda qizil fonda ko'rinmaydi.
+ * models: berilsa model tanlovi ko'rinadi (faqat server bergan ruxsat etilgan modellar); berilmasa standart model.
+ */
+export function RoastForm({ tone = "paper", models }: { tone?: "paper" | "brand"; models?: ModelOption[] }) {
   const router = useRouter();
   // Bitta sahifada forma ikki marta bo'lishi mumkin (hero va pastki CTA): id takrorlanmasin.
   const id = useId();
   const [url, setUrl] = useState("");
+  const [model, setModel] = useState(models?.[0]?.slug ?? "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,7 +55,7 @@ export function RoastForm({ tone = "paper" }: { tone?: "paper" | "brand" }) {
       const res = await fetch("/api/roast", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify(models?.length && model ? { url, model } : { url }),
       });
       if (res.status === 401) {
         // Sign up majburiy: login qilmagan foydalanuvchi avval kiradi.
@@ -102,6 +108,29 @@ export function RoastForm({ tone = "paper" }: { tone?: "paper" | "brand" }) {
           {loading ? "Roasting" : "Roast it"}
         </button>
       </div>
+      {models && models.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <label
+            htmlFor={`${id}-model`}
+            className={`font-mono text-sm ${tone === "brand" ? "text-paper" : "text-fg2"}`}
+          >
+            Model
+          </label>
+          <select
+            id={`${id}-model`}
+            value={model}
+            onChange={(e) => setModel(e.target.value)}
+            disabled={loading}
+            className="h-11 min-w-0 border-2 border-ink bg-card2 px-3 font-mono text-sm text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
+          >
+            {models.map((m) => (
+              <option key={m.slug} value={m.slug}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       {loading && (
         <p
           role="status"
