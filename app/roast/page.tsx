@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RoastForm } from "@/components/landing/roast-form";
 import { InkTrail } from "@/components/landing/ink-trail";
+import { selectableModels } from "@/lib/providers";
 
 const NEXT = [
   "We take a real screenshot of your page and read its copy.",
@@ -36,7 +37,7 @@ export default function RoastPage() {
             <span className="enter-rise block text-brand [--d:180ms]">Brace yourself.</span>
           </h1>
           <div className="enter-rise mt-12 max-w-3xl [--d:300ms]">
-            <RoastForm />
+            <RoastForm models={selectableModels()} />
           </div>
           <Suspense fallback={null}>
             <AccountStatus />

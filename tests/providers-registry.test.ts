@@ -6,7 +6,7 @@ const getCurrentUser = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/supabase/auth-server", () => ({ getCurrentUser }));
 
 import { MODELS } from "@/lib/models";
-import { resolveProvider, selectableModelSlugs } from "@/lib/providers";
+import { resolveProvider, selectableModels, selectableModelSlugs } from "@/lib/providers";
 import { POST } from "@/app/api/roast/route";
 
 describe("resolveProvider", () => {
@@ -28,6 +28,10 @@ describe("resolveProvider", () => {
     ["a prototype key", "toString"],
   ])("rejects a slug that is %s (%s)", (_why, slug) => {
     expect(resolveProvider(slug)).toBeNull();
+  });
+
+  it("gives the roast form only allowed models, labelled with the model actually called", () => {
+    expect(selectableModels()).toEqual([{ slug: "gemini-2-5-flash", label: "Gemini 3.5 Flash-Lite" }]);
   });
 
   it("only offers slugs that are live in lib/models.ts", () => {
