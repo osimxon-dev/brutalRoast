@@ -13,10 +13,10 @@ export default function ModelsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-bg text-fg">
+      <main id="main" className="flex-1 bg-bg text-fg">
         <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="font-mono text-sm text-brand-light">Model directory</p>
-          <h1 className="mt-4 max-w-3xl text-5xl leading-[0.95] font-semibold tracking-[-0.04em] text-balance sm:text-7xl">
+          <p className="kicker">Model directory</p>
+          <h1 className="display mt-4 max-w-4xl text-5xl text-balance sm:text-7xl">
             {MODELS.length} models from {VENDORS.length} labs
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-fg2">

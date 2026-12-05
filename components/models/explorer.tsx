@@ -11,8 +11,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-        active ? "border-brand bg-brand/15 text-fg" : "border-line text-fg2 hover:border-fg3 hover:text-fg"
+      className={`min-h-11 border-2 border-ink px-3 py-1.5 text-sm font-semibold transition-[transform,box-shadow,background-color] ${
+        active ? "bg-ink text-paper" : "bg-card2 text-fg hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_var(--color-ink)]"
       }`}
     >
       {children}
@@ -58,7 +58,7 @@ export function ModelsExplorer() {
               {k}
             </Chip>
           ))}
-          <span className="mx-1 h-5 w-px bg-line" aria-hidden />
+          <span className="mx-1 h-6 w-0.5 bg-ink" aria-hidden />
           <Chip active={seesImages} onClick={() => setSeesImages((s) => !s)}>
             Reads screenshots
           </Chip>
@@ -76,17 +76,17 @@ export function ModelsExplorer() {
         <span>Reads screenshots</span>
         <span>In BrutalRoast</span>
       </div>
-      <ul className="divide-y divide-line border-y border-line md:border-t-0">
+      <ul className="divide-y-2 divide-ink border-y-2 border-ink md:border-t-0">
         {rows.map((m) => (
           <li key={m.slug}>
             <Link
               href={`/models/${m.slug}`}
-              className="group grid items-center gap-x-6 gap-y-2 px-1 py-4 transition-colors hover:bg-card2/60 md:grid-cols-[minmax(0,2fr)_1fr_1fr_1.2fr_1.2fr]"
+              className="group grid items-center gap-x-6 gap-y-2 px-1 py-4 transition-colors hover:bg-card2 md:grid-cols-[minmax(0,2fr)_1fr_1fr_1.2fr_1.2fr]"
             >
               <span className="flex items-center gap-4">
                 <VendorMark id={m.vendor} />
                 <span className="min-w-0">
-                  <span className="block truncate text-lg font-medium tracking-tight group-hover:text-brand-light">{m.name}</span>
+                  <span className="display-tight block truncate text-lg group-hover:text-brand-deep">{m.name}</span>
                   <span className="block text-sm text-fg3">{vendorById(m.vendor).name}</span>
                 </span>
               </span>

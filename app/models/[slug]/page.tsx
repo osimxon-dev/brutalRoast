@@ -44,7 +44,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-bg text-fg">
+      <main id="main" className="flex-1 bg-bg text-fg">
         <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-fg3">
             <Link href="/models" className="hover:text-fg">Models</Link>
@@ -55,7 +55,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           <div className="mt-8 flex items-center gap-5">
             <VendorMark id={m.vendor} size="lg" />
             <div>
-              <h1 className="text-4xl leading-none font-semibold tracking-[-0.04em] sm:text-6xl">{m.name}</h1>
+              <h1 className="display text-4xl sm:text-6xl">{m.name}</h1>
               <p className="mt-2 text-fg3">{vendor.name} · {m.kind} · {m.access}</p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
 
               <section aria-labelledby="strengths">
                 <h2 id="strengths" className="text-sm text-fg3">What it is good for</h2>
-                <ul className="mt-4 divide-y divide-line border-y border-line">
+                <ul className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
                   {m.strengths.map((s) => (
                     <li key={s} className="py-4 text-lg">{s}</li>
                   ))}
@@ -77,7 +77,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
                 </p>
               </section>
 
-              <section aria-labelledby="fit" className="rounded-2xl border border-line bg-card2 p-6 sm:p-8">
+              <section aria-labelledby="fit" className="card-ink p-6 sm:p-8">
                 <h2 id="fit" className="text-sm text-fg3">Fit for roasting a landing page</h2>
                 <p className="mt-3 max-w-2xl text-lg">{roastFit(m)}</p>
                 {m.status !== "live" && (
@@ -90,7 +90,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
 
             <aside>
               <h2 className="text-sm text-fg3">Facts</h2>
-              <dl className="mt-4 divide-y divide-line border-y border-line">
+              <dl className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
                 {facts.map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-6 py-3">
                     <dt className="text-fg3">{k}</dt>
@@ -98,7 +98,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
                   </div>
                 ))}
               </dl>
-              <Link href="/roast" className={buttonVariants({ size: "lg" }) + " mt-8 h-12 rounded-xl px-6 font-semibold"}>
+              <Link href="/roast" className={buttonVariants({ size: "lg" }) + " mt-8 h-12 px-6"}>
                 Roast my site
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
@@ -109,7 +109,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           {siblings.length > 0 && (
             <section aria-labelledby="more" className="mt-20">
               <h2 id="more" className="text-sm text-fg3">More from {vendor.name}</h2>
-              <ul className="mt-4 divide-y divide-line border-y border-line">
+              <ul className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
                 {siblings.map((s) => (
                   <li key={s.slug}>
                     <Link href={`/models/${s.slug}`} className="flex items-center justify-between gap-4 py-4 transition-colors hover:text-brand-light">
@@ -123,14 +123,14 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
           )}
 
           <nav aria-label="Other models" className="mt-20 grid gap-4 sm:grid-cols-2">
-            <Link href={`/models/${prev.slug}`} className="group flex items-center gap-3 rounded-xl border border-line p-5 transition-colors hover:border-brand/60">
+            <Link href={`/models/${prev.slug}`} className="group flex items-center gap-3 card-ink p-5 transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5">
               <ArrowLeft className="size-4 text-fg3 group-hover:text-brand-light" aria-hidden />
               <span>
                 <span className="block text-sm text-fg3">Previous</span>
                 <span className="font-medium">{prev.name}</span>
               </span>
             </Link>
-            <Link href={`/models/${next.slug}`} className="group flex items-center justify-end gap-3 rounded-xl border border-line p-5 text-right transition-colors hover:border-brand/60">
+            <Link href={`/models/${next.slug}`} className="group card-ink flex items-center justify-end gap-3 p-5 text-right transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5">
               <span>
                 <span className="block text-sm text-fg3">Next</span>
                 <span className="font-medium">{next.name}</span>

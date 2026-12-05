@@ -27,15 +27,16 @@ export function ReportScore({ value }: { value: number }) {
   return (
     <>
       <span className="sr-only">{value.toFixed(1)} out of 10</span>
-      <span aria-hidden="true" className="whitespace-nowrap text-6xl font-extrabold tracking-tighter text-brand tabular-nums sm:text-7xl">
+      <span aria-hidden="true" className="display whitespace-nowrap text-7xl text-brand tabular-nums sm:text-8xl">
         {displayed.toFixed(1)}
-        <span className="ml-2 text-lg font-semibold tracking-normal text-muted-foreground">/ 10</span>
+        <span className="ml-2 font-mono text-lg font-semibold tracking-normal text-fg2 normal-case">/ 10</span>
       </span>
     </>
   );
 }
 
-const actionClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-foreground hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
+const actionClass =
+  "inline-flex min-h-11 items-center justify-center gap-2 border-2 border-ink bg-card2 px-3 text-sm font-semibold text-fg shadow-[3px_3px_0_var(--color-ink)] transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
 
 export function ReportShare({ url }: { url: string }) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
@@ -67,14 +68,14 @@ export function ReportShare({ url }: { url: string }) {
           <Link2 aria-hidden="true" className="size-4" /> Copy link
         </button>
       </div>
-      <p role="status" className="mt-2 text-sm text-muted-foreground empty:hidden">
+      <p role="status" className="mt-2 text-sm text-fg2 empty:hidden">
         {copyState === "copied" && "Report link copied."}
         {copyState === "manual" && "Select the link below to copy it."}
       </p>
       {copyState === "manual" && (
         <input
           aria-label="Report link"
-          className="mt-2 min-h-11 w-full rounded-lg border border-border bg-surface px-3"
+          className="mt-2 min-h-11 w-full border-2 border-ink bg-card2 px-3 font-mono"
           value={url}
           readOnly
           onFocus={(event) => event.currentTarget.select()}

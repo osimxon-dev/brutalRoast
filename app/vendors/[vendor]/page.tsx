@@ -26,14 +26,14 @@ export default async function VendorPage({ params }: PageProps<"/vendors/[vendor
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-bg text-fg">
+      <main id="main" className="flex-1 bg-bg text-fg">
         <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-fg3">
             <Link href="/vendors" className="hover:text-fg">Labs</Link>
           </nav>
           <div className="mt-8 flex items-center gap-5">
             <VendorMark id={v.id} size="lg" />
-            <h1 className="text-4xl leading-none font-semibold tracking-[-0.04em] sm:text-6xl">{v.name}</h1>
+            <h1 className="display text-4xl sm:text-6xl">{v.name}</h1>
           </div>
           <p className="mt-6 max-w-2xl text-xl text-fg2">{v.blurb}</p>
 
@@ -47,14 +47,14 @@ export default async function VendorPage({ params }: PageProps<"/vendors/[vendor
             <span>Reads screenshots</span>
             <span>In BrutalRoast</span>
           </div>
-          <ul className="divide-y divide-line border-y border-line md:border-t-0">
+          <ul className="divide-y-2 divide-ink border-y-2 border-ink md:border-t-0">
             {list.map((m) => (
               <li key={m.slug}>
                 <Link
                   href={`/models/${m.slug}`}
-                  className="group grid items-center gap-x-6 gap-y-2 py-5 transition-colors hover:bg-card2/60 md:grid-cols-[minmax(0,2fr)_1fr_1fr_1.2fr_1.2fr]"
+                  className="group grid items-center gap-x-6 gap-y-2 py-5 transition-colors hover:bg-card2 md:grid-cols-[minmax(0,2fr)_1fr_1fr_1.2fr_1.2fr]"
                 >
-                  <span className="text-xl font-medium tracking-tight group-hover:text-brand-light">{m.name}</span>
+                  <span className="display-tight text-xl group-hover:text-brand-deep">{m.name}</span>
                   <span className="hidden text-fg2 md:block">{m.kind}</span>
                   <span className="hidden text-fg2 md:block">{m.access}</span>
                   <span className="hidden text-fg2 md:block">{visionLabel(m.vision)}</span>

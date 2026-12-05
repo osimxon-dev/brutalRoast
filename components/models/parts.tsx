@@ -7,7 +7,7 @@ export function VendorMark({ id, size = "md" }: { id: VendorId; size?: "sm" | "m
   return (
     <span
       aria-hidden
-      className={`${cls} inline-flex shrink-0 items-center justify-center rounded-lg border border-line bg-card2 font-mono font-medium text-fg2`}
+      className={`${cls} inline-flex shrink-0 items-center justify-center border-2 border-ink bg-card2 font-mono font-bold text-fg`}
     >
       {letter}
     </span>

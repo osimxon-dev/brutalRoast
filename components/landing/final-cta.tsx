@@ -3,20 +3,24 @@ import { TerminalDemo } from "@/components/landing/terminal-demo";
 
 export function FinalCta() {
   return (
-    <section className="border-t border-line bg-bg text-fg">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p className="font-mono text-sm text-fg3">Sign up free. Get your roast in under a minute.</p>
-          <h2 className="mt-6 text-5xl leading-[0.95] font-medium tracking-[-0.04em] text-balance sm:text-7xl">
-            Go on. Paste the URL
+    <section aria-labelledby="cta-title" className="relative overflow-hidden border-b-2 border-ink bg-brand-deep text-paper">
+      <div className="mx-auto grid min-h-[100svh] w-full max-w-[90rem] content-center items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <p className="font-mono text-sm">Sign up free · your roast in under a minute</p>
+          <h2 id="cta-title" className="display mt-5 text-[clamp(3rem,7.4vw,7.5rem)]">
+            Go on.
+            <br />
+            Paste the URL
           </h2>
-          <p className="mt-6 max-w-md text-lg text-fg2">Find out what your visitors already think of your page</p>
-          <div className="mt-10 max-w-xl">
-            <RoastForm />
+          <p className="mt-6 max-w-md text-xl">Find out what your visitors already think of your page.</p>
+          <div className="mt-10 max-w-2xl">
+            <RoastForm tone="brand" />
           </div>
-          <p className="mt-4 text-sm text-fg3">Public pages only</p>
+          <p className="hand mt-6 -rotate-2 text-3xl text-paper">public pages only. no hard feelings.</p>
         </div>
-        <TerminalDemo />
+        <div className="lg:col-span-5">
+          <TerminalDemo />
+        </div>
       </div>
     </section>
   );
