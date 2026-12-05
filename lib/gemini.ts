@@ -1,12 +1,15 @@
 import "server-only";
-import { GoogleGenAI, HarmBlockThreshold, HarmCategory } from "@google/genai";
+import { ApiError, GoogleGenAI, HarmBlockThreshold, HarmCategory } from "@google/genai";
+import { ZodError } from "zod";
 import { ROAST_SYSTEM_INSTRUCTION } from "@/lib/prompts/roast-system";
 import { roastAIDataSchema } from "@/lib/schemas";
 import type { RoastAIData } from "@/lib/types";
 import type { ScrapeResult } from "@/lib/microlink";
 import { logMetric, metricIds, type CallContext } from "@/lib/metric";
 
-const MODEL = "gemini-2.5-flash";
+// gemini-2.5-flash yangi foydalanuvchilarga yopilgan: generateContent 404 NOT_FOUND qaytaradi
+// (GET /models/gemini-2.5-flash esa hali 200 beradi). Google xato javobida shu modelni tavsiya qiladi.
+const MODEL = "gemini-3.5-flash-lite";
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
 async function fetchScreenshot(url: string): Promise<{ data: string; mimeType: string } | null> {
@@ -32,6 +35,31 @@ async function fetchScreenshot(url: string): Promise<{ data: string; mimeType: s
 function extractJson(raw: string): unknown {
   const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   return JSON.parse(cleaned);
+}
+
+/** API xatosidan log uchun qisqa maydonlar: HTTP status va xato kodi (masalan NOT_FOUND), xabar matnisiz. */
+function apiErrorFields(e: unknown): { httpStatus?: number; errorCode?: string } {
+  if (e instanceof ApiError) {
+    let errorCode: string | undefined;
+    try {
+      errorCode = (JSON.parse(e.message) as { error?: { status?: string } }).error?.status;
+    } catch {
+      // Xabar JSON emas: faqat HTTP status yoziladi.
+    }
+    return { httpStatus: e.status, errorCode };
+  }
+  return { errorCode: e instanceof Error ? e.name : "unknown" };
+}
+
+/** Yaroqsiz javob sababi: zod xatolari `path: message` ko'rinishida (model matnisiz), aks holda JSON xatosi. */
+function describeInvalid(e: unknown): string {
+  if (e instanceof ZodError) {
+    return e.issues
+      .slice(0, 10)
+      .map((i) => `${i.path.map(String).join(".") || "(root)"}: ${i.message}`)
+      .join("; ");
+  }
+  return e instanceof Error ? e.message.slice(0, 200) : "noma'lum xato";
 }
 
 export class RoastGenerationError extends Error {}
@@ -99,6 +127,7 @@ export async function generateRoast(
         service: "gemini",
         op: "generate",
         status: "error",
+        ...apiErrorFields(e),
         attempt: attempt + 1,
         durationMs: Date.now() - started,
         ...metricIds(ctx),
@@ -120,16 +149,22 @@ export async function generateRoast(
       return { ...parsed, score: Math.round(parsed.score * 10) / 10 };
     } catch (e) {
       lastError = e;
+      // Bo'sh javob ko'pincha xavfsizlik filtri (SAFETY) yoki MAX_TOKENS sababli: sababni log'ga yozamiz.
+      const reason = {
+        finishReason: response.candidates?.[0]?.finishReason,
+        blockReason: response.promptFeedback?.blockReason,
+      };
       logMetric({
         service: "gemini",
         op: "generate",
         status: "ok",
         valid: false,
+        ...reason,
         attempt: attempt + 1,
         durationMs: Date.now() - started,
         ...metricIds(ctx),
       });
-      console.error(`[gemini] invalid output, attempt ${attempt + 1}`, e);
+      console.error(`[gemini] invalid output, attempt ${attempt + 1}`, { ...reason, problem: describeInvalid(e) });
     }
   }
   throw new RoastGenerationError(
