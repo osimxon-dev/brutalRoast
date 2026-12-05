@@ -39,6 +39,24 @@ export async function scrapeSite(url: string, ctx: CallContext = {}): Promise<Sc
   }
 }
 
+// Kalitli so'rov faqat pro.microlink.io ga: api.microlink.io kalitni ko'rsa 400 EPRO qaytaradi.
+const FREE_ENDPOINT = "https://api.microlink.io/";
+const PRO_ENDPOINT = "https://pro.microlink.io/";
+// Microlink o'zi 30s (bepul kalit) dan keyin ETIMEOUT qaytaradi; aniq kodni olish uchun biroz ko'proq kutamiz.
+const TIMEOUT_MS = 35_000;
+
+type MicrolinkResponse = {
+  status?: string;
+  code?: string;
+  message?: string;
+  data?: {
+    title?: string | null;
+    description?: string | null;
+    screenshot?: { url?: string } | null;
+    text?: { text?: string } | string | null;
+  };
+};
+
 async function fetchSite(url: string): Promise<ScrapeResult> {
   const params = new URLSearchParams({
     url,
@@ -46,27 +64,22 @@ async function fetchSite(url: string): Promise<ScrapeResult> {
     meta: "true",
     "data.text.selector": "body",
     "data.text.type": "text",
-    viewport: JSON.stringify({ width: 1440, height: 900 }),
+    "viewport.width": "1440",
+    "viewport.height": "900",
   });
-  const headers: Record<string, string> = {};
-  if (process.env.MICROLINK_API_KEY) headers["x-api-key"] = process.env.MICROLINK_API_KEY;
+  const apiKey = process.env.MICROLINK_API_KEY?.trim();
+  const endpoint = apiKey ? PRO_ENDPOINT : FREE_ENDPOINT;
+  const headers: Record<string, string> = apiKey ? { "x-api-key": apiKey } : {};
 
-  const res = await fetch(`https://api.microlink.io/?${params}`, {
+  const res = await fetch(`${endpoint}?${params}`, {
     headers,
-    signal: AbortSignal.timeout(30_000),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!res.ok) throw new MicrolinkError(`Microlink xatosi: ${res.status}`, res.status);
-  const json = (await res.json()) as {
-    status: string;
-    data?: {
-      title?: string | null;
-      description?: string | null;
-      screenshot?: { url?: string } | null;
-      text?: { text?: string } | string | null;
-    };
-  };
-  if (json.status !== "success" || !json.data) {
-    throw new MicrolinkError("Saytni o'qib bo'lmadi", `microlink:${json.status}`);
+  const json = (await res.json().catch(() => null)) as MicrolinkResponse | null;
+  if (!res.ok || json?.status !== "success" || !json.data) {
+    // Microlink xato kodini javob tanasida beradi (EPRO, EAUTH, ERATE, ETIMEOUT...): u log va metrikaga tushadi.
+    const code = json?.code ?? `http_${res.status}`;
+    throw new MicrolinkError(`Microlink ${code}: ${json?.message ?? res.statusText}`, code);
   }
 
   const raw = json.data.text;
