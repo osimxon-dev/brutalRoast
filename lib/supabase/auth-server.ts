@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { supabaseOrigin } from "@/lib/supabase/url";
 
 // Sessiya cookie'lari bilan ishlaydigan Supabase client (foydalanuvchi nomidan).
@@ -46,8 +47,13 @@ export async function createAuthClient() {
 /**
  * Joriy foydalanuvchi, login qilmagan (yoki auth sozlanmagan) bo'lsa null.
  * React cache: bir so'rov ichida (metadata + sahifa) Supabase'ga bir marta murojaat qilinadi.
+ *
+ * connection(): supabase-js sessiya muddatini Date.now() bilan tekshiradi. Cache Components'da
+ * Date.now() prerender (masalan <Link> oldindan yuklagan App Shell) paytida xato beradi, shuning uchun
+ * auth tekshiruvi faqat haqiqiy so'rov vaqtida ishlaydi. Chaqiruvchilar <Suspense> ichida bo'lishi kerak.
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  await connection();
   const supabase = await createAuthClient();
   if (!supabase) return null;
   const { data, error } = await supabase.auth.getUser();
