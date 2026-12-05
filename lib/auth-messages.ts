@@ -10,7 +10,7 @@ export const AUTH_ERRORS = {
   weak_password: "Choose a stronger password.",
   rate_limited: "Too many attempts. Try again in a few minutes.",
   google_failed: "Google sign-in failed. Please try again.",
-  link_invalid: "This link has expired or is invalid. Please sign in again.",
+  link_invalid: "This link has expired or was already used. If you already confirmed your email, just sign in.",
   signup_failed: "Could not create your account. Please try again.",
   email_invalid: "Supabase rejected this email address. Use a real email address.",
   signup_disabled: "Sign-up is currently disabled.",
