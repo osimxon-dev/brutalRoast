@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assertPublicUrl } from "@/lib/validate-url";
 import { scrapeSite } from "@/lib/microlink";
-import { generateRoast } from "@/lib/gemini";
+import { generateRoastWith } from "@/lib/roast-generate";
+import { resolveProvider, selectableModelSlugs } from "@/lib/providers";
 import { createServiceClient } from "@/lib/supabase/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { isFlagged } from "@/lib/moderation";
@@ -12,7 +13,9 @@ import { getCurrentUser } from "@/lib/supabase/auth-server";
 
 export const maxDuration = 120;
 
-const bodySchema = z.object({ url: z.string() });
+// model ixtiyoriy: yuborilmasa standart Gemini. Faqat ruxsat ro'yxatidagi (registry ∩ live) slug qabul qilinadi.
+const bodySchema = z.object({ url: z.string(), model: z.enum(selectableModelSlugs()).optional() });
+const MODEL_ERROR = "This model is not available.";
 
 export async function POST(req: Request) {
   const requestId = randomUUID();
@@ -24,7 +27,12 @@ export async function POST(req: Request) {
 
   const body = bodySchema.safeParse(await req.json().catch(() => null));
   if (!body.success) {
-    return NextResponse.json({ error: "Enter your site address." }, { status: 400 });
+    const badModel = body.error.issues.some((i) => i.path[0] === "model");
+    return NextResponse.json({ error: badModel ? MODEL_ERROR : "Enter your site address." }, { status: 400 });
+  }
+  const provider = resolveProvider(body.data.model);
+  if (!provider) {
+    return NextResponse.json({ error: MODEL_ERROR }, { status: 400 });
   }
 
   let url: string;
@@ -83,7 +91,7 @@ export async function POST(req: Request) {
 
   let ai;
   try {
-    ai = await generateRoast(url, scraped, ctx);
+    ai = await generateRoastWith(provider, url, scraped, ctx);
   } catch (e) {
     console.error("[roast] AI failed", url, e);
     return NextResponse.json({ error: "The AI could not roast your site. Please try again." }, { status: 500 });
