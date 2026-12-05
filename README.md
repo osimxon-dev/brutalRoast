@@ -2,21 +2,22 @@
 
 Paste a landing page URL, get a brutally honest AI roast: a score out of 10, a savage summary and three roasted problems for free. A paid **Fix Blueprint** ($5 per roast) adds a rewritten hero, three value propositions and seven fixes with exact copy.
 
-> Status: early development. Roast creation, result pages and the landing page work. Payments (LemonSqueezy webhook and paywall unlock) are not implemented yet.
+> Status: live at https://brutalroast.vercel.app. Sign-in, roast creation, result pages, the landing page and the AI models directory work. Payments (LemonSqueezy checkout, webhook and paywall unlock) are not implemented yet.
 
 ## How it works
 
-1. `POST /api/roast` validates the URL (SSRF-safe), scrapes it with Microlink (screenshot, meta, text), asks Gemini for a structured roast, validates it with zod and stores it in Supabase.
+1. `POST /api/roast` requires a signed-in user, validates the URL (SSRF-safe), returns the user's own roast of the same URL from the last 24 hours if there is one, applies per-user and per-IP rate limits, scrapes it with Microlink (screenshot, meta, text), asks Gemini for a structured roast, validates it with zod and stores it in Supabase.
 2. The browser is redirected to `/roast/[id]`, which reads the result through `GET /api/roast/[id]`.
-3. `paid_solution` must only ever be returned when `is_paid = true`.
+3. The free part of a report is public to anyone with the link. `paid_solution` is only returned when `is_paid = true` and the viewer owns the roast.
 
 ## Stack
 
 - Next.js (App Router), React, TypeScript
 - Tailwind CSS 4, shadcn/ui, Lucide
-- Supabase (Postgres, service-role access from the server only)
-- Microlink (screenshots and page text), Google Gemini (`gemini-2.5-flash`)
+- Supabase (Postgres with service-role access from the server only; Auth with email/password and Google)
+- Microlink (screenshots and page text), Google Gemini (`gemini-3.5-flash-lite`)
 - zod for input and AI output validation
+- Vitest for unit tests
 
 ## Getting started
 
@@ -26,7 +27,7 @@ Requires Node.js 22+ and npm.
 npm install
 ```
 
-Create `.env.local` in the project root:
+Copy `.env.example` to `.env.local` and fill it in:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=
@@ -46,7 +47,9 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 | `GEMINI_API_KEY` | Roast generation |
 | `NEXT_PUBLIC_APP_URL` | Absolute URLs for metadata and social previews |
 
-Create the database table by running `supabase/migrations/0001_roasts.sql` in the Supabase SQL editor (or with the Supabase CLI).
+Create the database schema by running every file in `supabase/migrations/` in order (`0001_roasts.sql` through `0004_roast_user_id.sql`) in the Supabase SQL editor (or with the Supabase CLI).
+
+For Google sign-in, enable the Google provider in Supabase Auth and add `<NEXT_PUBLIC_APP_URL>/auth/callback` to the allowed redirect URLs.
 
 ```bash
 npm run dev
@@ -62,8 +65,9 @@ Open http://localhost:3000. The landing page is at `/`, the roast form at `/roas
 | `npm run build` | Production build |
 | `npm run start` | Run the production build |
 | `npm run lint` | ESLint |
+| `npm test` | Vitest unit tests |
 
-Run `npm run build` and `npm run lint` before opening a pull request.
+Run `npm run build`, `npm run lint` and `npm test` before opening a pull request.
 
 ## Project structure
 
@@ -72,11 +76,17 @@ app/
   page.tsx                 Landing page
   roast/page.tsx           URL form
   roast/[id]/              Result page, OG image, not-found
+  login/, signup/          Auth pages
+  auth/                    Server actions and OAuth/email callback
+  models/, vendors/        AI models directory
+  sitemap.ts               Sitemap
   api/roast/route.ts       POST: create a roast
   api/roast/[id]/route.ts  GET: read a roast
 components/
   landing/                 Landing sections
+  auth/, models/           Auth forms, models directory parts
   ui/                      shadcn/ui components
+proxy.ts                   Refreshes the Supabase session on each request
 lib/
   types.ts                 Shared contract (RoastAIData, RoastPublic)
   schemas.ts               zod schema for AI output
@@ -84,7 +94,13 @@ lib/
   microlink.ts             Scraping
   validate-url.ts          URL validation and SSRF protection
   prompts/roast-system.ts  System instruction
+  roast-results.ts         Reads a roast, gates paid_solution
+  persist-roast.ts         Saves a roast with retry and error_log fallback
+  rate-limit.ts            Per-user and per-IP limits
+  moderation.ts            Flags unsafe AI output
+  models.ts                AI models directory data
   supabase/server.ts       Service-role client
+  supabase/auth-server.ts  Auth client and current user
 supabase/migrations/       SQL migrations
 ```
 
@@ -104,5 +120,6 @@ Read `AGENTS.md` first. In short:
 - [x] Landing page and result pages with social previews
 - [ ] LemonSqueezy checkout and signed webhook
 - [ ] Paywall and unlocked Fix Blueprint
-- [ ] Rate limiting and 24-hour result caching
-- [ ] Production deploy
+- [x] Sign-in (email and Google)
+- [x] Rate limiting and 24-hour result caching
+- [x] Production deploy
