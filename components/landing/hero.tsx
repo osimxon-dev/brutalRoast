@@ -1,74 +1,152 @@
-import Link from "next/link";
-import { ArrowDown } from "lucide-react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import { RoastForm } from "@/components/landing/roast-form";
-import { InkTrail } from "@/components/landing/ink-trail";
-import { GradeCard } from "@/components/landing/grade-card";
+import { zoomFrame } from "@/lib/report-zoom";
+import { useScrollProgress } from "@/lib/use-scroll-progress";
 
-const FACTS = ["Free roast in under a minute", "$5 for the full fix", "Public pages only"];
+type Geometry = { lift: number; overflow: number; minScale: number; motion: boolean };
 
-export function Hero() {
+/**
+ * Hero va asosiy lahza bitta pin qilingan sahnada (spec 8-bo'lim).
+ * Boshida: sarlavha, forma va pastda kichik hisobot kartasi. Scroll bilan hero yo'qoladi, karta kattalashadi,
+ * keyin baho, 3 ta xato va qulflangan qism chiqadi. React qayta render qilinmaydi: faqat CSS o'zgaruvchilari.
+ */
+export function Hero({ score, children }: { score: number; children: ReactNode }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const geo = useRef<Geometry>({ lift: 0, overflow: 0, minScale: 0.85, motion: false });
+  const progress = useRef(0);
+
+  function apply(p: number) {
+    const el = sectionRef.current;
+    const g = geo.current;
+    if (!el || !g.motion) return;
+    const f = zoomFrame(p, { minScale: g.minScale, score });
+    const s = el.style;
+    const [si, sd] = f.scoreValue.toFixed(1).split(".");
+    s.setProperty("--p", p.toFixed(4));
+    s.setProperty("--hero-o", f.heroOpacity.toFixed(3));
+    s.setProperty("--hero-y", `${f.heroY.toFixed(1)}px`);
+    s.setProperty("--card-s", f.cardScale.toFixed(4));
+    s.setProperty("--card-y", `${(-g.lift * f.grow - g.overflow * f.contentShift).toFixed(1)}px`);
+    s.setProperty("--score-o", f.scoreOpacity.toFixed(3));
+    s.setProperty("--si", si);
+    s.setProperty("--sd", sd);
+    f.points.forEach((v, i) => s.setProperty(`--pt-${i}`, v.toFixed(3)));
+    s.setProperty("--lock-o", f.lockedOpacity.toFixed(3));
+    // Yo'qolgan hero matni kartaga tegishli bosishlarni ushlamasin.
+    if (heroRef.current) heroRef.current.style.pointerEvents = f.heroOpacity < 0.05 ? "none" : "";
+  }
+
+  useScrollProgress(
+    sectionRef,
+    (p) => {
+      progress.current = p;
+      apply(p);
+    },
+    "pin",
+  );
+
+  // Geometriya: karta qancha ko'tariladi va ekranga sig'masa qancha suriladi. O'lcham o'zgarganda qayta o'lchanadi.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const card = cardRef.current;
+    const stage = card?.parentElement;
+    if (!section || !card || !stage) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function measure() {
+      if (!section || !card || !stage) return;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const headerSpace =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-space")) * rem || 64;
+      const finalTop = headerSpace + 16;
+      const minScale = parseFloat(getComputedStyle(section).getPropertyValue("--zoom-s0")) || 0.85;
+      geo.current = {
+        lift: card.offsetTop - finalTop,
+        overflow: Math.max(0, card.offsetHeight - (stage.clientHeight - finalTop - 24)),
+        minScale,
+        motion: !reduce.matches,
+      };
+      if (geo.current.motion) apply(progress.current);
+    }
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(stage);
+    ro.observe(card);
+    reduce.addEventListener("change", measure);
+    return () => {
+      ro.disconnect();
+      reduce.removeEventListener("change", measure);
+    };
+    // apply/score bir xil qoladi; faqat bir marta ulanadi.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function sectionBounds() {
+    const section = sectionRef.current!;
+    const top = window.scrollY + section.getBoundingClientRect().top;
+    return { top, range: section.offsetHeight - window.innerHeight };
+  }
+
+  // Klaviatura: ko'rinmay qolgan qismga fokus tushsa, sahna o'sha holatga o'tadi.
+  // Brauzer fokusdagi elementni o'zi ham ko'rinishga suradi, shuning uchun bizniki keyingi kadrda.
+  function onFocus(e: FocusEvent<HTMLElement>) {
+    if (!geo.current.motion) return;
+    const inHero = heroRef.current?.contains(e.target);
+    const inCard = cardRef.current?.contains(e.target);
+    requestAnimationFrame(() => {
+      // overflow: clip'ni bilmaydigan brauzerlarda sahna ichidan surilgan bo'lishi mumkin.
+      const stage = cardRef.current?.parentElement;
+      if (stage) stage.scrollTop = 0;
+      const { top, range } = sectionBounds();
+      // progress.current hali eski bo'lishi mumkin: holatni hozirgi scroll'dan hisoblaymiz.
+      const p = Math.min(1, Math.max(0, (window.scrollY - top) / Math.max(1, range)));
+      if (inHero && p > 0.05) window.scrollTo({ top, behavior: "instant" });
+      else if (inCard && p < 0.92) window.scrollTo({ top: top + range, behavior: "instant" });
+    });
+  }
+
+  // "See an example": scroll'ni boshlaydi va lahzani oxirigacha ko'rsatadi.
+  function onExample(e: MouseEvent<HTMLAnchorElement>) {
+    if (!geo.current.motion) return;
+    e.preventDefault();
+    const { top, range } = sectionBounds();
+    window.scrollTo({ top: top + range * 0.9, behavior: "smooth" });
+  }
+
+  const [si, sd] = score.toFixed(1).split(".");
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="hero-title"
-      className="paper-ruled relative overflow-hidden border-b-2 border-ink bg-bg [--margin-x:1.25rem] sm:[--margin-x:2.25rem]"
+      onFocus={onFocus}
+      className="zoom"
+      style={{ "--si": si, "--sd": sd } as CSSProperties}
     >
-      <InkTrail />
-
-      <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-[90rem] flex-col justify-center px-5 py-12 sm:px-8 sm:pl-14 lg:py-10">
-        <p className="kicker enter-rise flex items-center gap-2">
-          <span aria-hidden className="size-2 bg-brand" />
-          AI landing page roast · scored out of 10
-        </p>
-
-        <h1 id="hero-title" className="display mt-6 text-[clamp(2.5rem,6.5vw,6.2rem)]">
-          <span className="enter-rise block [--d:80ms]">Your landing page</span>
-          <span className="enter-rise block [--d:180ms]">
-            is{" "}
-            <span className="relative inline-block">
-              <del className="relative no-underline">
-                boring
-                <span
-                  aria-hidden
-                  className="enter-strike absolute -inset-x-[3%] top-[46%] h-[0.1em] -rotate-2 bg-brand [--d:950ms]"
-                />
-              </del>{" "}
-              <ins className="hand enter-write absolute -top-[0.62em] left-[18%] -rotate-6 text-[0.62em] tracking-normal whitespace-nowrap normal-case no-underline [--d:1350ms]">
-                fixable.
-              </ins>
-            </span>
-          </span>
-        </h1>
-
-        <div className="mt-10 grid items-center gap-12 lg:mt-8 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6">
-            <p className="enter-rise max-w-xl text-lg leading-relaxed text-fg2 [--d:300ms] sm:text-xl">
-              Paste a URL. An AI reads your page the way a stranger does, scores it out of 10, then hands you the
-              exact copy to fix it.
-            </p>
-            <div className="enter-rise mt-8 max-w-2xl [--d:400ms]">
-              <RoastForm />
-            </div>
-            <ul className="enter-rise mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium [--d:500ms]">
-              {FACTS.map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <span aria-hidden className="hand text-xl leading-none">
-                    ✓
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="#how"
-              className="link-draw enter-rise mt-8 inline-flex min-h-11 items-center gap-2 font-semibold [--d:600ms]"
-            >
-              Watch a roast happen
-              <ArrowDown className="size-4" aria-hidden />
-            </Link>
+      <div className="zoom-stage">
+        <div ref={heroRef} className="zoom-hero mx-auto w-full max-w-[64rem] px-5 text-center sm:px-6">
+          <h1 id="hero-title" className="headline text-[clamp(2.75rem,7.6vw,5.75rem)] tracking-[-0.045em]">
+            Every reason people leave.
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-[clamp(1.1875rem,2.2vw,1.5rem)] leading-snug tracking-[-0.02em] text-fg2">
+            Paste a URL. Get a score out of 10 and the exact fix.
+          </p>
+          <div className="mx-auto mt-8 max-w-xl">
+            <RoastForm />
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <GradeCard />
-          </div>
+          <a href="#example" onClick={onExample} className="link-more mt-2 text-[1.0625rem]">
+            See an example
+            <ChevronRight className="size-4" />
+          </a>
+        </div>
+        <div ref={cardRef} className="zoom-card mx-auto w-[calc(100%-2rem)] max-w-[1100px] md:w-[92%]">
+          {children}
         </div>
       </div>
     </section>

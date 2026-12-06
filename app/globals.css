@@ -278,6 +278,105 @@
     text-underline-offset: 0.25em;
   }
 
+  /*
+   * ---- Bosh sahifa: hisobotga yaqinlashish (spec 8-bo'lim) ----
+   * Asosiy holat statik: hammasi to'liq ko'rinadi (reduced motion, JS yo'q).
+   * Harakat faqat prefers-reduced-motion: no-preference ichida; JS faqat CSS o'zgaruvchilarini yozadi.
+   * O'zgaruvchilarning standart qiymati p = 0 holati, shuning uchun JS yuklanguncha ham sakrash bo'lmaydi.
+   */
+  .zoom {
+    --zoom-s0: 0.85;
+    position: relative;
+    margin-top: calc(-1 * var(--header-space));
+  }
+  .zoom-stage {
+    position: relative;
+    padding-top: calc(var(--header-space) + 3.5rem);
+    padding-bottom: 5rem;
+  }
+  .zoom-card {
+    margin-top: 3rem;
+  }
+  .zoom-score-ghost {
+    display: none;
+  }
+  /* Baho raqami: ko'rinadigan sanoq CSS'da (alt matni bo'sh), haqiqiy baho sr-only matnda turadi. */
+  .zoom-score-num {
+    counter-reset: si var(--si, 0) sd var(--sd, 0);
+  }
+  .zoom-score-num::before {
+    content: counter(si) "." counter(sd);
+    content: counter(si) "." counter(sd) / "";
+  }
+  .zoom-score-num::after {
+    content: "/10";
+    content: "/10" / "";
+    margin-left: 0.12em;
+    font-size: 0.28em;
+    letter-spacing: -0.01em;
+    color: var(--color-fg2);
+  }
+
+  @media (min-width: 768px) {
+    .zoom {
+      --zoom-s0: 0.62;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom {
+      height: 220svh;
+    }
+    /* clip: hidden'dan farqli, fokus yoki scrollIntoView sahnaning o'zini ichidan surolmaydi. */
+    .zoom-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      overflow: clip;
+      padding-bottom: 0;
+    }
+    .zoom-hero {
+      opacity: var(--hero-o, 1);
+      transform: translate3d(0, var(--hero-y, 0px), 0);
+    }
+    .zoom-card {
+      transform-origin: 50% 0;
+      transform: translate3d(0, var(--card-y, 0px), 0) scale(var(--card-s, var(--zoom-s0)));
+      will-change: transform;
+    }
+    .zoom-score {
+      opacity: var(--score-o, 0);
+    }
+    .zoom-score-ghost {
+      display: block;
+      opacity: calc(1 - var(--score-o, 0));
+    }
+    .zoom-pt-0,
+    .zoom-pt-1,
+    .zoom-pt-2 {
+      opacity: var(--o, 0);
+      transform: translate3d(0, calc((1 - var(--o, 0)) * 1rem), 0);
+    }
+    .zoom-pt-0 {
+      --o: var(--pt-0, 0);
+    }
+    .zoom-pt-1 {
+      --o: var(--pt-1, 0);
+    }
+    .zoom-pt-2 {
+      --o: var(--pt-2, 0);
+    }
+    .zoom-locked {
+      opacity: var(--lock-o, 0);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .zoom {
+      height: 300svh;
+    }
+  }
+
   /* ---- Eskidan qolgan, 5-qadamda o'chiriladi ---- */
   .btn-paper,
   .btn-red {
