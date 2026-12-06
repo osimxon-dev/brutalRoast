@@ -3,6 +3,13 @@ import { MODELS } from "@/lib/models";
 import { createGeminiProvider } from "@/lib/providers/gemini";
 import type { RoastProvider } from "@/lib/providers/types";
 
+/** lib/models.ts dagi API ID: provayderga aynan shu qiymat yuboriladi. Slug ro'yxatda bo'lmasa — xato. */
+function apiIdOf(slug: string): string {
+  const model = MODELS.find((m) => m.slug === slug);
+  if (!model) throw new Error(`lib/models.ts da "${slug}" yo'q`);
+  return model.apiId;
+}
+
 type Entry = {
   /** Roast formasidagi tanlovda ko'rinadigan nom: haqiqatan chaqiriladigan model. */
   label: string;
@@ -13,9 +20,9 @@ type Entry = {
 // Ro'yxatda yo'q har qanday slug (shu jumladan senzurasiz variantlar) shu tuzilish bilan rad etiladi.
 // Gateway (lib/providers/experiential.ts) modellari sinovdan (Ilova 5, B5–B6) o'tmaguncha bu yerga qo'shilmaydi.
 const REGISTRY: Record<string, Entry> = {
-  // Diqqat: lib/models.ts dagi bu yozuvning nomi ("Gemini 2.5 Flash") eskirgan. Aslida
-  // lib/providers/gemini.ts dagi GEMINI_MODEL chaqiriladi; formada shu haqiqiy nom ko'rsatiladi.
-  "gemini-2-5-flash": { label: "Gemini 3.5 Flash-Lite", create: () => createGeminiProvider() },
+  // Diqqat: lib/models.ts dagi bu yozuvning slug va nomi ("Gemini 2.5 Flash") eskirgan. Chaqiriladigan
+  // model ID'si shu yozuvning apiId maydonidan olinadi (gemini-3.5-flash-lite); formada haqiqiy nom ko'rsatiladi.
+  "gemini-2-5-flash": { label: "Gemini 3.5 Flash-Lite", create: () => createGeminiProvider(apiIdOf("gemini-2-5-flash")) },
 };
 
 function isLive(slug: string): boolean {

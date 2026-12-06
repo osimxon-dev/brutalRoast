@@ -39,7 +39,8 @@ export type Model = {
   slug: string;
   /**
    * Model ID as the provider API expects it (dots, e.g. `claude-sonnet-5.5`).
-   * Not used for routing: lib/providers/index.ts decides which model is called.
+   * For a live model this is the exact ID lib/providers/index.ts sends to the provider.
+   * lib/providers/index.ts still decides which slugs are allowed.
    */
   apiId: string;
   name: string;
@@ -58,7 +59,9 @@ export type Model = {
 export const MODELS: Model[] = [
   {
     slug: "gemini-2-5-flash",
-    apiId: "gemini-2.5-flash",
+    // Live entry: the ID actually called. gemini-2.5-flash returns 404 for new keys (see lib/providers/gemini.ts).
+    // Slug and name are stale; renaming them changes URLs and is a separate decision.
+    apiId: "gemini-3.5-flash-lite",
     name: "Gemini 2.5 Flash",
     vendor: "google",
     kind: "Fast",
