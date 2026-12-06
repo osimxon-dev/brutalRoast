@@ -1,33 +1,79 @@
 import Link from "next/link";
 import { signOut } from "@/app/auth/actions";
-import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/supabase/auth-server";
 
-// Server komponent: cookie o'qiydi, shuning uchun chaqiruvchi uni <Suspense> ichiga o'rashi kerak (cacheComponents).
-export async function AccountStatus() {
-  const user = await getCurrentUser();
+type Variant = "page" | "header" | "menu";
 
-  if (!user) {
+const headerLink =
+  "inline-flex min-h-11 items-center rounded-full px-3 text-[0.9375rem] text-fg/80 transition-colors hover:text-fg";
+const textLink = "text-link hover:underline underline-offset-4";
+
+/** Tizimga kirmagan holat. Suspense fallback sifatida ham ishlatiladi. */
+export function SignInLink({ variant = "page" }: { variant?: Variant }) {
+  if (variant === "header") {
     return (
-      <p className="mt-6 text-sm text-fg2">
-        <Link href="/login" className="font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4">
+      <Link href="/login" className={headerLink}>
+        Sign in
+      </Link>
+    );
+  }
+  if (variant === "menu") {
+    return (
+      <p className="text-lg text-fg2">
+        <Link href="/login" className={`${textLink} inline-flex min-h-11 items-center`}>
           Sign in
         </Link>{" "}
         or{" "}
-        <Link href="/signup" className="font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4">
-          sign up
-        </Link>{" "}
-        to roast your site.
+        <Link href="/signup" className={`${textLink} inline-flex min-h-11 items-center`}>
+          create an account
+        </Link>
       </p>
+    );
+  }
+  return (
+    <p className="text-[0.9375rem] text-fg2">
+      <Link href="/login" className={textLink}>
+        Sign in
+      </Link>{" "}
+      or{" "}
+      <Link href="/signup" className={textLink}>
+        create a free account
+      </Link>{" "}
+      to roast your page.
+    </p>
+  );
+}
+
+// Server komponent: cookie o'qiydi, shuning uchun chaqiruvchi uni <Suspense> ichiga o'rashi kerak (cacheComponents).
+export async function AccountStatus({ variant = "page" }: { variant?: Variant }) {
+  const user = await getCurrentUser();
+  if (!user) return <SignInLink variant={variant} />;
+
+  const email = user.email ?? "your account";
+
+  if (variant === "header") {
+    return (
+      <form action={signOut} className="flex min-w-0 items-center">
+        <span className="hidden max-w-44 truncate px-2 text-sm text-fg2 lg:inline" title={email}>
+          <span className="sr-only">Signed in as </span>
+          {email}
+        </span>
+        <button type="submit" className={headerLink}>
+          Sign out
+        </button>
+      </form>
     );
   }
 
   return (
-    <form action={signOut} className="mt-6 flex flex-wrap items-center gap-3 text-sm text-fg2">
-      <span className="min-w-0 truncate">Signed in as {user.email ?? "your account"}</span>
-      <Button type="submit" variant="outline" size="sm">
+    <form action={signOut} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem] text-fg2">
+      <span className="min-w-0 truncate">Signed in as {email}</span>
+      <button
+        type="submit"
+        className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-fg transition-colors hover:bg-bg2"
+      >
         Sign out
-      </Button>
+      </button>
     </form>
   );
 }

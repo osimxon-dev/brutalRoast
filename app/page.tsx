@@ -1,31 +1,36 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/landing/hero";
-import { RoastMarquee } from "@/components/landing/roast-marquee";
-import { Autopsy } from "@/components/landing/autopsy";
-import { HeadlineTest } from "@/components/landing/headline-test";
-import { Sins } from "@/components/landing/sins";
+import { ExampleReport } from "@/components/landing/example-report";
+import { HowItWorks } from "@/components/landing/how-it-works";
 import { Pricing } from "@/components/landing/pricing";
-import { ModelsTeaser } from "@/components/landing/models-teaser";
-import { Faq } from "@/components/landing/faq";
-import { FinalCta } from "@/components/landing/final-cta";
+import { Closing } from "@/components/landing/closing";
+import { LANDING_EXAMPLE } from "@/lib/landing-example";
+
+// JS o'chiq bo'lsa: pin va yashirin qismlar yo'q, hisobot to'liq va statik ko'rinadi.
+const NO_SCRIPT_CSS = `
+.zoom{height:auto!important}
+.zoom-stage{position:relative!important;height:auto!important;overflow:visible!important;padding-bottom:5rem!important}
+.zoom-hero,.zoom-card,.zoom-score,.zoom-pt-0,.zoom-pt-1,.zoom-pt-2,.zoom-locked{opacity:1!important;transform:none!important}
+.zoom-score-ghost{display:none!important}
+`;
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <Hero />
-        <RoastMarquee />
-        <Autopsy />
-        <HeadlineTest />
-        <Sins />
+        <Hero score={LANDING_EXAMPLE.score}>
+          <ExampleReport />
+        </Hero>
+        <HowItWorks />
         <Pricing />
-        <ModelsTeaser />
-        <Faq />
-        <FinalCta />
+        <Closing />
       </main>
       <SiteFooter />
+      <noscript>
+        <style>{NO_SCRIPT_CSS}</style>
+      </noscript>
     </>
   );
 }

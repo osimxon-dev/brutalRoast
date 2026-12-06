@@ -7,7 +7,7 @@ import { authErrorText, authNoticeText } from "@/lib/auth-messages";
 import { getCurrentUser } from "@/lib/supabase/auth-server";
 
 export const metadata: Metadata = {
-  title: "Sign in | BrutalRoast AI",
+  title: "Sign in — BrutalRoast",
   robots: { index: false },
 };
 
@@ -26,7 +26,7 @@ export default function LoginPage({ searchParams }: { searchParams: SearchParams
       <SiteHeader />
       <main
         id="main"
-        className="paper-ruled flex flex-1 items-center justify-center bg-bg px-5 py-16 [--margin-x:1.25rem] sm:[--margin-x:2.25rem]"
+        className="flex flex-1 items-center justify-center px-5 py-16"
       >
         <Suspense fallback={null}>
           <LoginContent searchParams={searchParams} />
