@@ -47,7 +47,7 @@ export function InkTrail() {
         const b = points[i];
         if (b.t - a.t > 80) continue; // uzilish: alohida chiziqlar
         const age = (now - b.t) / LIFE;
-        ctx.strokeStyle = `rgba(226, 49, 27, ${0.85 * (1 - age)})`;
+        ctx.strokeStyle = `rgba(255, 59, 48, ${0.85 * (1 - age)})`;
         ctx.lineWidth = b.w * (1 - age * 0.5);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
