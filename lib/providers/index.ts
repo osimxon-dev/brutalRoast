@@ -29,9 +29,21 @@ function isLive(slug: string): boolean {
   return MODELS.some((m) => m.slug === slug && m.status === "live");
 }
 
+/** Senzurasiz variantlar hech qachon ishlatilmaydi (Ilova 4, 3-bo'lim): matnlardan birida shu so'z bo'lsa — true. */
+export function isUncensoredModel(...texts: (string | undefined)[]): boolean {
+  return texts.some((t) => t !== undefined && /uncensored/i.test(t));
+}
+
+/** Ruxsat: registry'da bor, lib/models.ts da live va slug, nom yoki label senzurasiz variant emas. */
+function isAllowed(slug: string): boolean {
+  if (!Object.hasOwn(REGISTRY, slug) || !isLive(slug)) return false;
+  const name = MODELS.find((m) => m.slug === slug)?.name;
+  return !isUncensoredModel(slug, name, REGISTRY[slug].label);
+}
+
 /** Roast uchun tanlash mumkin bo'lgan slug'lar (registry ∩ live). Birinchisi — standart. */
 export function selectableModelSlugs(): string[] {
-  return Object.keys(REGISTRY).filter(isLive);
+  return Object.keys(REGISTRY).filter(isAllowed);
 }
 
 export type SelectableModel = { slug: string; label: string };
@@ -47,6 +59,6 @@ export function selectableModels(): SelectableModel[] {
  */
 export function resolveProvider(slug?: string): RoastProvider | null {
   if (slug === undefined) return createGeminiProvider();
-  if (!Object.hasOwn(REGISTRY, slug) || !isLive(slug)) return null;
+  if (!isAllowed(slug)) return null;
   return REGISTRY[slug].create();
 }

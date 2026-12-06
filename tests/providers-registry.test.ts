@@ -64,6 +64,20 @@ describe("POST /api/roast model parameter", () => {
     expect(await res.json()).toEqual({ error: "This model is not available." });
   });
 
+  it("returns 400 for a model that is listed but not connected", async () => {
+    const res = await POST(roastRequest({ url: "https://example.com", model: "claude-sonnet-5-5" }));
+
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "This model is not available." });
+  });
+
+  it("falls back to the default Gemini provider when model is missing", async () => {
+    const res = await POST(roastRequest({ url: "http://127.0.0.1/" }));
+
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).not.toBe("This model is not available.");
+  });
+
   it("still answers 401 first when the user is signed out", async () => {
     getCurrentUser.mockResolvedValue(null);
 
