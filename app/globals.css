@@ -5,33 +5,41 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * "Red pen" tizimi: qog'oz fon, qora siyoh, bitta qizil ruchka.
- * Hamma sahifa shu tokenlardan foydalanadi (bg-bg, text-fg2, border-line ...).
+ * Yorug' tizim (spec 7-bo'lim): oq fon, qora matn, bitta qizil faqat baho va xato belgilari uchun.
+ * Yangi kod faqat bg, bg2, fg, fg2, line, accent, accent-text, link tokenlarini ishlatadi.
+ * Eski nomlar (ink, paper, card2, surface, brand, ...) faqat /roast/[id] uchun alias: rangi yangi.
  */
 @theme inline {
-  --color-bg: #f1ece1;
-  --color-bg2: #e7e0d0;
-  --color-card2: #faf7f1;
-  --color-line: #cdc3af;
-  --color-fg: #15130f;
-  --color-fg2: #47433b;
-  --color-fg3: #6b655a;
-  --color-ink: #15130f;
-  --color-paper: #f1ece1;
-  --color-brand: #e2311b;
-  --color-brand-deep: #b5240f;
-  --color-brand-light: #b5240f;
-  --color-danger: #c4261a;
-  --color-surface: #faf7f1;
-  --font-display: var(--font-archivo);
-  --font-hand: var(--font-caveat);
+  --color-bg: #ffffff;
+  --color-bg2: #f5f5f7;
+  --color-fg: #1d1d1f;
+  --color-fg2: #6e6e73;
+  --color-line: #d2d2d7;
+  --color-accent: #ff3b30;
+  --color-accent-text: #d70015;
+  --color-link: #0066cc;
+
+  /* Eski nomlar: yangi palitraga yo'naltirilgan aliaslar (natija sahifasi spec'ida olib tashlanadi). */
+  --color-fg3: var(--color-fg2);
+  --color-ink: var(--color-fg);
+  --color-paper: var(--color-bg);
+  --color-card2: var(--color-bg2);
+  --color-surface: var(--color-bg2);
+  --color-brand: var(--color-accent);
+  --color-brand-deep: var(--color-accent-text);
+  --color-brand-light: var(--color-accent-text);
+  --color-danger: var(--color-accent-text);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-sans);
+  --font-hand: var(--font-sans);
+  --font-heading: var(--font-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
   --color-muted: var(--muted);
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-jetbrains);
-  --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,7 +57,6 @@
   --color-input: var(--input);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -68,40 +75,42 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* shadcn o'zgaruvchilari: faqat yangi palitradan. */
 :root {
-  --background: #f1ece1;
-  --foreground: #15130f;
-  --card: #faf7f1;
-  --card-foreground: #15130f;
-  --popover: #faf7f1;
-  --popover-foreground: #15130f;
-  --primary: #15130f;
-  --primary-foreground: #f1ece1;
-  --secondary: #e7e0d0;
-  --secondary-foreground: #15130f;
-  --muted: #e7e0d0;
-  --muted-foreground: #47433b;
-  --accent: #e7e0d0;
-  --accent-foreground: #15130f;
-  --destructive: #c4261a;
-  --border: #cdc3af;
-  --input: #15130f;
-  --ring: #e2311b;
-  --chart-1: #e2311b;
-  --chart-2: #47433b;
-  --chart-3: #6b655a;
-  --chart-4: #cdc3af;
-  --chart-5: #e7e0d0;
-  --radius: 0.375rem;
-  --sidebar: #e7e0d0;
-  --sidebar-foreground: #15130f;
-  --sidebar-primary: #15130f;
-  --sidebar-primary-foreground: #f1ece1;
-  --sidebar-accent: #faf7f1;
-  --sidebar-accent-foreground: #15130f;
-  --sidebar-border: #cdc3af;
-  --sidebar-ring: #e2311b;
-  --header-h: 4rem;
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --card: #f5f5f7;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #1d1d1f;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f7;
+  --secondary-foreground: #1d1d1f;
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --accent: #f5f5f7;
+  --accent-foreground: #1d1d1f;
+  --destructive: #d70015;
+  --border: #d2d2d7;
+  --input: #d2d2d7;
+  --ring: #0066cc;
+  --chart-1: #ff3b30;
+  --chart-2: #1d1d1f;
+  --chart-3: #6e6e73;
+  --chart-4: #d2d2d7;
+  --chart-5: #f5f5f7;
+  --radius: 0.75rem;
+  --sidebar: #f5f5f7;
+  --sidebar-foreground: #1d1d1f;
+  --sidebar-primary: #1d1d1f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #1d1d1f;
+  --sidebar-border: #d2d2d7;
+  --sidebar-ring: #0066cc;
+  /* Suzuvchi header oqimda egallaydigan joy: 12px tepa + 52px kapsula. */
+  --header-space: 4rem;
 }
 
 @layer base {
@@ -110,32 +119,34 @@
   }
   html {
     @apply font-sans;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-top: calc(var(--header-space) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground;
-    font-variation-settings: "wdth" 100;
+    @apply bg-bg text-fg;
+    font-size: 1.0625rem;
+    line-height: 1.47;
+    letter-spacing: -0.01em;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
   }
   ::selection {
-    background: var(--color-brand);
-    color: var(--color-paper);
+    background: rgb(0 102 204 / 0.18);
   }
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 2px solid var(--color-link);
     outline-offset: 3px;
   }
 }
 
-/* Qog'oz donadorligi: butun sahifa ustida juda yengil shovqin. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.32;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer components {
@@ -144,253 +155,230 @@ body::before {
     top: 0.75rem;
     left: 0.75rem;
     z-index: 100;
-    padding: 0.75rem 1rem;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    background: var(--color-fg);
+    color: var(--color-bg);
+    font-weight: 500;
     transform: translateY(-200%);
   }
   .skip-link:focus-visible {
     transform: none;
   }
 
-  /* Katta, keng sarlavha harflari. */
-  .display {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
-    text-transform: uppercase;
-    letter-spacing: -0.025em;
-    line-height: 0.86;
+  /* Liquid glass: faqat header kapsulasida (spec 7-bo'lim). */
+  .glass-capsule {
+    background: rgb(255 255 255 / 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 8px 28px rgb(0 0 0 / 0.1);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-capsule {
+      background: rgb(255 255 255 / 0.92);
+    }
+  }
+
+  /* Sarlavhalar: 600, salbiy harf oralig'i, zich satr. */
+  .display,
+  .headline {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
   }
   .display-tight {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-variation-settings: "wdth" 112;
+    font-family: var(--font-sans);
+    font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 0.95;
+    line-height: 1.1;
   }
 
-  /* Qizil ruchka yozuvi. */
-  .hand {
-    font-family: var(--font-hand);
-    font-weight: 700;
-    color: var(--color-brand);
-    line-height: 1;
-  }
-
-  .kicker {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.02em;
-    color: var(--color-fg2);
-  }
-
-  /* Daftar varag'i: gorizontal chiziqlar va qizil hoshiya chizig'i. */
-  .paper-ruled {
-    background-image:
-      linear-gradient(to right, transparent calc(var(--margin-x, 2.25rem) - 1px), rgb(226 49 27 / 0.45) calc(var(--margin-x, 2.25rem) - 1px), rgb(226 49 27 / 0.45) calc(var(--margin-x, 2.25rem) + 1px), transparent calc(var(--margin-x, 2.25rem) + 1px)),
-      repeating-linear-gradient(to bottom, transparent 0 39px, rgb(21 19 15 / 0.07) 39px 40px);
-  }
-
-  /* Tugmalar: qattiq soya, hover'da ko'tariladi, bosilganda botadi. */
-  .btn-ink,
-  .btn-paper,
-  .btn-red {
+  /* Asosiy tugma: qora kapsula, oq matn. */
+  .btn-primary,
+  .btn-ink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.5rem;
-    border: 2px solid var(--color-ink);
-    font-weight: 700;
+    min-height: 2.75rem;
+    padding: 0 1.375rem;
+    border-radius: 9999px;
+    background: var(--color-fg);
+    color: var(--color-bg);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    transition:
-      transform 0.14s ease,
-      box-shadow 0.14s ease,
-      background-color 0.14s ease;
+    transition: opacity 0.15s ease;
     user-select: none;
   }
-  .btn-ink {
-    background: var(--color-ink);
-    color: var(--color-paper);
-    box-shadow: 4px 4px 0 var(--color-brand);
-  }
-  .btn-paper {
-    background: var(--color-card2);
-    color: var(--color-ink);
-    box-shadow: 4px 4px 0 var(--color-ink);
-  }
-  .btn-red {
-    background: var(--color-brand);
-    color: var(--color-paper);
-    box-shadow: 4px 4px 0 var(--color-ink);
-  }
-  .btn-ink:hover,
-  .btn-paper:hover,
-  .btn-red:hover {
-    transform: translate(-2px, -2px);
-  }
+  .btn-primary:hover,
   .btn-ink:hover {
-    box-shadow: 6px 6px 0 var(--color-brand);
+    opacity: 0.85;
   }
-  .btn-paper:hover,
-  .btn-red:hover {
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
-  .btn-ink:active,
-  .btn-paper:active,
-  .btn-red:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--color-ink);
-  }
-  .btn-ink:disabled,
-  .btn-paper:disabled,
-  .btn-red:disabled {
-    opacity: 0.6;
-    pointer-events: none;
+  .btn-primary:disabled,
+  .btn-primary[aria-disabled="true"] {
+    background: var(--color-line);
+    color: var(--color-fg);
+    opacity: 1;
+    cursor: not-allowed;
   }
 
-  /* Qattiq ramkali karta; havola bo'lsa 2px ko'tariladi. */
+  /* Ikkinchi darajali harakat: havola ko'rinishida ("Learn more ›"). */
+  .link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    color: var(--color-link);
+    font-weight: 400;
+  }
+  .link-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Karta: bg2, katta radius, soya va chegara yo'q. */
+  .card,
   .card-ink {
-    border: 2px solid var(--color-ink);
-    background: var(--color-card2);
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
-  a.card-ink {
-    transition:
-      transform 0.16s ease,
-      box-shadow 0.16s ease;
-  }
-  a.card-ink:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0 var(--color-ink);
+    background: var(--color-bg2);
+    border-radius: 1.75rem;
   }
 
-  /* Pastki chiziq hover'da chiziladi. */
+  /* Eski klasslar, neytral ko'rinishda (natija sahifasi uchun). */
+  .hand {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-fg);
+    line-height: 1.1;
+    rotate: none !important;
+  }
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--color-fg2);
+  }
+  .paper-ruled {
+    background-color: var(--color-bg);
+  }
   .link-draw {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 2px;
-    transition: background-size 0.25s ease;
-    padding-bottom: 2px;
+    text-decoration: none;
   }
   .link-draw:hover,
   .link-draw[aria-current="page"] {
-    background-size: 100% 2px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
-  /* Katakli to'r: tekshirish varag'idagi kataklar. */
-  .grid-ink {
-    background-image:
-      linear-gradient(rgb(21 19 15 / 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(21 19 15 / 0.08) 1px, transparent 1px);
-    background-size: 28px 28px;
+  /*
+   * ---- Bosh sahifa: hisobotga yaqinlashish (spec 8-bo'lim) ----
+   * Asosiy holat statik: hammasi to'liq ko'rinadi (reduced motion, JS yo'q).
+   * Harakat faqat prefers-reduced-motion: no-preference ichida; JS faqat CSS o'zgaruvchilarini yozadi.
+   * O'zgaruvchilarning standart qiymati p = 0 holati, shuning uchun JS yuklanguncha ham sakrash bo'lmaydi.
+   */
+  .zoom {
+    --zoom-s0: 0.85;
+    position: relative;
+    margin-top: calc(-1 * var(--header-space));
   }
-  .grid-paper {
-    background-image:
-      linear-gradient(rgb(241 236 225 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(241 236 225 / 0.07) 1px, transparent 1px);
-    background-size: 28px 28px;
+  .zoom-stage {
+    position: relative;
+    padding-top: calc(var(--header-space) + 3.5rem);
+    padding-bottom: 5rem;
+  }
+  .zoom-card {
+    margin-top: 3rem;
+  }
+  .zoom-score-ghost {
+    display: none;
+  }
+  /* Baho raqami: ko'rinadigan sanoq CSS'da (alt matni bo'sh), haqiqiy baho sr-only matnda turadi. */
+  .zoom-score-num {
+    counter-reset: si var(--si, 0) sd var(--sd, 0);
+  }
+  .zoom-score-num::before {
+    content: counter(si) "." counter(sd);
+    content: counter(si) "." counter(sd) / "";
+  }
+  .zoom-score-num::after {
+    content: "/10";
+    content: "/10" / "";
+    margin-left: 0.12em;
+    font-size: 0.28em;
+    letter-spacing: -0.01em;
+    color: var(--color-fg2);
   }
 
-  /* Tishli chekka: chekdagi qog'oz uzilishi. */
-  .receipt-edge {
-    --tooth: 14px;
-    mask:
-      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
-      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) / 2 + 1px) no-repeat;
+  @media (min-width: 768px) {
+    .zoom {
+      --zoom-s0: 0.62;
+    }
   }
-}
 
-/* ---------- Yuklanishda bir marta: chizish, yozish, muhr ---------- */
-
-@keyframes strike {
-  from {
-    transform: scaleX(0);
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom {
+      height: 220svh;
+    }
+    /* clip: hidden'dan farqli, fokus yoki scrollIntoView sahnaning o'zini ichidan surolmaydi. */
+    .zoom-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      overflow: clip;
+      padding-bottom: 0;
+    }
+    .zoom-hero {
+      opacity: var(--hero-o, 1);
+      transform: translate3d(0, var(--hero-y, 0px), 0);
+    }
+    .zoom-card {
+      transform-origin: 50% 0;
+      transform: translate3d(0, var(--card-y, 0px), 0) scale(var(--card-s, var(--zoom-s0)));
+      will-change: transform;
+    }
+    .zoom-score {
+      opacity: var(--score-o, 0);
+    }
+    .zoom-score-ghost {
+      display: block;
+      opacity: calc(1 - var(--score-o, 0));
+    }
+    .zoom-pt-0,
+    .zoom-pt-1,
+    .zoom-pt-2 {
+      opacity: var(--o, 0);
+      transform: translate3d(0, calc((1 - var(--o, 0)) * 1rem), 0);
+    }
+    .zoom-pt-0 {
+      --o: var(--pt-0, 0);
+    }
+    .zoom-pt-1 {
+      --o: var(--pt-1, 0);
+    }
+    .zoom-pt-2 {
+      --o: var(--pt-2, 0);
+    }
+    .zoom-locked {
+      opacity: var(--lock-o, 0);
+    }
   }
-}
-@keyframes write {
-  from {
-    clip-path: inset(-20% 100% -20% 0);
-  }
-  to {
-    clip-path: inset(-20% 0 -20% 0);
-  }
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-@keyframes stamp {
-  0% {
-    opacity: 0;
-    transform: scale(1.8) rotate(var(--r, -8deg));
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.94) rotate(var(--r, -8deg));
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(var(--r, -8deg));
-  }
-}
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
-}
-
-.enter-rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-.enter-strike {
-  transform-origin: left center;
-  animation: strike 0.45s cubic-bezier(0.6, 0, 0.3, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-.enter-write {
-  animation: write 0.9s steps(14, end) both;
-  animation-delay: var(--d, 0ms);
-}
-.enter-draw {
-  stroke-dasharray: 1;
-  animation: draw 0.8s cubic-bezier(0.6, 0, 0.3, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-.enter-stamp {
-  animation: stamp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-
-/* Sarlavha ostidagi qizil chiziq: o'qish jarayonini ko'rsatadi (faqat qo'llab-quvvatlovchi brauzerlarda). */
-.scroll-progress {
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-@keyframes grow-x {
-  to {
-    transform: scaleX(1);
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .zoom {
+      height: 300svh;
+    }
   }
 }
 
+/* Harakatni kamaytirish: barcha animatsiya va o'tishlar o'chadi (yuklanish belgisi ham). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -398,19 +386,5 @@ body::before {
     animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .scroll-progress {
-    display: none;
-  }
-  .hscroll {
-    height: auto !important;
-  }
-  .hscroll-sticky {
-    position: static !important;
-    height: auto !important;
-  }
-  .hscroll-track {
-    transform: none !important;
-    flex-wrap: wrap;
   }
 }

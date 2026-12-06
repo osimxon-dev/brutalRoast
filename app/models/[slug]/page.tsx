@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { buttonVariants } from "@/components/ui/button";
 import { StatusDot, VendorMark, visionLabel } from "@/components/models/parts";
 import { MODELS, modelBySlug, modelsByVendor, roastFit, vendorById } from "@/lib/models";
 
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/models/[slug]">):
   const m = modelBySlug(slug);
   if (!m) return {};
   return {
-    title: `${m.name} — AI models — BrutalRoast AI`,
+    title: `${m.name} — AI models — BrutalRoast`,
     description: m.summary,
   };
 }
@@ -34,7 +33,12 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   const next = MODELS[(index + 1) % MODELS.length];
 
   const facts: [string, React.ReactNode][] = [
-    ["Vendor", <Link key="v" href={`/vendors/${vendor.id}`} className="underline-offset-4 hover:text-brand-light hover:underline">{vendor.name}</Link>],
+    [
+      "Vendor",
+      <Link key="v" href={`/vendors/${vendor.id}`} className="text-link hover:underline">
+        {vendor.name}
+      </Link>,
+    ],
     ["Type", m.kind],
     ["Access", m.access],
     ["Reads screenshots", visionLabel(m.vision)],
@@ -44,77 +48,95 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   return (
     <>
       <SiteHeader />
-      <main id="main" className="flex-1 bg-bg text-fg">
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
-          <nav aria-label="Breadcrumb" className="text-sm text-fg3">
-            <Link href="/models" className="hover:text-fg">Models</Link>
+      <main id="main" className="flex-1">
+        <div className="mx-auto w-full max-w-[64rem] px-5 py-12 sm:px-6 md:py-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-fg2">
+            <Link href="/models" className="hover:text-fg hover:underline">
+              Models
+            </Link>
             <span className="mx-2">/</span>
-            <Link href={`/vendors/${vendor.id}`} className="hover:text-fg">{vendor.name}</Link>
+            <Link href={`/vendors/${vendor.id}`} className="hover:text-fg hover:underline">
+              {vendor.name}
+            </Link>
           </nav>
 
           <div className="mt-8 flex items-center gap-5">
             <VendorMark id={m.vendor} size="lg" />
             <div>
-              <h1 className="display text-4xl sm:text-6xl">{m.name}</h1>
-              <p className="mt-2 text-fg3">{vendor.name} · {m.kind} · {m.access}</p>
+              <h1 className="headline text-[clamp(2.25rem,5vw,3.75rem)]">{m.name}</h1>
+              <p className="mt-2 text-fg2">
+                {vendor.name} · {m.kind} · {m.access}
+              </p>
             </div>
           </div>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div className="space-y-12">
-              <p className="max-w-2xl text-xl text-fg2">{m.summary}</p>
+              <p className="max-w-2xl text-[1.375rem] leading-snug tracking-[-0.02em]">{m.summary}</p>
 
               <section aria-labelledby="strengths">
-                <h2 id="strengths" className="text-sm text-fg3">What it is good for</h2>
-                <ul className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
+                <h2 id="strengths" className="text-xl tracking-[-0.02em]">
+                  What it is good for
+                </h2>
+                <ul className="card mt-4 divide-y divide-line px-6">
                   {m.strengths.map((s) => (
-                    <li key={s} className="py-4 text-lg">{s}</li>
+                    <li key={s} className="py-4">
+                      {s}
+                    </li>
                   ))}
                 </ul>
                 <p className="mt-6 text-fg2">
-                  <span className="text-fg">Trade-off. </span>
+                  <span className="font-medium text-fg">Trade-off. </span>
                   {m.tradeoff}
                 </p>
               </section>
 
-              <section aria-labelledby="fit" className="card-ink p-6 sm:p-8">
-                <h2 id="fit" className="text-sm text-fg3">Fit for roasting a landing page</h2>
-                <p className="mt-3 max-w-2xl text-lg">{roastFit(m)}</p>
+              <section aria-labelledby="fit" className="card p-6 sm:p-8">
+                <h2 id="fit" className="text-xl tracking-[-0.02em]">
+                  Fit for roasting a landing page
+                </h2>
+                <p className="mt-3 max-w-2xl text-fg2">{roastFit(m)}</p>
                 {m.status !== "live" && (
-                  <p className="mt-4 text-sm text-fg3">
+                  <p className="mt-4 text-sm text-fg2">
                     Roasts are written by {MODELS.find((x) => x.status === "live")!.name} today.
                   </p>
                 )}
               </section>
             </div>
 
-            <aside>
-              <h2 className="text-sm text-fg3">Facts</h2>
-              <dl className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
+            <aside aria-labelledby="facts">
+              <h2 id="facts" className="text-xl tracking-[-0.02em]">
+                Facts
+              </h2>
+              <dl className="card mt-4 divide-y divide-line px-6">
                 {facts.map(([k, v]) => (
-                  <div key={k} className="flex items-center justify-between gap-6 py-3">
-                    <dt className="text-fg3">{k}</dt>
+                  <div key={k} className="flex items-center justify-between gap-6 py-3.5">
+                    <dt className="text-fg2">{k}</dt>
                     <dd className="text-right">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <Link href="/roast" className={buttonVariants({ size: "lg" }) + " mt-8 h-12 px-6"}>
-                Roast my site
-                <ArrowRight className="size-4" aria-hidden />
+              <Link href="/roast" className="btn-primary mt-8">
+                Roast my page
               </Link>
-              <p className="mt-3 text-sm text-fg3">Free to browse, public pages only.</p>
+              <p className="mt-3 text-sm text-fg2">The roast is free. Public pages only.</p>
             </aside>
           </div>
 
           {siblings.length > 0 && (
             <section aria-labelledby="more" className="mt-20">
-              <h2 id="more" className="text-sm text-fg3">More from {vendor.name}</h2>
-              <ul className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
+              <h2 id="more" className="text-xl tracking-[-0.02em]">
+                More from {vendor.name}
+              </h2>
+              <ul className="card mt-4 divide-y divide-line overflow-hidden">
                 {siblings.map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/models/${s.slug}`} className="flex items-center justify-between gap-4 py-4 transition-colors hover:text-brand-light">
-                      <span className="text-lg font-medium">{s.name}</span>
-                      <span className="text-fg3">{s.kind}</span>
+                    <Link
+                      href={`/models/${s.slug}`}
+                      className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-line/30"
+                    >
+                      <span className="font-medium">{s.name}</span>
+                      <span className="text-sm text-fg2">{s.kind}</span>
                     </Link>
                   </li>
                 ))}
@@ -122,20 +144,26 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
             </section>
           )}
 
-          <nav aria-label="Other models" className="mt-20 grid gap-4 sm:grid-cols-2">
-            <Link href={`/models/${prev.slug}`} className="group flex items-center gap-3 card-ink p-5 transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5">
-              <ArrowLeft className="size-4 text-fg3 group-hover:text-brand-light" aria-hidden />
+          <nav aria-label="Other models" className="mt-20 grid gap-3 sm:grid-cols-2">
+            <Link
+              href={`/models/${prev.slug}`}
+              className="card flex items-center gap-3 p-6 transition-colors hover:bg-line/40"
+            >
+              <ChevronLeft className="size-5 text-fg2" aria-hidden />
               <span>
-                <span className="block text-sm text-fg3">Previous</span>
+                <span className="block text-sm text-fg2">Previous</span>
                 <span className="font-medium">{prev.name}</span>
               </span>
             </Link>
-            <Link href={`/models/${next.slug}`} className="group card-ink flex items-center justify-end gap-3 p-5 text-right transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5">
+            <Link
+              href={`/models/${next.slug}`}
+              className="card flex items-center justify-end gap-3 p-6 text-right transition-colors hover:bg-line/40"
+            >
               <span>
-                <span className="block text-sm text-fg3">Next</span>
+                <span className="block text-sm text-fg2">Next</span>
                 <span className="font-medium">{next.name}</span>
               </span>
-              <ArrowRight className="size-4 text-fg3 group-hover:text-brand-light" aria-hidden />
+              <ChevronRight className="size-5 text-fg2" aria-hidden />
             </Link>
           </nav>
         </div>

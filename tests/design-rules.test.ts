@@ -1,0 +1,64 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const ROOT = path.resolve(__dirname, "..");
+const read = (rel: string) => readFileSync(path.join(ROOT, rel), "utf8");
+
+function files(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(path.join(ROOT, dir))) {
+    const rel = path.join(dir, name);
+    if (statSync(path.join(ROOT, rel)).isDirectory()) out.push(...files(rel));
+    else if (/\.(tsx?|css)$/.test(name)) out.push(rel);
+  }
+  return out;
+}
+
+// Natija sahifasi bu ishga kirmaydi (spec 9-bo'lim): uning kodi alohida spec bilan o'zgaradi.
+const RESULT_PAGE = /^(app\/roast\/\[id\]|components\/roast)\//;
+const ours = ["app", "components"].flatMap(files).filter((f) => !RESULT_PAGE.test(f));
+
+describe("design rules (spec 4-5)", () => {
+  it("uses no gradients", () => {
+    const hits = ours.filter((f) => /gradient|bg-linear|bg-radial|bg-conic/.test(read(f)));
+    expect(hits).toEqual([]);
+  });
+
+  it("uses backdrop-filter only on the header glass capsule", () => {
+    const usage = /backdrop-filter\s*:|backdrop-blur|backdropFilter/;
+    const css = read("app/globals.css")
+      .replace(/@supports not \(\(backdrop-filter[^{]*\{\s*\.glass-capsule\s*\{[^}]*\}\s*\}/g, "")
+      .replace(/\.glass-capsule\s*\{[^}]*\}/g, "");
+    expect(css).not.toMatch(usage);
+    const others = ours.filter((f) => f !== "app/globals.css" && usage.test(read(f)));
+    expect(others).toEqual([]);
+  });
+
+  it("keeps hype words and emoji out of the copy", () => {
+    const copy = [...ours, "lib/landing-example.ts"];
+    const hype = copy.filter((f) => /No signup|AI-powered|revolutionary|unlock your potential/i.test(read(f)));
+    expect(hype).toEqual([]);
+    // © va ™ ham Extended_Pictographic ichida, lekin emoji emas.
+    const emoji = copy.filter((f) => /(?![©®™])\p{Extended_Pictographic}/u.test(read(f)));
+    expect(emoji).toEqual([]);
+  });
+
+  it("has removed the red-pen components listed in spec section 11", () => {
+    const removed = [
+      "roast-marquee",
+      "autopsy",
+      "headline-test",
+      "sins",
+      "scroll-stamp",
+      "ink-trail",
+      "grade-card",
+      "terminal-demo",
+      "peek-block",
+      "final-cta",
+      "models-teaser",
+    ].map((n) => `components/landing/${n}.tsx`);
+    removed.push("components/footer-wordmark.tsx");
+    expect(removed.filter((f) => existsSync(path.join(ROOT, f)))).toEqual([]);
+  });
+});
