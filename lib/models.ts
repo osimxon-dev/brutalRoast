@@ -18,7 +18,7 @@ export type VendorId =
 export type Vendor = { id: VendorId; name: string; blurb: string };
 
 export const VENDORS: Vendor[] = [
-  { id: "google", name: "Google", blurb: "Maker of the Gemini family. Gemini 2.5 Flash reads the roasts you get today." },
+  { id: "google", name: "Google", blurb: "Maker of the Gemini family. Gemini 3.5 Flash-Lite writes the roasts you get today." },
   { id: "anthropic", name: "Anthropic", blurb: "Maker of the Claude family of assistants and the Claude API." },
   { id: "openai", name: "OpenAI", blurb: "Maker of the GPT line and the o-series reasoning models." },
   { id: "xai", name: "xAI", blurb: "Maker of the Grok models." },
@@ -58,17 +58,28 @@ export type Model = {
 
 export const MODELS: Model[] = [
   {
-    slug: "gemini-2-5-flash",
-    // Live entry: the ID actually called. gemini-2.5-flash returns 404 for new keys (see lib/providers/gemini.ts).
-    // Slug and name are stale; renaming them changes URLs and is a separate decision.
+    slug: "gemini-3-5-flash-lite",
     apiId: "gemini-3.5-flash-lite",
+    name: "Gemini 3.5 Flash-Lite",
+    vendor: "google",
+    kind: "Small",
+    access: "API",
+    vision: "yes",
+    status: "live",
+    summary: "A Google Gemini model that BrutalRoast calls through the Gemini API. It writes every roast today.",
+    strengths: ["Called through the Gemini API", "Gets your page screenshot as an image", "Returns the roast as JSON"],
+    tradeoff: "We have not measured it against other models yet, so we make no claim about how its roasts compare.",
+  },
+  {
+    slug: "gemini-2-5-flash",
+    apiId: "gemini-2.5-flash",
     name: "Gemini 2.5 Flash",
     vendor: "google",
     kind: "Fast",
     access: "API",
     vision: "yes",
-    status: "live",
-    summary: "Google's fast, multimodal model in the Gemini 2.5 family. It reads every BrutalRoast report today.",
+    status: "not-connected",
+    summary: "Google's fast, multimodal model in the Gemini 2.5 family.",
     strengths: ["Accepts images next to text, so it can judge a real screenshot", "Low latency for a one-shot critique", "Can return structured JSON on request"],
     tradeoff: "A faster model can miss subtle positioning problems that a larger one would catch.",
   },
