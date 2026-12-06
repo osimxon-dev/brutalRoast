@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Flame, Loader2 } from "lucide-react";
+import { buildRoastBody } from "@/lib/roast-request";
 
 const MESSAGES = [
   "Opening your site…",
@@ -55,7 +56,7 @@ export function RoastForm({ tone = "paper", models }: { tone?: "paper" | "brand"
       const res = await fetch("/api/roast", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(models?.length && model ? { url, model } : { url }),
+        body: JSON.stringify(buildRoastBody(url, models, model)),
       });
       if (res.status === 401) {
         // Sign up majburiy: login qilmagan foydalanuvchi avval kiradi.
