@@ -54,9 +54,11 @@ export function SiteHeaderFrame({
   return (
     <header
       ref={headerRef}
-      // Fokus header'dan chiqib ketsa (Tab bilan sahifaga), menyu yopiladi.
+      // Fokus header'dan tashqaridagi elementga o'tsa (Tab bilan sahifaga), menyu yopiladi.
+      // relatedTarget null bo'lsa yopilmaydi: Safari/Firefox havolani bosganda fokuslamaydi, bosish yo'qolmasin.
       onBlur={(e) => {
-        if (open && !headerRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+        const next = e.relatedTarget as Node | null;
+        if (open && next && !headerRef.current?.contains(next)) setOpen(false);
       }}
       className="pointer-events-none sticky top-3 z-40 mt-3 px-3 sm:px-4"
     >
