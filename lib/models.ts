@@ -35,7 +35,14 @@ export type Access = "API" | "Open weights";
 export type Vision = "yes" | "no" | "check";
 
 export type Model = {
+  /** URL slug (dashes). Not an API ID. */
   slug: string;
+  /**
+   * Model ID as the provider API expects it (dots, e.g. `claude-sonnet-5.5`).
+   * For a live model this is the exact ID lib/providers/index.ts sends to the provider.
+   * lib/providers/index.ts still decides which slugs are allowed.
+   */
+  apiId: string;
   name: string;
   vendor: VendorId;
   kind: Kind;
@@ -52,6 +59,9 @@ export type Model = {
 export const MODELS: Model[] = [
   {
     slug: "gemini-2-5-flash",
+    // Live entry: the ID actually called. gemini-2.5-flash returns 404 for new keys (see lib/providers/gemini.ts).
+    // Slug and name are stale; renaming them changes URLs and is a separate decision.
+    apiId: "gemini-3.5-flash-lite",
     name: "Gemini 2.5 Flash",
     vendor: "google",
     kind: "Fast",
@@ -64,6 +74,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "gemini-2-5-pro",
+    apiId: "gemini-2.5-pro",
     name: "Gemini 2.5 Pro",
     vendor: "google",
     kind: "Flagship",
@@ -76,6 +87,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "gemini-2-5-flash-lite",
+    apiId: "gemini-2.5-flash-lite",
     name: "Gemini 2.5 Flash-Lite",
     vendor: "google",
     kind: "Small",
@@ -88,6 +100,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "claude-opus-5-5",
+    apiId: "claude-opus-5.5",
     name: "Claude Opus 5.5",
     vendor: "anthropic",
     kind: "Flagship",
@@ -100,6 +113,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "claude-sonnet-5-5",
+    apiId: "claude-sonnet-5.5",
     name: "Claude Sonnet 5.5",
     vendor: "anthropic",
     kind: "Balanced",
@@ -112,6 +126,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "claude-haiku-5-5",
+    apiId: "claude-haiku-5.5",
     name: "Claude Haiku 5.5",
     vendor: "anthropic",
     kind: "Fast",
@@ -124,6 +139,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "claude-fable-5-2",
+    apiId: "claude-fable-5.2",
     name: "Claude Fable 5.2",
     vendor: "anthropic",
     kind: "Flagship",
@@ -136,6 +152,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "gpt-5",
+    apiId: "gpt-5",
     name: "GPT-5",
     vendor: "openai",
     kind: "Flagship",
@@ -148,6 +165,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "gpt-4-1",
+    apiId: "gpt-4.1",
     name: "GPT-4.1",
     vendor: "openai",
     kind: "Balanced",
@@ -160,6 +178,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "gpt-4o",
+    apiId: "gpt-4o",
     name: "GPT-4o",
     vendor: "openai",
     kind: "Balanced",
@@ -172,6 +191,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "o3",
+    apiId: "o3",
     name: "o3",
     vendor: "openai",
     kind: "Reasoning",
@@ -184,6 +204,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "o4-mini",
+    apiId: "o4-mini",
     name: "o4-mini",
     vendor: "openai",
     kind: "Reasoning",
@@ -196,6 +217,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "grok-4",
+    apiId: "grok-4",
     name: "Grok 4",
     vendor: "xai",
     kind: "Flagship",
@@ -208,6 +230,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "llama-4-maverick",
+    apiId: "llama-4-maverick",
     name: "Llama 4 Maverick",
     vendor: "meta",
     kind: "Balanced",
@@ -220,6 +243,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "mistral-medium-3",
+    apiId: "mistral-medium-3",
     name: "Mistral Medium 3",
     vendor: "mistral",
     kind: "Balanced",
@@ -232,6 +256,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "deepseek-v3",
+    apiId: "deepseek-v3",
     name: "DeepSeek-V3",
     vendor: "deepseek",
     kind: "Balanced",
@@ -244,6 +269,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "deepseek-r1",
+    apiId: "deepseek-r1",
     name: "DeepSeek-R1",
     vendor: "deepseek",
     kind: "Reasoning",
@@ -256,6 +282,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "qwen3-235b",
+    apiId: "qwen3-235b",
     name: "Qwen3-235B",
     vendor: "alibaba",
     kind: "Flagship",
@@ -268,6 +295,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "kimi-k2",
+    apiId: "kimi-k2",
     name: "Kimi K2",
     vendor: "moonshot",
     kind: "Flagship",
@@ -280,6 +308,7 @@ export const MODELS: Model[] = [
   },
   {
     slug: "phi-4",
+    apiId: "phi-4",
     name: "Phi-4",
     vendor: "microsoft",
     kind: "Small",
