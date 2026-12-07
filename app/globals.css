@@ -7,7 +7,8 @@
 /*
  * Yorug' tizim (spec 7-bo'lim): oq fon, qora matn, bitta qizil faqat baho va xato belgilari uchun.
  * Yangi kod faqat bg, bg2, fg, fg2, line, accent, accent-text, link tokenlarini ishlatadi.
- * Eski nomlar (ink, paper, card2, surface, brand, ...) faqat /roast/[id] uchun alias: rangi yangi.
+ * Eski nomlar (ink, paper, card2, surface, brand, ...) hali merge bo'lmagan to'lov branchi
+ * (components/roast/*) uchun alias sifatida qoladi: rangi yangi. Ular o'sha branch'dan keyin olib tashlanadi.
  */
 @theme inline {
   --color-bg: #ffffff;
@@ -19,7 +20,7 @@
   --color-accent-text: #d70015;
   --color-link: #0066cc;
 
-  /* Eski nomlar: yangi palitraga yo'naltirilgan aliaslar (natija sahifasi spec'ida olib tashlanadi). */
+  /* Eski nomlar: yangi palitraga yo'naltirilgan aliaslar (to'lov branchi merge bo'lgach olib tashlanadi). */
   --color-fg3: var(--color-fg2);
   --color-ink: var(--color-fg);
   --color-paper: var(--color-bg);
@@ -32,8 +33,6 @@
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: var(--font-sans);
-  --font-hand: var(--font-sans);
   --font-heading: var(--font-sans);
 
   --color-background: var(--background);
@@ -181,25 +180,34 @@
       background: rgb(255 255 255 / 0.92);
     }
   }
+  /* Shaffoflikni kamaytirish: shisha o'rniga to'liq oq fon (HIG: liquid glass, accessibility states). */
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-capsule {
+      background: var(--color-bg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  /* Kontrastni oshirish: to'liq fon va aniq chegara. */
+  @media (prefers-contrast: more) {
+    .glass-capsule {
+      background: var(--color-bg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-color: var(--color-fg2);
+    }
+  }
 
   /* Sarlavhalar: 600, salbiy harf oralig'i, zich satr. */
-  .display,
   .headline {
     font-family: var(--font-sans);
     font-weight: 600;
     letter-spacing: -0.04em;
     line-height: 1.05;
   }
-  .display-tight {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
 
   /* Asosiy tugma: qora kapsula, oq matn. */
-  .btn-primary,
-  .btn-ink {
+  .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -216,8 +224,7 @@
     transition: opacity 0.15s ease;
     user-select: none;
   }
-  .btn-primary:hover,
-  .btn-ink:hover {
+  .btn-primary:hover {
     opacity: 0.85;
   }
   .btn-primary:disabled,
@@ -243,39 +250,9 @@
   }
 
   /* Karta: bg2, katta radius, soya va chegara yo'q. */
-  .card,
-  .card-ink {
+  .card {
     background: var(--color-bg2);
     border-radius: 1.75rem;
-  }
-
-  /* Eski klasslar, neytral ko'rinishda (natija sahifasi uchun). */
-  .hand {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--color-fg);
-    line-height: 1.1;
-    rotate: none !important;
-  }
-  .kicker {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    color: var(--color-fg2);
-  }
-  .paper-ruled {
-    background-color: var(--color-bg);
-  }
-  .link-draw {
-    text-decoration: none;
-  }
-  .link-draw:hover,
-  .link-draw[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
   }
 
   /*

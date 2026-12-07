@@ -63,7 +63,7 @@ export function AuthForm({ mode, error, message }: Props) {
           />
         </label>
         <Button type="submit" className="mt-2 h-12 w-full text-base">
-          {isLogin ? "Sign in" : "Sign up"}
+          {isLogin ? "Sign in" : "Create account"}
         </Button>
       </form>
 

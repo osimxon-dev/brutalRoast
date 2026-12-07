@@ -59,8 +59,8 @@ export function ExampleReport() {
               The full fix
             </h3>
             <a href="#pricing" className="link-more">
-              Unlock the full fix
-              <ChevronRight className="size-4" />
+              See what it includes
+              <ChevronRight className="size-4" aria-hidden />
             </a>
           </div>
           <ul className="mt-4 grid gap-6 sm:grid-cols-3">
