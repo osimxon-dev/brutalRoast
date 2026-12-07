@@ -27,16 +27,20 @@ export function ReportScore({ value }: { value: number }) {
   return (
     <>
       <span className="sr-only">{value.toFixed(1)} out of 10</span>
-      <span aria-hidden="true" className="display whitespace-nowrap text-7xl text-brand tabular-nums sm:text-8xl">
+      <span
+        aria-hidden="true"
+        className="headline block text-[clamp(4.5rem,10vw,8rem)] leading-none whitespace-nowrap text-accent tabular-nums"
+      >
         {displayed.toFixed(1)}
-        <span className="ml-2 font-mono text-lg font-semibold tracking-normal text-fg2 normal-case">/ 10</span>
+        <span className="ml-[0.12em] text-[0.28em] tracking-[-0.01em] text-fg2">/10</span>
       </span>
     </>
   );
 }
 
+// Ikkinchi darajali harakatlar: oq kapsula, ingichka chegara. Asosiy qora tugma sahifada bitta.
 const actionClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 border-2 border-ink bg-card2 px-3 text-sm font-semibold text-fg shadow-[3px_3px_0_var(--color-ink)] transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--color-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-bg px-4 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-bg2";
 
 export function ReportShare({ url }: { url: string }) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
@@ -56,13 +60,15 @@ export function ReportShare({ url }: { url: string }) {
   }
 
   return (
-    <div>
-      <div role="group" aria-label="Share this report" className="flex flex-wrap gap-2">
+    <div className="w-full max-w-md">
+      <div role="group" aria-label="Share this report" className="flex flex-wrap justify-center gap-2">
         <a href={x.href} target="_blank" rel="noopener noreferrer" className={actionClass}>
           Share on X <ArrowUpRight aria-hidden="true" className="size-4" />
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
         <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className={actionClass}>
-          LinkedIn <ArrowUpRight aria-hidden="true" className="size-4" />
+          Share on LinkedIn <ArrowUpRight aria-hidden="true" className="size-4" />
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
         <button type="button" onClick={copyLink} className={actionClass}>
           <Link2 aria-hidden="true" className="size-4" /> Copy link
@@ -75,7 +81,7 @@ export function ReportShare({ url }: { url: string }) {
       {copyState === "manual" && (
         <input
           aria-label="Report link"
-          className="mt-2 min-h-11 w-full border-2 border-ink bg-card2 px-3 font-mono"
+          className="mt-2 min-h-11 w-full rounded-xl border border-line bg-bg px-4 text-[0.9375rem] text-fg"
           value={url}
           readOnly
           onFocus={(event) => event.currentTarget.select()}

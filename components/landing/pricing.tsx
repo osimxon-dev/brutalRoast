@@ -64,12 +64,7 @@ export function Pricing() {
             <span className="text-fg2">per roast, one-time</span>
           </p>
           <List items={FULL} />
-          <div className="mt-auto pt-10">
-            <button type="button" disabled className="btn-primary">
-              Coming soon
-            </button>
-            <p className="mt-3 text-sm text-fg2">Payments are not live yet.</p>
-          </div>
+          <p className="mt-auto pt-10 text-sm text-fg2">Payments are not live yet. The free roast works today.</p>
         </article>
       </div>
     </section>

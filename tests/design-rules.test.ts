@@ -15,9 +15,10 @@ function files(dir: string): string[] {
   return out;
 }
 
-// Natija sahifasi bu ishga kirmaydi (spec 9-bo'lim): uning kodi alohida spec bilan o'zgaradi.
-const RESULT_PAGE = /^(app\/roast\/\[id\]|components\/roast)\//;
-const ours = ["app", "components"].flatMap(files).filter((f) => !RESULT_PAGE.test(f));
+// app/roast/[id] endi yangi tizimda va qoidalarga bo'ysunadi. components/roast/* (to'lov branchi, hali merge
+// bo'lmagan) alohida spec bilan o'zgaradi, shuning uchun hozircha tekshirilmaydi.
+const PAYMENT_UI = /^components\/roast\//;
+const ours = ["app", "components"].flatMap(files).filter((f) => !PAYMENT_UI.test(f));
 
 describe("design rules (spec 4-5)", () => {
   it("uses no gradients", () => {
