@@ -54,7 +54,7 @@ export function ReportView({ roast, shareUrl }: Props) {
             </h2>
             <ol className="mt-4 grid gap-3 md:grid-cols-3">
               {roast.free_points.map((point, index) => (
-                <li key={index} className="min-w-0 rounded-[1.25rem] bg-bg p-5 wrap-anywhere sm:p-6">
+                <li key={index} className="min-w-0 rounded-[1.25rem] bg-bg3 p-5 wrap-anywhere sm:p-6">
                   <span className="inline-flex size-7 items-center justify-center rounded-full bg-accent/10 text-accent">
                     <X className="size-4" strokeWidth={2.5} aria-hidden />
                   </span>
@@ -65,7 +65,7 @@ export function ReportView({ roast, shareUrl }: Props) {
             </ol>
           </section>
 
-          <section aria-labelledby="locked-title" className="mt-3 rounded-[1.25rem] bg-bg p-5 sm:p-6">
+          <section aria-labelledby="locked-title" className="mt-3 rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
               <h2 id="locked-title" className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em]">
                 <Lock className="size-4" aria-hidden />

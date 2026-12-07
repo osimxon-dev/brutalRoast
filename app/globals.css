@@ -2,23 +2,26 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
- * Yorug' tizim (spec 7-bo'lim): oq fon, qora matn, bitta qizil faqat baho va xato belgilari uchun.
- * Yangi kod faqat bg, bg2, fg, fg2, line, accent, accent-text, link tokenlarini ishlatadi.
+ * Ikki ko'rinish: yorug' (spec 7-bo'lim) va qorong'i. Ranglar :root dagi --c-* o'zgaruvchilarida turadi,
+ * prefers-color-scheme: dark ularni almashtiradi. Saytda alohida almashtirgich yo'q: tizim sozlamasi hal qiladi.
+ * Bitta qizil faqat baho va xato belgilari uchun.
+ * Yangi kod faqat bg, bg2, bg3, fg, fg2, line, accent, accent-text, link tokenlarini ishlatadi.
+ * bg3: bg2 karta ichidagi katak (yorug'da oq, qorong'ida kartadan bir pog'ona yorqin), iOS'dagi tertiary fon kabi.
+ * Tailwind'ning dark: varianti ham tizim sozlamasiga ergashadi (standart holat).
  * Eski nomlar (ink, paper, card2, surface, brand, ...) hali merge bo'lmagan to'lov branchi
  * (components/roast/*) uchun alias sifatida qoladi: rangi yangi. Ular o'sha branch'dan keyin olib tashlanadi.
  */
 @theme inline {
-  --color-bg: #ffffff;
-  --color-bg2: #f5f5f7;
-  --color-fg: #1d1d1f;
-  --color-fg2: #6e6e73;
-  --color-line: #d2d2d7;
-  --color-accent: #ff3b30;
-  --color-accent-text: #d70015;
-  --color-link: #0066cc;
+  --color-bg: var(--c-bg);
+  --color-bg2: var(--c-bg2);
+  --color-bg3: var(--c-bg3);
+  --color-fg: var(--c-fg);
+  --color-fg2: var(--c-fg2);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-text: var(--c-accent-text);
+  --color-link: var(--c-link);
 
   /* Eski nomlar: yangi palitraga yo'naltirilgan aliaslar (to'lov branchi merge bo'lgach olib tashlanadi). */
   --color-fg3: var(--color-fg2);
@@ -74,42 +77,91 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* shadcn o'zgaruvchilari: faqat yangi palitradan. */
+/*
+ * Palitra. Yorug': spec 7-bo'lim. Qorong'i: Apple tizim ranglariga yaqin; kontrast har bir fonda hisoblangan
+ * (bg #000000, bg2 #1c1c1e, bg3 #2c2c2e): fg >= 12.8:1, fg2 >= 5.42:1, link >= 4.62:1, accent-text >= 4.94:1,
+ * accent (faqat katta baho va ikonkalar) bg2 ustida 4.99:1.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #1d1d1f;
-  --card: #f5f5f7;
-  --card-foreground: #1d1d1f;
-  --popover: #ffffff;
-  --popover-foreground: #1d1d1f;
-  --primary: #1d1d1f;
-  --primary-foreground: #ffffff;
-  --secondary: #f5f5f7;
-  --secondary-foreground: #1d1d1f;
-  --muted: #f5f5f7;
-  --muted-foreground: #6e6e73;
-  --accent: #f5f5f7;
-  --accent-foreground: #1d1d1f;
-  --destructive: #d70015;
-  --border: #d2d2d7;
-  --input: #d2d2d7;
-  --ring: #0066cc;
-  --chart-1: #ff3b30;
-  --chart-2: #1d1d1f;
-  --chart-3: #6e6e73;
-  --chart-4: #d2d2d7;
-  --chart-5: #f5f5f7;
-  --radius: 0.75rem;
-  --sidebar: #f5f5f7;
-  --sidebar-foreground: #1d1d1f;
-  --sidebar-primary: #1d1d1f;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #1d1d1f;
-  --sidebar-border: #d2d2d7;
-  --sidebar-ring: #0066cc;
+  color-scheme: light dark;
+
+  --c-bg: #ffffff;
+  --c-bg2: #f5f5f7;
+  --c-bg3: #ffffff;
+  --c-fg: #1d1d1f;
+  --c-fg2: #6e6e73;
+  --c-line: #d2d2d7;
+  --c-accent: #ff3b30;
+  --c-accent-text: #d70015;
+  --c-link: #0066cc;
+
+  /* Header shishasi va uning shaffofliksiz holatlari. */
+  --glass-bg: rgb(255 255 255 / 0.55);
+  --glass-fallback: rgb(255 255 255 / 0.92);
+  --glass-opaque: #ffffff;
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-highlight: rgb(255 255 255 / 0.9);
+  --glass-shadow: rgb(0 0 0 / 0.1);
+
   /* Suzuvchi header oqimda egallaydigan joy: 12px tepa + 52px kapsula. */
   --header-space: 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #000000;
+    --c-bg2: #1c1c1e;
+    --c-bg3: #2c2c2e;
+    --c-fg: #f5f5f7;
+    --c-fg2: #a1a1a6;
+    --c-line: #424245;
+    --c-accent: #ff453a;
+    --c-accent-text: #ff6961;
+    --c-link: #2997ff;
+
+    --glass-bg: rgb(28 28 30 / 0.62);
+    --glass-fallback: rgb(28 28 30 / 0.95);
+    --glass-opaque: #1c1c1e;
+    --glass-border: rgb(255 255 255 / 0.1);
+    --glass-highlight: rgb(255 255 255 / 0.08);
+    --glass-shadow: rgb(0 0 0 / 0.5);
+  }
+}
+
+/* shadcn o'zgaruvchilari: palitradan olinadi, shuning uchun ikkala ko'rinishga ham ergashadi. */
+:root {
+  --background: var(--c-bg);
+  --foreground: var(--c-fg);
+  --card: var(--c-bg2);
+  --card-foreground: var(--c-fg);
+  --popover: var(--c-bg);
+  --popover-foreground: var(--c-fg);
+  --primary: var(--c-fg);
+  --primary-foreground: var(--c-bg);
+  --secondary: var(--c-bg2);
+  --secondary-foreground: var(--c-fg);
+  --muted: var(--c-bg2);
+  --muted-foreground: var(--c-fg2);
+  --accent: var(--c-bg2);
+  --accent-foreground: var(--c-fg);
+  --destructive: var(--c-accent-text);
+  --border: var(--c-line);
+  --input: var(--c-line);
+  --ring: var(--c-link);
+  --chart-1: var(--c-accent);
+  --chart-2: var(--c-fg);
+  --chart-3: var(--c-fg2);
+  --chart-4: var(--c-line);
+  --chart-5: var(--c-bg2);
+  --radius: 0.75rem;
+  --sidebar: var(--c-bg2);
+  --sidebar-foreground: var(--c-fg);
+  --sidebar-primary: var(--c-fg);
+  --sidebar-primary-foreground: var(--c-bg);
+  --sidebar-accent: var(--c-bg);
+  --sidebar-accent-foreground: var(--c-fg);
+  --sidebar-border: var(--c-line);
+  --sidebar-ring: var(--c-link);
 }
 
 @layer base {
@@ -134,7 +186,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: rgb(0 102 204 / 0.18);
+    background: color-mix(in srgb, var(--color-link) 25%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--color-link);
@@ -167,23 +219,23 @@
 
   /* Liquid glass: faqat header kapsulasida (spec 7-bo'lim). */
   .glass-capsule {
-    background: rgb(255 255 255 / 0.55);
+    background: var(--glass-bg);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
     backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgb(255 255 255 / 0.7);
+    border: 1px solid var(--glass-border);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 8px 28px rgb(0 0 0 / 0.1);
+      inset 0 1px 0 var(--glass-highlight),
+      0 8px 28px var(--glass-shadow);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass-capsule {
-      background: rgb(255 255 255 / 0.92);
+      background: var(--glass-fallback);
     }
   }
-  /* Shaffoflikni kamaytirish: shisha o'rniga to'liq oq fon (HIG: liquid glass, accessibility states). */
+  /* Shaffoflikni kamaytirish: shisha o'rniga to'liq fon (HIG: liquid glass, accessibility states). */
   @media (prefers-reduced-transparency: reduce) {
     .glass-capsule {
-      background: var(--color-bg);
+      background: var(--glass-opaque);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
@@ -191,7 +243,7 @@
   /* Kontrastni oshirish: to'liq fon va aniq chegara. */
   @media (prefers-contrast: more) {
     .glass-capsule {
-      background: var(--color-bg);
+      background: var(--glass-opaque);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
       border-color: var(--color-fg2);

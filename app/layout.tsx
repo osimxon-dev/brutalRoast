@@ -13,8 +13,13 @@ export const metadata: Metadata = {
   description: "Paste a URL. Get a score out of 10, the three problems that cost you visitors, and what to fix first.",
 };
 
+// Ikki ko'rinish: brauzer paneli va forma elementlari tizim sozlamasiga ergashadi.
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

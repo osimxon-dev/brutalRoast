@@ -22,7 +22,7 @@ export function ExampleReport() {
       <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[auto_1fr] md:items-start md:gap-14">
         <div className="relative">
           {/* Baho chiqquncha uning o'rnida bo'sh oq katak turadi (boshqa kataklar kabi). */}
-          <span className="zoom-score-ghost absolute -inset-3 rounded-[1.25rem] bg-bg" />
+          <span className="zoom-score-ghost absolute -inset-3 rounded-[1.25rem] bg-bg3" />
           <div className="zoom-score relative">
             <p className="headline text-[clamp(4.5rem,10vw,8rem)] leading-none text-accent tabular-nums">
               <span className="sr-only">Score: {r.score.toFixed(1)} out of 10</span>
@@ -39,7 +39,7 @@ export function ExampleReport() {
       <ol className="mt-10 grid gap-3 md:grid-cols-3">
         {r.free_points.map((pt, i) => (
           // Oq katak boshidan ko'rinadi (hisobot shakli), ichidagi matn scroll bilan chiqadi.
-          <li key={pt.title} className="rounded-[1.25rem] bg-bg p-5 sm:p-6">
+          <li key={pt.title} className="rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
             <div className={`zoom-pt-${i}`}>
               <span className="inline-flex size-7 items-center justify-center rounded-full bg-accent/10 text-accent">
                 <X className="size-4" strokeWidth={2.5} />
@@ -51,7 +51,7 @@ export function ExampleReport() {
         ))}
       </ol>
 
-      <section aria-labelledby="locked-title" className="mt-3 rounded-[1.25rem] bg-bg p-5 sm:p-6">
+      <section aria-labelledby="locked-title" className="mt-3 rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
         <div className="zoom-locked">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
             <h3 id="locked-title" className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em]">
