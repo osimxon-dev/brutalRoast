@@ -9,7 +9,7 @@ type Props = {
 };
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-line bg-bg px-4 text-base text-fg placeholder:text-fg2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
+  "h-12 w-full rounded-xl border border-line bg-bg3 px-4 text-base text-fg placeholder:text-fg2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 const textLink = "text-link hover:underline underline-offset-4";
 
 export function AuthForm({ mode, error, message }: Props) {
@@ -24,18 +24,18 @@ export function AuthForm({ mode, error, message }: Props) {
       </p>
 
       {error && (
-        <p role="alert" className="mt-6 rounded-xl bg-bg px-4 py-3 text-[0.9375rem] font-medium text-accent-text">
+        <p role="alert" className="mt-6 rounded-xl bg-bg3 px-4 py-3 text-[0.9375rem] font-medium text-accent-text">
           {error}
         </p>
       )}
       {message && (
-        <p role="status" className="mt-6 rounded-xl bg-bg px-4 py-3 text-[0.9375rem] text-fg">
+        <p role="status" className="mt-6 rounded-xl bg-bg3 px-4 py-3 text-[0.9375rem] text-fg">
           {message}
         </p>
       )}
 
       <form action={signInWithGoogle} className="mt-8">
-        <Button type="submit" variant="outline" className="h-12 w-full text-base">
+        <Button type="submit" variant="outline" className="h-12 w-full bg-bg3 text-base">
           Continue with Google
         </Button>
       </form>
