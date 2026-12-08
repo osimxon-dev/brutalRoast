@@ -1,55 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
-
-type NavLink = { href: string; label: string };
+import type { NavLink, NavMenu } from "@/lib/site-nav";
+import { DesktopMenu } from "@/components/header/desktop-menu";
+import { MobileMenu } from "@/components/header/mobile-menu";
 
 /**
- * Suzuvchi shisha kapsula va mobil menyu. Server qismlari (logo, desktop menyu, akkaunt holati) prop bilan keladi.
- * Panel kapsuladan tashqarida turadi: backdrop-filter fixed elementlar uchun o'z "qutisini" yaratadi.
+ * Butun kenglikdagi 48px header paneli (spec 9-10). Server qismlari (logo, akkaunt holati) prop bilan keladi.
+ * Shisha <header> ning o'zida emas, ichki panelda: backdrop-filter fixed mobil menyu uchun "quti" yaratib qo'yardi.
+ * Kompyuterdagi menyu 768px (md) dan boshlanadi, undan torda mobil menyu: "(min-width: 768px)".
  */
 export function SiteHeaderFrame({
   logo,
-  nav,
+  menus,
   links,
-  account,
+  accountHeader,
+  accountMenu,
 }: {
   logo: ReactNode;
-  nav: ReactNode;
+  menus: NavMenu[];
   links: NavLink[];
-  account: ReactNode;
+  accountHeader: ReactNode;
+  accountMenu: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    firstLinkRef.current?.focus();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const wide = window.matchMedia("(min-width: 640px)");
-
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    }
-    function onWide() {
-      if (wide.matches) setOpen(false);
-    }
-    document.addEventListener("keydown", onKey);
-    wide.addEventListener("change", onWide);
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-      wide.removeEventListener("change", onWide);
-    };
-  }, [open]);
+  const close = useCallback(() => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  }, []);
 
   return (
     <header
@@ -60,52 +44,37 @@ export function SiteHeaderFrame({
         const next = e.relatedTarget as Node | null;
         if (open && next && !headerRef.current?.contains(next)) setOpen(false);
       }}
-      className="pointer-events-none sticky top-3 z-40 mt-3 px-3 sm:px-4"
+      className="sticky top-0 z-40"
     >
-      <div className="glass-capsule pointer-events-auto relative z-10 mx-auto flex h-[3.25rem] w-full max-w-[64rem] items-center justify-between gap-3 rounded-full pr-1.5 pl-5">
-        {logo}
-        {nav}
-        <button
-          ref={buttonRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-11 items-center justify-center rounded-full text-fg sm:hidden"
-        >
-          {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-        </button>
+      <div ref={barRef} className="glass-bar relative z-10">
+        <div className="mx-auto flex h-12 w-full max-w-[64rem] items-center justify-between gap-4 px-5 sm:px-6">
+          {logo}
+          <DesktopMenu menus={menus} links={links} anchor={barRef} />
+          <div className="hidden items-center gap-1 md:flex">
+            {accountHeader}
+            <Link
+              href="/roast"
+              // Ko'rinishi 32px, bosiladigan joy ::before bilan 44px.
+              className="btn-primary relative min-h-8 px-3.5 text-[0.8125rem] before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']"
+            >
+              Roast my page
+            </Link>
+          </div>
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="-mr-2.5 inline-flex size-11 items-center justify-center text-fg md:hidden"
+          >
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+          </button>
+        </div>
       </div>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          // Havolalardan tashqaridagi bo'sh joyga bosish menyuni yopadi.
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false);
-          }}
-          className="pointer-events-auto fixed inset-0 overflow-y-auto bg-bg px-8 pt-28 pb-12 sm:hidden"
-        >
-          <nav aria-label="Mobile">
-            <ul className="flex flex-col gap-1">
-              {links.map((l, i) => (
-                <li key={l.href}>
-                  <Link
-                    ref={i === 0 ? firstLinkRef : undefined}
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="headline inline-flex min-h-14 items-center text-[2rem] text-fg"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mt-8 border-t border-line pt-6">{account}</div>
-        </div>
-      )}
+      <MobileMenu open={open} onClose={close} menus={menus} links={links} account={accountMenu} />
     </header>
   );
 }

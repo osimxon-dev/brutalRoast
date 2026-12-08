@@ -74,7 +74,7 @@ export function ReportView({ roast, shareUrl }: Props) {
                   Coming soon
                 </span>
               </h2>
-              <Link href="/#pricing" className="link-more">
+              <Link href="/pricing" className="link-more">
                 See what it includes
                 <ChevronRight className="size-4" aria-hidden />
               </Link>

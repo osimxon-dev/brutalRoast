@@ -26,18 +26,18 @@ describe("design rules (spec 4-5)", () => {
     expect(hits).toEqual([]);
   });
 
-  it("uses backdrop-filter only on the header glass capsule", () => {
+  it("uses backdrop-filter only on the header bar and its curtain", () => {
     const usage = /backdrop-filter\s*:|backdrop-blur|backdropFilter/;
     const css = read("app/globals.css")
-      .replace(/@supports not \(\(backdrop-filter[^{]*\{\s*\.glass-capsule\s*\{[^}]*\}\s*\}/g, "")
-      .replace(/\.glass-capsule\s*\{[^}]*\}/g, "");
+      .replace(/\.glass-(bar|curtain)\s*\{[^}]*\}/g, "")
+      .replace(/@supports not \(\(backdrop-filter[^{]*\{\s*\}/g, "");
     expect(css).not.toMatch(usage);
     const others = ours.filter((f) => f !== "app/globals.css" && usage.test(read(f)));
     expect(others).toEqual([]);
   });
 
   it("keeps hype words and emoji out of the copy", () => {
-    const copy = [...ours, "lib/landing-example.ts"];
+    const copy = [...ours, "lib/landing-example.ts", "lib/faq.ts", "lib/guides.ts", "lib/legal.ts", "lib/changelog.ts", "lib/site-nav.ts"];
     const hype = copy.filter((f) => /No signup|AI-powered|revolutionary|unlock your potential/i.test(read(f)));
     expect(hype).toEqual([]);
     // © va ™ ham Extended_Pictographic ichida, lekin emoji emas.
