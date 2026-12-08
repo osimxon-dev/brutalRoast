@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/supabase/auth-server";
 type Variant = "page" | "header" | "menu";
 
 const headerLink =
-  "inline-flex min-h-11 items-center rounded-full px-3 text-[0.9375rem] text-fg/80 transition-colors hover:text-fg";
+  "inline-flex min-h-11 items-center rounded-full px-3 text-[0.8125rem] text-fg/80 transition-colors hover:text-fg";
 const textLink = "text-link hover:underline underline-offset-4";
 
 /** Tizimga kirmagan holat. Suspense fallback sifatida ham ishlatiladi. */

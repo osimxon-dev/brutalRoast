@@ -58,7 +58,7 @@ export function ExampleReport() {
               <Lock className="size-4" />
               The full fix
             </h3>
-            <a href="#pricing" className="link-more">
+            <a href="/pricing" className="link-more">
               See what it includes
               <ChevronRight className="size-4" aria-hidden />
             </a>

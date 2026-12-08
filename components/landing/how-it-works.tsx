@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
 const STEPS = [
   { title: "Paste", text: "Enter the address of any public page." },
   { title: "Read", text: "The model looks at a screenshot and reads the copy, the way a first-time visitor would." },
@@ -19,6 +22,10 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
+      <Link href="/how-it-works" className="link-more mt-12 text-[1.0625rem]">
+        How a roast works
+        <ChevronRight className="size-4" aria-hidden />
+      </Link>
     </section>
   );
 }
