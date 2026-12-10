@@ -6,10 +6,11 @@ import { SiteFooter } from "@/components/site-footer";
 import { PricingPlans } from "@/components/pricing-plans";
 import { FaqList } from "@/components/faq-list";
 import { FAQ_GROUPS } from "@/lib/faq";
+import { paymentsEnabled } from "@/lib/polar-config";
 
 export const metadata: Metadata = {
   title: "Pricing — BrutalRoast",
-  description: "The roast is free with an account. The full fix will cost $5 per roast once payments go live.",
+  description: "The roast is free with an account. The full fix is a one-time $5 per roast.",
 };
 
 export default function PricingPage() {
@@ -21,7 +22,9 @@ export default function PricingPage() {
         <div className="mx-auto w-full max-w-[64rem] px-5 py-16 sm:px-6 md:py-24">
           <h1 className="headline text-[clamp(2.75rem,6vw,4.5rem)]">Pricing.</h1>
           <p className="mt-5 max-w-2xl text-[1.1875rem] text-fg2">
-            The roast costs nothing. The full fix is on its way, and it will be a one-time $5 per roast.
+            {paymentsEnabled()
+              ? "The roast costs nothing. The full fix is a one-time $5 per roast."
+              : "The roast costs nothing. The full fix is on its way, and it will be a one-time $5 per roast."}
           </p>
 
           <div className="mt-14 md:mt-20">
