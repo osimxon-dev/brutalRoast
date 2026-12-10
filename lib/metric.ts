@@ -2,7 +2,7 @@
 // Vercel log'larida qidirish va kunlik chaqiriqlar/xato foizini hisoblash uchun.
 
 export type MetricFields = {
-  service: "gemini" | "experiential" | "microlink";
+  service: "gemini" | "experiential" | "microlink" | "polar";
   op: string;
   status: string | number;
   durationMs: number;
