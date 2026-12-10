@@ -4,12 +4,15 @@ import { AccountStatus, SignInLink } from "@/components/auth/account-status";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RoastForm } from "@/components/landing/roast-form";
+import { paymentsEnabled } from "@/lib/polar-config";
 import { selectableModels } from "@/lib/providers";
 
 const NEXT = [
   "We take a screenshot of your page and read its copy.",
   "The model scores it out of 10 and names three problems.",
-  "The full fix, with rewritten copy, is coming soon.",
+  paymentsEnabled()
+    ? "The full fix, with rewritten copy, costs $5 once per roast."
+    : "The full fix, with rewritten copy, is coming soon.",
 ];
 
 export const metadata: Metadata = {

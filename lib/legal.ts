@@ -2,9 +2,9 @@ import type { DocSection } from "@/lib/guides";
 
 /**
  * Maxfiylik va shartlar matni. Faqat kod hozir qiladigan narsa yoziladi (spec 7.6–7.8).
- * Aloqa bo'limi yo'q: foydalanuvchi email qo'ymaslikni tanladi, to'lovdan oldin qo'shiladi.
+ * Aloqa bo'limi yo'q: foydalanuvchi email qo'ymaslikni tanladi. Qaytarish so'rovi Polar buyurtma xatiga javob orqali keladi.
  */
-export const LEGAL_UPDATED = "2026-12-07";
+export const LEGAL_UPDATED = "2026-12-08";
 
 export const PRIVACY: DocSection[] = [
   {
@@ -33,8 +33,8 @@ export const PRIVACY: DocSection[] = [
       "Supabase stores accounts, roasts and limits, and handles sign-in.",
       "Microlink opens the page you submit, takes a screenshot and reads its title, description and text.",
       "The Google Gemini API receives the screenshot and the page text and writes the report.",
-      "Vercel hosts the site and keeps standard request logs. We also log the timing of each Gemini and Microlink call.",
-      "Payments are not live yet. When they are, Lemon Squeezy will process them and this page will be updated.",
+      "Vercel hosts the site and keeps standard request logs. We also log the timing of each Gemini, Microlink and Polar call.",
+      "Polar handles payments. When you open the checkout, we send it your email address, your account ID and the roast ID. Polar collects the payment details; we never see your card.",
     ],
   },
   {
@@ -114,7 +114,9 @@ export const TERMS: DocSection[] = [
   {
     heading: "Payments",
     paragraphs: [
-      "The full fix is not for sale yet. Before the first sale we will add payment terms here, including refunds.",
+      "The full fix costs $5, paid once per roast. Polar sells it as our reseller and handles tax.",
+      "If you reply to the order email from Polar within 14 days of buying, we refund the $5 in full and the full fix is locked again.",
+      "Polar may also refund an order on its own to prevent a card dispute. The full fix is then locked again.",
     ],
   },
   {

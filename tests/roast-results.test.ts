@@ -102,6 +102,19 @@ describe("readRoastResult", () => {
     }
   });
 
+  it("reports ownership: true for the owner, false for a stranger and for no viewer", async () => {
+    maybeSingle.mockResolvedValue({ data: row(), error: null });
+    const owners: Array<[string | null, boolean]> = [
+      [OWNER, true],
+      [STRANGER, false],
+      [null, false],
+    ];
+    for (const [viewer, expected] of owners) {
+      const result = await readRoastResult(ID, viewer);
+      expect(result.status === "ready" && result.isOwner).toBe(expected);
+    }
+  });
+
   it("throws when the database read fails", async () => {
     maybeSingle.mockResolvedValueOnce({ data: null, error: { message: "boom" } });
     await expect(readRoastResult(ID, OWNER)).rejects.toThrow("Could not read roast result.");

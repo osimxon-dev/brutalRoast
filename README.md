@@ -2,7 +2,7 @@
 
 Paste a landing page URL, get a brutally honest AI roast: a score out of 10, a savage summary and three roasted problems for free. A paid **Fix Blueprint** ($5 per roast) adds a rewritten hero, three value propositions and seven fixes with exact copy.
 
-> Status: live at https://brutalroast.vercel.app. Sign-in, roast creation, result pages, the landing page and the AI models directory work. Payments (LemonSqueezy checkout, webhook and paywall unlock) are not implemented yet.
+> Status: live at https://brutalroast.vercel.app. Sign-in, roast creation, result pages, the landing page and the AI models directory work. Payments (Polar checkout, signed webhook and paywall unlock) are built and stay off until the Polar keys are set; the site then shows "Coming soon".
 
 ## How it works
 
@@ -82,6 +82,8 @@ app/
   sitemap.ts               Sitemap
   api/roast/route.ts       POST: create a roast
   api/roast/[id]/route.ts  GET: read a roast
+  api/roast/[id]/checkout/ POST: open a Polar checkout for the owner
+  api/webhook/polar/       POST: signed Polar webhook (order.paid, order.refunded)
 components/
   landing/                 Landing sections
   auth/, models/           Auth forms, models directory parts
@@ -95,6 +97,9 @@ lib/
   validate-url.ts          URL validation and SSRF protection
   prompts/roast-system.ts  System instruction
   roast-results.ts         Reads a roast, gates paid_solution
+  polar-config.ts          Polar keys, sandbox or production, paymentsEnabled()
+  polar.ts                 Creates the checkout session
+  paywall.ts               Picks the paywall state of a report
   persist-roast.ts         Saves a roast with retry and error_log fallback
   rate-limit.ts            Per-user and per-IP limits
   moderation.ts            Flags unsafe AI output
@@ -103,6 +108,22 @@ lib/
   supabase/auth-server.ts  Auth client and current user
 supabase/migrations/       SQL migrations
 ```
+
+## Payments (Polar)
+
+The full fix is a one-time $5 per roast, sold by Polar as the reseller. Payments are off until all of these are set:
+
+| Variable | Value |
+|---|---|
+| `POLAR_ACCESS_TOKEN` | Organization access token |
+| `POLAR_WEBHOOK_SECRET` | Secret of the webhook endpoint |
+| `POLAR_PRODUCT_ID` | ID of the one-time product |
+| `POLAR_SERVER` | `sandbox` (default) or `production` |
+
+- Create the product as a one-time $5, tax-inclusive price. Set a public support email in Polar: replies to the order email, which carry refund requests, go there.
+- Webhook URL: `<site>/api/webhook/polar`, format Raw, events `order.paid` and `order.refunded`. Only the signed webhook unlocks a roast; a full refund locks it again.
+- A production deployment takes payments only with `POLAR_SERVER=production`. Put production keys only in Vercel's Production environment and sandbox keys in Preview.
+- Test in the Polar sandbox on a preview deployment first. Redeploy after changing keys: the pricing page is static and reads them at build time.
 
 ## Contributing
 
@@ -118,8 +139,8 @@ Read `AGENTS.md` first. In short:
 - [x] URL validation with SSRF protection
 - [x] Scrape, Gemini roast, Supabase storage
 - [x] Landing page and result pages with social previews
-- [ ] LemonSqueezy checkout and signed webhook
-- [ ] Paywall and unlocked Fix Blueprint
+- [x] Polar checkout and signed webhook
+- [x] Paywall and unlocked Fix Blueprint
 - [x] Sign-in (email and Google)
 - [x] Rate limiting and 24-hour result caching
 - [x] Production deploy

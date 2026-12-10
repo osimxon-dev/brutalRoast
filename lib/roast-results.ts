@@ -16,7 +16,7 @@ const publicFields = roastAIDataSchema.pick({
 type RoastResult =
   | { status: "missing" }
   | { status: "incomplete" }
-  | { status: "ready"; roast: RoastPublic };
+  | { status: "ready"; roast: RoastPublic; isOwner: boolean };
 
 /**
  * Bepul qism (ball, xulosa, 3 ta fikr) havolasi bor har kimga ochiq: ulashish va OG preview uchun.
@@ -52,5 +52,6 @@ export const readRoastResult = cache(async (id: string, viewerId: string | null)
       is_paid: isPaid,
       paid_solution: paidSolution,
     },
+    isOwner,
   };
 });

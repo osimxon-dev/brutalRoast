@@ -9,7 +9,7 @@ describe("FAQ", () => {
     expect(homeFaq().map((i) => i.q)).toEqual([
       "Is the roast free?",
       "Why do I need an account?",
-      "What will the $5 fix include?",
+      "What does the full fix include?",
       "Which pages can you roast?",
       "Which model reads my page?",
       "How accurate is it?",
@@ -25,10 +25,20 @@ describe("FAQ", () => {
         "Who can see my report?",
         "Can I sign in with Google?",
         "What do you store?",
-        "When can I buy the full fix?",
+        "How do I buy the full fix?",
+        "Can I get a refund?",
+        "Who handles the payment?",
       ]),
     );
     expect(qs.join(" ")).not.toMatch(/delete/i);
+  });
+
+  it("explains payments, the refund and Polar in the FAQ", () => {
+    const text = JSON.stringify(FAQ_GROUPS);
+    expect(text).toContain("Polar");
+    expect(text).toContain("14 days");
+    expect(text).not.toContain("Lemon Squeezy");
+    expect(text).not.toContain("It is not available yet");
   });
 });
 
@@ -68,8 +78,17 @@ describe("legal and changelog", () => {
       "Changes",
     ]);
     const text = JSON.stringify(PRIVACY);
-    for (const name of ["Supabase", "Microlink", "Gemini", "Vercel", "Lemon Squeezy"]) expect(text).toContain(name);
+    for (const name of ["Supabase", "Microlink", "Gemini", "Vercel", "Polar"]) expect(text).toContain(name);
     expect(text).not.toMatch(/@|\d+\s+days/);
+    expect(text).not.toContain("Lemon Squeezy");
+    expect(text).toContain("Microlink and Polar call");
+  });
+
+  it("terms describe the payment, the Polar reseller and the 14 day refund", () => {
+    const payments = JSON.stringify(TERMS.find((s) => s.heading === "Payments"));
+    expect(payments).toContain("Polar");
+    expect(payments).toContain("14 days");
+    expect(JSON.stringify(TERMS)).not.toContain("Lemon Squeezy");
   });
 
   it("terms have no contact section yet", () => {

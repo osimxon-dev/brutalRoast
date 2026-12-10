@@ -66,13 +66,21 @@ export const FAQ_GROUPS: FaqGroup[] = [
     title: "Payments",
     items: [
       {
-        q: "What will the $5 fix include?",
-        a: "A rewritten hero (headline, subheadline and button), three value propositions and seven fixes with the exact copy to paste. It is not available yet.",
+        q: "What does the full fix include?",
+        a: "A rewritten hero (headline, subheadline and button), three value propositions and seven fixes with the exact copy to paste. It costs $5, once per roast.",
         home: 3,
       },
       {
-        q: "When can I buy the full fix?",
-        a: "Payments are not live yet. The pricing page will say when they are.",
+        q: "How do I buy the full fix?",
+        a: "Open the report of a roast you ran and choose Unlock for $5. If the report says Coming soon, payments are not open yet.",
+      },
+      {
+        q: "Can I get a refund?",
+        a: "Yes. Reply to the order email from Polar within 14 days of buying and we return the full $5, no questions asked. The full fix is then locked again.",
+      },
+      {
+        q: "Who handles the payment?",
+        a: "Polar sells the full fix as our reseller. Polar takes the card and handles tax. We never see your card details.",
       },
       {
         q: "Do I pay anything for the free roast?",

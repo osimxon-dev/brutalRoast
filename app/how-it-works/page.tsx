@@ -66,7 +66,7 @@ export default function HowItWorksPage() {
             </h2>
             <p className="mt-5 max-w-2xl text-[1.0625rem] text-fg2">
               The free roast names the three biggest problems on your page. Each one points at something you can see or
-              read on it, not at general advice. The full fix, coming soon, works through seven areas.
+              read on it, not at general advice. The full fix works through seven areas.
             </p>
             <dl className="card mt-10 grid gap-x-10 gap-y-7 p-8 sm:grid-cols-2 md:p-10">
               {AREAS.map((a) => (

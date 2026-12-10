@@ -2,13 +2,18 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { paymentsEnabled } from "@/lib/polar-config";
+import { paywallState } from "@/lib/paywall";
 import { readRoastResult } from "@/lib/roast-results";
+import { getCurrentUser } from "@/lib/supabase/auth-server";
+import { FullFix } from "./full-fix";
 import { ReportView } from "./report-view";
 import { ReportStatus } from "./status";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-type Props = Pick<PageProps<"/roast/[id]">, "params">;
+type Props = PageProps<"/roast/[id]">;
+type MetadataProps = Pick<Props, "params">;
 
 async function reportUrl(id: string) {
   const path = "/roast/" + id;
@@ -21,7 +26,7 @@ async function reportUrl(id: string) {
   return new URL(path, protocol + "://" + host);
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
   const { id } = await params;
 
   try {
@@ -55,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function RoastResultPage({ params }: Props) {
+export default function RoastResultPage({ params, searchParams }: Props) {
   return (
     <>
       <SiteHeader />
@@ -68,18 +73,20 @@ export default function RoastResultPage({ params }: Props) {
           </main>
         }
       >
-        <Report params={params} />
+        <Report params={params} searchParams={searchParams} />
       </Suspense>
       <SiteFooter />
     </>
   );
 }
 
-async function Report({ params }: Props) {
+async function Report({ params, searchParams }: Props) {
   const { id } = await params;
-  // Sahifa faqat bepul qismni ko'rsatadi: havolasi bor har kim ko'ra oladi (ulashish uchun).
-  // Pullik qism UI'ga qo'shilganda shu yerda getCurrentUser() ning id'si uzatiladi.
-  const result = await readRoastResult(id, null).catch(() => null);
+  const { checkout_id: checkoutId } = await searchParams;
+  // Bepul qism havolasi bor har kimga ochiq. Pullik qism faqat to'langan roastning egasiga qaytadi
+  // (readRoastResult ko'ruvchi id'si bo'yicha hal qiladi).
+  const viewer = await getCurrentUser().catch(() => null);
+  const result = await readRoastResult(id, viewer?.id ?? null).catch(() => null);
 
   if (!result) {
     return (
@@ -99,7 +106,15 @@ async function Report({ params }: Props) {
     );
   }
 
-  const { roast } = result;
+  const { roast, isOwner } = result;
   const url = await reportUrl(roast.id);
-  return <ReportView roast={roast} shareUrl={url.href} />;
+  const state = paywallState({
+    enabled: paymentsEnabled(),
+    signedIn: viewer !== null,
+    isOwner,
+    hasSolution: roast.paid_solution !== null,
+    returning: typeof checkoutId === "string" && checkoutId.length > 0,
+  });
+  const fullFix = <FullFix state={state} roastId={roast.id} solution={roast.paid_solution} />;
+  return <ReportView roast={roast} shareUrl={url.href} fullFix={fullFix} />;
 }
