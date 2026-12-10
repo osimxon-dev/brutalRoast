@@ -18,7 +18,7 @@ function LinkText({ link }: { link: NavLink }) {
 export function SiteFooter() {
   return (
     <footer className="bg-bg2 text-[0.75rem] leading-snug text-fg2">
-      <div className="mx-auto w-full max-w-[64rem] px-5 pt-10 pb-8 sm:px-6 md:pt-14">
+      <div className="mx-auto w-full max-w-[80rem] px-5 pt-10 pb-8 sm:px-6 lg:px-10 md:pt-14">
         <div className="hidden gap-8 md:grid md:grid-cols-4">
           {FOOTER_COLUMNS.map((c) => (
             <nav key={c.heading} aria-label={c.heading}>

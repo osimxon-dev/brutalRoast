@@ -25,7 +25,7 @@ export default function RoastPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex flex-1 items-center">
-        <div className="mx-auto w-full max-w-[64rem] px-5 py-20 text-center sm:px-6 md:py-28">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-20 text-center sm:px-6 lg:px-10 md:py-28">
           <h1 className="headline text-[clamp(2.75rem,7vw,5rem)] tracking-[-0.045em]">Paste your URL.</h1>
           <p className="mx-auto mt-5 max-w-xl text-[clamp(1.1875rem,2.2vw,1.5rem)] leading-snug tracking-[-0.02em] text-fg2">
             Public pages only. The roast is free.

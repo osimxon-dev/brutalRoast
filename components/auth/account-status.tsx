@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOut } from "@/app/auth/actions";
 import { getCurrentUser } from "@/lib/supabase/auth-server";
+import { AccountMenu } from "@/components/auth/account-menu";
 
 type Variant = "page" | "header" | "menu";
 
@@ -49,21 +50,24 @@ export async function AccountStatus({ variant = "page" }: { variant?: Variant })
   const user = await getCurrentUser();
   if (!user) return <SignInLink variant={variant} />;
 
-  const email = user.email ?? "your account";
+  // Header va mobil menyuda email ko'rsatilmaydi: faqat akkaunt menyusi / "Sign out".
+  if (variant === "header") return <AccountMenu action={signOut} />;
 
-  if (variant === "header") {
+  if (variant === "menu") {
     return (
-      <form action={signOut} className="flex min-w-0 items-center">
-        <span className="hidden max-w-44 truncate px-2 text-sm text-fg2 lg:inline" title={email}>
-          <span className="sr-only">Signed in as </span>
-          {email}
-        </span>
-        <button type="submit" className={headerLink}>
+      <form action={signOut} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-lg text-fg2">
+        <span>Signed in</span>
+        <button
+          type="submit"
+          className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-fg transition-colors hover:bg-bg2"
+        >
           Sign out
         </button>
       </form>
     );
   }
+
+  const email = user.email ?? "your account";
 
   return (
     <form action={signOut} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem] text-fg2">

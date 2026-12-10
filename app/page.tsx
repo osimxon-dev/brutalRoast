@@ -4,7 +4,9 @@ import { Hero } from "@/components/landing/hero";
 import { ExampleReport } from "@/components/landing/example-report";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Pricing } from "@/components/landing/pricing";
+import { Faq } from "@/components/landing/faq";
 import { Closing } from "@/components/landing/closing";
+import { liveModel } from "@/lib/models";
 import { LANDING_EXAMPLE } from "@/lib/landing-example";
 
 // JS o'chiq bo'lsa: pin va yashirin qismlar yo'q, hisobot to'liq va statik ko'rinadi.
@@ -23,8 +25,9 @@ export default function Home() {
         <Hero score={LANDING_EXAMPLE.score}>
           <ExampleReport />
         </Hero>
-        <HowItWorks />
+        <HowItWorks modelName={liveModel().name} />
         <Pricing />
+        <Faq />
         <Closing />
       </main>
       <SiteFooter />

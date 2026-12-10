@@ -24,14 +24,14 @@ export function ExampleReport() {
           {/* Baho chiqquncha uning o'rnida bo'sh oq katak turadi (boshqa kataklar kabi). */}
           <span className="zoom-score-ghost absolute -inset-3 rounded-[1.25rem] bg-bg3" />
           <div className="zoom-score relative">
-            <p className="headline text-[clamp(4.5rem,10vw,8rem)] leading-none text-accent tabular-nums">
+            <p className="headline text-[clamp(4.5rem,11vw,10rem)] leading-none text-accent tabular-nums">
               <span className="sr-only">Score: {r.score.toFixed(1)} out of 10</span>
               <span className="zoom-score-num" />
             </p>
             <p className="mt-3 text-xl font-semibold tracking-[-0.02em]">{r.score_label}</p>
           </div>
         </div>
-        <p className="text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-semibold tracking-[-0.03em] text-fg md:pt-3">
+        <p className="zoom-sum text-[clamp(1.375rem,2.6vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.035em] text-fg md:pt-3">
           {r.savage_summary}
         </p>
       </div>
@@ -39,7 +39,7 @@ export function ExampleReport() {
       <ol className="mt-10 grid gap-3 md:grid-cols-3">
         {r.free_points.map((pt, i) => (
           // Oq katak boshidan ko'rinadi (hisobot shakli), ichidagi matn scroll bilan chiqadi.
-          <li key={pt.title} className="rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
+          <li key={pt.title} className="report-tile rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
             <div className={`zoom-pt-${i}`}>
               <span className="inline-flex size-7 items-center justify-center rounded-full bg-accent/10 text-accent">
                 <X className="size-4" strokeWidth={2.5} />

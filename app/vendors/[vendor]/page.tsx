@@ -29,7 +29,7 @@ export default async function VendorPage({ params }: PageProps<"/vendors/[vendor
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[64rem] px-5 py-12 sm:px-6 md:py-20">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-12 sm:px-6 lg:px-10 md:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-fg2">
             <Link href="/vendors" className="hover:text-fg hover:underline">
               Labs
