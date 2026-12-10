@@ -1,20 +1,21 @@
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, Lock, X } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowUpRight, X } from "lucide-react";
 import type { RoastPublic } from "@/lib/types";
 import { ReportScore, ReportShare } from "./report-actions";
-
-const LOCKED = ["Rewritten hero", "3 value props", "7 fixes"];
 
 type Props = {
   roast: Pick<RoastPublic, "url" | "score" | "score_label" | "savage_summary" | "free_points">;
   shareUrl: string;
+  /** "The full fix" qismi: holatini page.tsx tanlaydi (FullFix). */
+  fullFix: ReactNode;
 };
 
 /**
  * Natija sahifasi: bosh sahifadagi namuna hisobot bilan bir xil ko'rinish (karta, oq kataklar, qizil baho).
- * Faqat bepul qism. Qulflangan qismda faqat umumiy sarlavhalar va kulrang chiziqlar, pullik matn yo'q.
+ * Bepul qism shu yerda; "The full fix" qismi tayyor holda keladi (fullFix) va pullik matn faqat to'lagan egasiga yetadi.
  */
-export function ReportView({ roast, shareUrl }: Props) {
+export function ReportView({ roast, shareUrl, fullFix }: Props) {
   const site = new URL(roast.url);
 
   return (
@@ -65,31 +66,7 @@ export function ReportView({ roast, shareUrl }: Props) {
             </ol>
           </section>
 
-          <section aria-labelledby="locked-title" className="mt-3 rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-              <h2 id="locked-title" className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em]">
-                <Lock className="size-4" aria-hidden />
-                The full fix
-                <span className="ml-1 rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] font-medium tracking-normal text-fg2">
-                  Coming soon
-                </span>
-              </h2>
-              <Link href="/pricing" className="link-more">
-                See what it includes
-                <ChevronRight className="size-4" aria-hidden />
-              </Link>
-            </div>
-            <ul className="mt-4 grid gap-6 sm:grid-cols-3">
-              {LOCKED.map((t) => (
-                <li key={t}>
-                  <p className="text-[0.9375rem] font-medium">{t}</p>
-                  <span aria-hidden className="mt-3 block h-2 w-11/12 rounded-full bg-line" />
-                  <span aria-hidden className="mt-2 block h-2 w-3/4 rounded-full bg-line" />
-                  <span aria-hidden className="mt-2 block h-2 w-5/6 rounded-full bg-line" />
-                </li>
-              ))}
-            </ul>
-          </section>
+          {fullFix}
         </article>
 
         {/* Avval natija, keyin harakatlar: bitta asosiy tugma va ikkinchi darajali ulashish. */}
