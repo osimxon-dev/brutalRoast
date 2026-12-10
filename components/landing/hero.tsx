@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { RoastForm } from "@/components/landing/roast-form";
 import { zoomFrame } from "@/lib/report-zoom";
@@ -87,6 +87,29 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Sichqoncha hisobot ustida: baho va xulosa ozgina siljiydi (faqat sichqoncha; CSS faqat harakat ruxsat etilganda ishlatadi).
+  const pointerFrame = useRef(0);
+  function onPointerMove(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") return;
+    const card = cardRef.current;
+    const sec = sectionRef.current;
+    if (!card || !sec) return;
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(pointerFrame.current);
+    pointerFrame.current = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width) * 2 - 1));
+      const y = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height) * 2 - 1));
+      sec.style.setProperty("--px", x.toFixed(3));
+      sec.style.setProperty("--py", y.toFixed(3));
+    });
+  }
+  function onPointerLeave() {
+    cancelAnimationFrame(pointerFrame.current);
+    sectionRef.current?.style.setProperty("--px", "0");
+    sectionRef.current?.style.setProperty("--py", "0");
+  }
+
   function sectionBounds() {
     const section = sectionRef.current!;
     const top = window.scrollY + section.getBoundingClientRect().top;
@@ -130,22 +153,49 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
       style={{ "--si": si, "--sd": sd } as CSSProperties}
     >
       <div className="zoom-stage">
-        <div ref={heroRef} className="zoom-hero mx-auto w-full max-w-[64rem] px-5 text-center sm:px-6">
-          <h1 id="hero-title" className="headline text-[clamp(2.75rem,7.6vw,5.75rem)] tracking-[-0.045em]">
-            Every reason people leave.
+        <div ref={heroRef} className="zoom-hero mx-auto w-full max-w-[80rem] px-5 text-center sm:px-6 lg:px-10">
+          <h1
+            id="hero-title"
+            style={{ "--i": 0 } as CSSProperties}
+            className="headline rise text-[clamp(2.75rem,8.4vw,8rem)] tracking-[-0.05em]"
+          >
+            Every reason people{" "}
+            <span className="mark">
+              leave
+              <svg className="mark-ring" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden>
+                <path
+                  pathLength={1}
+                  vectorEffect="non-scaling-stroke"
+                  d="M 30 66 C 20 30, 90 10, 160 10 C 240 10, 296 32, 290 62 C 284 96, 210 112, 140 110 C 70 108, 10 92, 22 52"
+                />
+              </svg>
+            </span>
+            .
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-[clamp(1.1875rem,2.2vw,1.5rem)] leading-snug tracking-[-0.02em] text-fg2">
+          <p
+            style={{ "--i": 1 } as CSSProperties}
+            className="rise mx-auto mt-6 max-w-2xl text-[clamp(1.1875rem,2.2vw,1.75rem)] leading-snug tracking-[-0.02em] text-fg2"
+          >
             Paste a URL. Get a score out of 10 and the exact fix.
           </p>
-          <div className="mx-auto mt-8 max-w-xl">
+          <div style={{ "--i": 2 } as CSSProperties} className="rise mx-auto mt-9 max-w-2xl">
             <RoastForm />
           </div>
-          <a href="#example" onClick={onExample} className="link-more mt-2 text-[1.0625rem]">
+          <a
+            href="#example"
+            onClick={onExample}
+            style={{ "--i": 3 } as CSSProperties}
+            className="link-more rise mt-2 text-[1.0625rem]"
+          >
             See an example
             <ChevronRight className="size-4" />
           </a>
         </div>
-        <div ref={cardRef} className="zoom-card mx-auto w-[calc(100%-2rem)] max-w-[1100px] md:w-[92%]">
+        <div
+          ref={cardRef}
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
+          className="zoom-card mx-auto w-[calc(100%-2rem)] max-w-[1240px] md:w-[92%]">
           {children}
         </div>
       </div>

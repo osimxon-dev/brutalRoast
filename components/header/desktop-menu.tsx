@@ -71,7 +71,7 @@ export function DesktopMenu({
 
 function MenuPanel({ menu }: { menu: NavMenu }) {
   return (
-    <div className="mx-auto grid w-full max-w-[64rem] grid-cols-[1.4fr_1fr_1fr] gap-10 px-5 pt-10 pb-14 sm:px-6">
+    <div className="mx-auto grid w-full max-w-[80rem] grid-cols-[1.4fr_1fr_1fr] gap-10 px-5 pt-10 pb-14 sm:px-6 lg:px-10">
       {menu.groups.map((g) => (
         <div key={g.heading}>
           <p className="text-xs text-fg2">{g.heading}</p>

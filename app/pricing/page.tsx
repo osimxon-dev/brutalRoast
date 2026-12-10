@@ -19,7 +19,7 @@ export default function PricingPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[64rem] px-5 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-16 sm:px-6 lg:px-10 md:py-24">
           <h1 className="headline text-[clamp(2.75rem,6vw,4.5rem)]">Pricing.</h1>
           <p className="mt-5 max-w-2xl text-[1.1875rem] text-fg2">
             {paymentsEnabled()

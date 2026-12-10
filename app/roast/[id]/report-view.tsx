@@ -20,7 +20,7 @@ export function ReportView({ roast, shareUrl, fullFix }: Props) {
 
   return (
     <main id="main" className="flex-1">
-      <div className="mx-auto w-full max-w-[64rem] px-5 py-10 sm:px-6 md:py-16">
+      <div className="mx-auto w-full max-w-[80rem] px-5 py-10 sm:px-6 lg:px-10 md:py-16">
         <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-fg2">
           Roast report for
           <a

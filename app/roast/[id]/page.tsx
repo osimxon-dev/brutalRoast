@@ -67,7 +67,7 @@ export default function RoastResultPage({ params, searchParams }: Props) {
       <Suspense
         fallback={
           <main id="main" className="flex-1">
-            <p role="status" className="mx-auto w-full max-w-[64rem] px-5 py-16 text-fg2 sm:px-6">
+            <p role="status" className="mx-auto w-full max-w-[80rem] px-5 py-16 text-fg2 sm:px-6 lg:px-10">
               Loading roast report…
             </p>
           </main>

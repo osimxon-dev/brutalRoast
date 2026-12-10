@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import type { NavLink, NavMenu } from "@/lib/site-nav";
 import { DesktopMenu } from "@/components/header/desktop-menu";
@@ -35,6 +35,32 @@ export function SiteHeaderFrame({
     buttonRef.current?.focus();
   }, []);
 
+  // Scroll: sahifa progressi (ingichka chiziq) va pastga tushganda header chizig'i. Faqat CSS o'zgaruvchi/atribut, React qayta render qilinmaydi.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      if (!bar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      bar.style.setProperty("--scroll-p", (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(4));
+      bar.toggleAttribute("data-scrolled", y > 8);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
   return (
     <header
       ref={headerRef}
@@ -47,7 +73,7 @@ export function SiteHeaderFrame({
       className="sticky top-0 z-40"
     >
       <div ref={barRef} className="glass-bar relative z-10">
-        <div className="mx-auto flex h-12 w-full max-w-[64rem] items-center justify-between gap-4 px-5 sm:px-6">
+        <div className="mx-auto flex h-12 w-full max-w-[80rem] items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
           {logo}
           <DesktopMenu menus={menus} links={links} anchor={barRef} />
           <div className="hidden items-center gap-1 md:flex">
@@ -72,6 +98,7 @@ export function SiteHeaderFrame({
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           </button>
         </div>
+        <div className="scroll-progress" aria-hidden />
       </div>
 
       <MobileMenu open={open} onClose={close} menus={menus} links={links} account={accountMenu} />

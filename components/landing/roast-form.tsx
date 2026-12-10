@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { buildRoastBody } from "@/lib/roast-request";
 
 const MESSAGES = [
@@ -73,11 +73,11 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
 
   return (
     <form onSubmit={onSubmit} className="w-full text-left" noValidate>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:bg-bg2 sm:p-1.5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:bg-bg2 sm:p-1.5 sm:transition-colors sm:duration-200 sm:focus-within:bg-bg3 sm:focus-within:ring-1 sm:focus-within:ring-line">
         <label htmlFor={id} className="sr-only">
           Site address
         </label>
-        <div className="flex h-14 min-w-0 items-center rounded-full bg-bg2 px-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-link sm:h-12 sm:flex-1 sm:bg-transparent sm:pr-2">
+        <div className="flex h-14 min-w-0 items-center rounded-full bg-bg2 px-5 transition-shadow duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-link sm:h-12 sm:flex-1 sm:bg-transparent sm:pr-2">
           <span className="hidden text-fg2 sm:block">https://</span>
           <input
             id={id}
@@ -93,9 +93,17 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
             className="h-full min-w-0 flex-1 bg-transparent text-[1.0625rem] text-fg placeholder:text-fg2 focus-visible:outline-none disabled:opacity-60 sm:pl-0.5"
           />
         </div>
-        <button type="submit" disabled={loading} className="btn-primary h-14 px-6 text-[1.0625rem] sm:h-12">
-          {loading && <Loader2 className="size-5 animate-spin" aria-hidden />}
+        <button type="submit" disabled={loading} className="btn-primary group h-14 px-6 text-[1.0625rem] sm:h-12">
+          {loading ? (
+            <Loader2 className="size-5 animate-spin" aria-hidden />
+          ) : null}
           {loading ? "Roasting" : "Roast it"}
+          {!loading && (
+            <ArrowRight
+              className={`-mr-1 size-4 transition-[transform,opacity] duration-200 group-hover:translate-x-0.5 ${url.trim() ? "opacity-100" : "opacity-40"}`}
+              aria-hidden
+            />
+          )}
         </button>
       </div>
       {models && models.length > 0 && (

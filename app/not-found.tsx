@@ -14,7 +14,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main id="main" className="flex flex-1 items-center">
-        <div className="mx-auto w-full max-w-[64rem] px-5 py-28 text-center sm:px-6 md:py-40">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-28 text-center sm:px-6 lg:px-10 md:py-40">
           <p className="headline text-[clamp(3.5rem,9vw,6rem)] text-fg2">404</p>
           <h1 className="headline mt-4 text-[clamp(2.25rem,5vw,3.75rem)]">This page doesn&apos;t exist.</h1>
           <p className="mt-4 text-[1.1875rem] text-fg2">Check the address, or start from the homepage.</p>

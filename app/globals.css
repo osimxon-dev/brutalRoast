@@ -275,11 +275,16 @@
     font-weight: 500;
     letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: opacity 0.15s ease;
+    transition:
+      opacity 0.15s ease,
+      transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
     user-select: none;
   }
   .btn-primary:hover {
     opacity: 0.85;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
   }
   .btn-primary:disabled,
   .btn-primary[aria-disabled="true"] {
@@ -301,6 +306,12 @@
   .link-more:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+  .link-more > svg {
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .link-more:hover > svg {
+    transform: translateX(3px);
   }
 
   /* Karta: bg2, katta radius, soya va chegara yo'q. */
@@ -405,6 +416,195 @@
   @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
     .zoom {
       height: 300svh;
+    }
+  }
+
+  /* ---- Header: scroll progressi va pastga tushganda chiziq ---- */
+  .scroll-progress {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--color-fg);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--scroll-p, 0));
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .glass-bar::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: var(--color-line);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .glass-bar[data-scrolled]::before {
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-progress {
+      display: none;
+    }
+  }
+
+  /* Akkaunt paneli */
+  .menu-pop:not([hidden]) {
+    animation: menu-pop 0.16s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes menu-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  /* ---- Imzo: qizil belgi (muharrir doira chizgani kabi). Faqat xato belgisi sifatida ishlatiladi ---- */
+  .mark {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .mark-ring {
+    position: absolute;
+    inset: -0.14em -0.2em -0.2em -0.2em;
+    width: calc(100% + 0.4em);
+    height: calc(100% + 0.34em);
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 0.045em;
+    stroke-linecap: round;
+  }
+  .mark-ring path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  /* ---- Kirish animatsiyasi (faqat harakat ruxsat etilganda). Standart holat: hammasi ko'rinadi ---- */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.9rem, 0);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes scan {
+    from {
+      top: 0;
+    }
+    to {
+      top: calc(100% - 2px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 90ms);
+    }
+    .mark-ring path {
+      animation: draw 1s cubic-bezier(0.4, 0.1, 0.2, 1) 0.9s backwards;
+    }
+
+    /* Scroll bilan paydo bo'lish: JS faqat ekrandan pastdagi elementlarga data-reveal="hidden" qo'yadi. */
+    [data-reveal] {
+      transition:
+        opacity 0.7s ease,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--d, 0ms);
+    }
+    [data-reveal="hidden"] {
+      opacity: 0;
+      transform: translate3d(0, 1.75rem, 0);
+    }
+  }
+
+  /* ---- Bosh sahifa: hisobotga sichqoncha harakati (faqat sichqoncha, harakat ruxsat etilganda) ---- */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .zoom-score {
+      translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px);
+      transition: translate 0.25s ease-out;
+    }
+    .zoom-sum {
+      translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -4px);
+      transition: translate 0.25s ease-out;
+    }
+  }
+  .report-tile {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.2s ease;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .report-tile:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* ---- Bosh sahifa: 3 qadam, scroll bilan almashadi (md+, harakat ruxsat etilganda) ---- */
+  .steps-visual {
+    display: none;
+  }
+  .step-item {
+    transition: opacity 0.35s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .steps {
+      height: 280svh;
+    }
+    .steps-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--header-space);
+    }
+    .steps-visual {
+      display: block;
+    }
+    .steps[data-step] .step-item {
+      opacity: 0.38;
+    }
+    .steps[data-step="0"] .step-0,
+    .steps[data-step="1"] .step-1,
+    .steps[data-step="2"] .step-2 {
+      opacity: 1;
+    }
+    .vis-layer {
+      opacity: 0;
+      transform: translate3d(0, 0.75rem, 0) scale(0.985);
+      transition:
+        opacity 0.4s ease,
+        transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .steps[data-step="0"] .vis-0,
+    .steps[data-step="1"] .vis-1,
+    .steps[data-step="2"] .vis-2 {
+      opacity: 1;
+      transform: none;
+    }
+    .steps-line {
+      transform-origin: 0 0;
+      transform: scaleY(var(--p, 0));
+    }
+    .scan {
+      animation: scan 2.2s ease-in-out infinite alternate;
+    }
+    .steps[data-step="2"] .vis-2 .pin {
+      animation: pop 0.45s cubic-bezier(0.3, 1.4, 0.4, 1) backwards;
+      animation-delay: calc(var(--k) * 140ms + 150ms);
     }
   }
 }
