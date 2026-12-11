@@ -6,15 +6,17 @@ type Props = {
   mode: "login" | "signup";
   error?: string;
   message?: string;
+  next?: string | null;
 };
 
 const inputClass =
   "h-12 w-full rounded-xl border border-line bg-bg3 px-4 text-base text-fg placeholder:text-fg2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
 const textLink = "text-link hover:underline underline-offset-4";
 
-export function AuthForm({ mode, error, message }: Props) {
+export function AuthForm({ mode, error, message, next }: Props) {
   const isLogin = mode === "login";
   const action = isLogin ? signIn : signUp;
+  const nextField = next ? <input type="hidden" name="next" value={next} /> : null;
 
   return (
     <div className="card mx-auto w-full max-w-md px-6 py-10 sm:px-10">
@@ -35,6 +37,7 @@ export function AuthForm({ mode, error, message }: Props) {
       )}
 
       <form action={signInWithGoogle} className="mt-8">
+        {nextField}
         <Button type="submit" variant="outline" className="h-12 w-full bg-bg3 text-base">
           Continue with Google
         </Button>
@@ -47,6 +50,7 @@ export function AuthForm({ mode, error, message }: Props) {
       </div>
 
       <form action={action} className="flex flex-col gap-4">
+        {nextField}
         <label className="flex flex-col gap-2 text-[0.9375rem] font-medium text-fg">
           Email
           <input name="email" type="email" required autoComplete="email" className={inputClass} />
@@ -71,14 +75,14 @@ export function AuthForm({ mode, error, message }: Props) {
         {isLogin ? (
           <>
             No account?{" "}
-            <Link href="/signup" className={textLink}>
+            <Link href={{ pathname: "/signup", query: next ? { next } : {} }} className={textLink}>
               Sign up
             </Link>
           </>
         ) : (
           <>
             Already have an account?{" "}
-            <Link href="/login" className={textLink}>
+            <Link href={{ pathname: "/login", query: next ? { next } : {} }} className={textLink}>
               Sign in
             </Link>
           </>
