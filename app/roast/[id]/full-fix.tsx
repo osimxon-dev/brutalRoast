@@ -91,7 +91,10 @@ export function FullFix({ state, roastId, solution }: Props) {
       {state === "signed-out" && (
         <p className="mt-6 text-[0.9375rem] text-fg2">
           Ran this roast? Sign in to unlock the full fix.{" "}
-          <Link href="/login" className="font-medium text-link underline underline-offset-4">
+          <Link
+            href={{ pathname: "/login", query: { next: `/roast/${roastId}` } }}
+            className="font-medium text-link underline underline-offset-4"
+          >
             Sign in
           </Link>
         </p>

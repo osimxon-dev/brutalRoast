@@ -93,6 +93,7 @@ describe("createRoastCheckout", () => {
     expect(created.options).toEqual({ accessToken: "token", environment: "sandbox", timeout: 15 });
     expect(created.body).toEqual({
       products: ["product"],
+      allow_discount_codes: false,
       external_customer_id: USER,
       customer_email: "buyer@example.com",
       metadata: { roast_id: ID, user_id: USER },

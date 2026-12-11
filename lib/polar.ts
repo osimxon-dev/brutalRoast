@@ -21,6 +21,8 @@ export async function createRoastCheckout(config: PolarConfig, input: CheckoutIn
   const reportUrl = `${input.origin}/roast/${input.roastId}`;
   const checkout = await polar.checkouts.create({
     products: [config.productId],
+    // Chegirma kodi bilan narx $0 gacha tushmasin: narx faqat mahsulotning o'zidan.
+    allow_discount_codes: false,
     external_customer_id: input.userId,
     ...(input.email ? { customer_email: input.email } : {}),
     metadata: { roast_id: input.roastId, user_id: input.userId },
