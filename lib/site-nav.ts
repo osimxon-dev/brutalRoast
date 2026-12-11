@@ -18,6 +18,15 @@ const flagshipLinks: NavLink[] = MODELS.filter((m) => m.kind === "Flagship").map
   label: m.name,
   href: `/models/${m.slug}`,
 }));
+const roastLink: NavLink = { label: "Roast my page", href: "/roast" };
+const modelIndexLink: NavLink = { label: "All models", href: "/models" };
+const productContent: NavLink[] = [
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/faq" },
+  { label: "What's new", href: "/changelog" },
+];
+const learnContent: NavLink[] = [{ label: "All guides", href: "/guides" }, ...guideLinks];
 
 export const HEADER_MENUS: NavMenu[] = [
   {
@@ -58,7 +67,7 @@ export const HEADER_MENUS: NavMenu[] = [
       {
         heading: "Guides",
         size: "large",
-        links: [{ label: "All guides", href: "/guides" }, ...guideLinks],
+        links: learnContent,
       },
       {
         heading: "Before you roast",
@@ -77,7 +86,7 @@ export const HEADER_MENUS: NavMenu[] = [
       {
         heading: "Explore models",
         size: "large",
-        links: [{ label: "All models", href: "/models" }, { label: "AI labs", href: "/vendors" }, liveLink],
+        links: [modelIndexLink, { label: "AI labs", href: "/vendors" }, liveLink],
       },
       { heading: "By lab", size: "small", links: labLinks },
       { heading: "Flagship models", size: "small", links: flagshipLinks },
@@ -90,20 +99,19 @@ export const HEADER_LINKS: NavLink[] = [{ label: "Pricing", href: "/pricing" }];
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Product",
-    links: [
-      { label: "Roast my page", href: "/roast" },
-      { label: "How it works", href: "/how-it-works" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "FAQ", href: "/faq" },
-      { label: "What's new", href: "/changelog" },
-    ],
+    links: [roastLink, ...productContent],
   },
-  { heading: "Learn", links: [{ label: "All guides", href: "/guides" }, ...guideLinks] },
-  { heading: "Models", links: [{ label: "All models", href: "/models" }, liveLink, ...flagshipLinks] },
+  { heading: "Learn", links: learnContent },
+  { heading: "Models", links: [modelIndexLink, liveLink, ...flagshipLinks] },
   { heading: "AI labs", links: [{ label: "All labs", href: "/vendors" }, ...labLinks] },
 ];
 
 export const LEGAL_LINKS: NavLink[] = [
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
+];
+
+export const SITEMAP_PATHS = [
+  "/",
+  ...[...productContent, ...learnContent, ...LEGAL_LINKS, modelIndexLink].map(({ href }) => href),
 ];
