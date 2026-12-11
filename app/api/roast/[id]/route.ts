@@ -12,7 +12,9 @@ export async function GET(_request: Request, context: RouteContext<"/api/roast/[
     const result = await readRoastResult(id, user?.id ?? null);
 
     if (result.status === "ready") {
-      return NextResponse.json(result.roast, { headers });
+      const { is_paid, ...publicRoast } = result.roast;
+      const roast = result.isOwner ? { ...publicRoast, is_paid } : publicRoast;
+      return NextResponse.json(roast, { headers });
     }
 
     if (result.status === "incomplete") {
