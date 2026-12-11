@@ -25,11 +25,12 @@ describe("design rules (spec 4-5)", () => {
 
   it("uses backdrop-filter only on the header bar and its curtain", () => {
     const usage = /backdrop-filter\s*:|backdrop-blur|backdropFilter/;
-    const css = read("app/globals.css")
+    const globals = path.join("app", "globals.css");
+    const css = read(globals)
       .replace(/\.glass-(bar|curtain)\s*\{[^}]*\}/g, "")
       .replace(/@supports not \(\(backdrop-filter[^{]*\{\s*\}/g, "");
     expect(css).not.toMatch(usage);
-    const others = ours.filter((f) => f !== "app/globals.css" && usage.test(read(f)));
+    const others = ours.filter((f) => f !== globals && usage.test(read(f)));
     expect(others).toEqual([]);
   });
 
