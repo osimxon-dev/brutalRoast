@@ -54,7 +54,7 @@ const copy: Array<[PaywallState, string[]]> = [
     ],
   ],
   ["not-owner", ["Only the person who ran this roast can unlock the full fix.", "Rewritten hero"]],
-  ["signed-out", ["Ran this roast? Sign in to unlock the full fix.", 'href="/login"', "Sign in"]],
+  ["signed-out", ["Ran this roast? Sign in to unlock the full fix.", 'href="/login?next=%2Froast%2F', "Sign in"]],
   [
     "confirming",
     ["Confirming your payment", "This usually takes a few seconds. The full fix opens here on its own.", 'role="status"'],

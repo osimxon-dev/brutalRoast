@@ -6,7 +6,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 const roastId = z.uuid();
 
-type Outcome = "unlocked" | "locked" | "ignored" | "error";
+type Outcome = "unlocked" | "locked" | "duplicate" | "ignored" | "error";
 
 function respond(status: number, body: string) {
   return new Response(body, { status, headers: { "Cache-Control": "private, no-store" } });
@@ -57,21 +57,29 @@ export async function POST(request: Request) {
   if (readError) return done("error", id, 500, "Unable to process the event.");
   if (!row || row.user_id !== userId) return done("ignored", id, 202, "Ignored.");
 
+  const orderId = typeof order.id === "string" && order.id.length > 0 ? order.id : null;
+  if (!orderId) return done("ignored", id, 202, "Ignored.");
+
+  let status: "paid" | "refunded";
   if (event.type === "order.paid") {
-    const { error } = await supabase
-      .from("roasts")
-      .update({ is_paid: true })
-      .eq("id", id)
-      .eq("is_paid", false)
-      .not("ai_data", "is", null);
-    if (error) return done("error", id, 500, "Unable to process the event.");
-    return done("unlocked", id, 200, "OK.");
+    status = "paid";
+  } else {
+    const fullRefund = order.status === "refunded" || order.refundable_amount === 0;
+    if (!fullRefund) return done("ignored", id, 202, "Ignored.");
+    status = "refunded";
   }
 
-  const fullRefund = order.status === "refunded" || order.refundable_amount === 0;
-  if (!fullRefund) return done("ignored", id, 202, "Ignored.");
-
-  const { error } = await supabase.from("roasts").update({ is_paid: false }).eq("id", id).eq("is_paid", true);
+  // Har bir buyurtmaning oxirgi holati saqlanadi, is_paid faol buyurtmalardan hisoblanadi (0005_roast_orders.sql).
+  const { data: active, error } = await supabase.rpc("apply_polar_order", {
+    p_order_id: orderId,
+    p_roast_id: id,
+    p_user_id: userId,
+    p_status: status,
+  });
   if (error) return done("error", id, 500, "Unable to process the event.");
-  return done("locked", id, 200, "OK.");
+
+  if (status === "refunded") return done("locked", id, 200, "OK.");
+  // Bitta roast uchun ikkinchi faol to'lov: egasi ikki marta to'lagan, bittasini qaytarish kerak.
+  if (typeof active === "number" && active > 1) return done("duplicate", id, 200, "OK.");
+  return done("unlocked", id, 200, "OK.");
 }

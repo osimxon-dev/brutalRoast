@@ -14,9 +14,24 @@ function fail(error: string, status: number) {
 }
 
 /**
+ * success_url uchun origin: production'da NEXT_PUBLIC_APP_URL dan (Host sarlavhasiga ishonilmaydi),
+ * boshqa muhitda so'rov manzilidan: preview production'ga qaytmasligi uchun.
+ */
+function returnOrigin(request: Request, env: Record<string, string | undefined> = process.env): string {
+  const configured = env.NEXT_PUBLIC_APP_URL?.trim();
+  if (env.VERCEL_ENV?.trim() === "production" && configured) {
+    try {
+      return new URL(configured).origin;
+    } catch {
+      // Noto'g'ri yozilgan manzil: so'rov manziliga qaytamiz.
+    }
+  }
+  return new URL(request.url).origin;
+}
+
+/**
  * Roast egasi uchun Polar checkout yaratadi. Tekshiruv tartibi: sozlama (503), kirish (401),
  * id (400), roast (404), egasi (403), allaqachon to'langan (409), Polar (502).
- * success_url so'rov manzilidan olinadi: preview production'ga qaytmasligi uchun.
  */
 export async function POST(request: Request, context: RouteContext<"/api/roast/[id]/checkout">) {
   const config = polarConfig();
@@ -49,7 +64,7 @@ export async function POST(request: Request, context: RouteContext<"/api/roast/[
       roastId: id,
       userId: user.id,
       email: user.email,
-      origin: new URL(request.url).origin,
+      origin: returnOrigin(request),
     });
     logMetric({ service: "polar", op: "checkout", status: "ok", durationMs: Date.now() - startedAt, roast_id: id });
     return NextResponse.json({ url }, { headers });

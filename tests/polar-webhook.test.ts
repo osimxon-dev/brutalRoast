@@ -9,12 +9,18 @@ const db = vi.hoisted(() => ({
   ops: [] as Array<{ kind: "select" | "update"; table: string; values?: unknown; filters: Array<[string, string, unknown]> }>,
   readResult: { data: null, error: null } as { data: unknown; error: unknown },
   writeResult: { error: null } as { error: unknown },
+  rpcs: [] as Array<{ name: string; args: Record<string, unknown> }>,
+  rpcResult: { data: 1, error: null } as { data: unknown; error: unknown },
 }));
 const logMetric = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/metric", () => ({ logMetric }));
 vi.mock("@/lib/supabase/server", () => ({
   createServiceClient: () => ({
+    async rpc(name: string, args: Record<string, unknown>) {
+      db.rpcs.push({ name, args });
+      return db.rpcResult;
+    },
     from(table: string) {
       const op: Op = { kind: "select", table, filters: [] };
       db.ops.push(op);
@@ -80,6 +86,7 @@ function event(type: string, data: Record<string, unknown>) {
 }
 
 const updates = () => db.ops.filter((op) => op.kind === "update");
+const orders = () => db.rpcs.filter((call) => call.name === "apply_polar_order");
 
 beforeEach(() => {
   vi.stubEnv("POLAR_ACCESS_TOKEN", "token");
@@ -90,6 +97,8 @@ beforeEach(() => {
   db.ops = [];
   db.readResult = { data: { user_id: OWNER }, error: null };
   db.writeResult = { error: null };
+  db.rpcs = [];
+  db.rpcResult = { data: 1, error: null };
   logMetric.mockReset();
 });
 
@@ -129,22 +138,29 @@ describe("POST /api/webhook/polar", () => {
     expect(db.ops).toHaveLength(0);
   });
 
-  it("order.paid unlocks with exactly the three filters", async () => {
+  it("order.paid records the order as paid and unlocks", async () => {
     const response = await POST(event("order.paid", order()));
     expect(response.status).toBe(200);
-    expect(updates()).toHaveLength(1);
-    expect(updates()[0]).toMatchObject({
-      table: "roasts",
-      values: { is_paid: true },
-      filters: [
-        ["eq", "id", ROAST],
-        ["eq", "is_paid", false],
-        ["not", "ai_data is", null],
-      ],
-    });
+    expect(updates()).toHaveLength(0);
+    expect(orders()).toEqual([
+      { name: "apply_polar_order", args: { p_order_id: "order-1", p_roast_id: ROAST, p_user_id: OWNER, p_status: "paid" } },
+    ]);
     expect(logMetric).toHaveBeenCalledWith(
       expect.objectContaining({ service: "polar", op: "order.paid", status: "unlocked", roast_id: ROAST }),
     );
+  });
+
+  it("a second active order on the same roast is logged as a duplicate", async () => {
+    db.rpcResult = { data: 2, error: null };
+    const response = await POST(event("order.paid", order({ id: "order-2" })));
+    expect(response.status).toBe(200);
+    expect(logMetric).toHaveBeenCalledWith(expect.objectContaining({ op: "order.paid", status: "duplicate" }));
+  });
+
+  it("an order without an id changes nothing", async () => {
+    const response = await POST(event("order.paid", order({ id: undefined })));
+    expect(response.status).toBe(202);
+    expect(orders()).toHaveLength(0);
   });
 
   it.each([
@@ -157,38 +173,34 @@ describe("POST /api/webhook/polar", () => {
   ])("order.paid with %s changes nothing", async (_name, overrides) => {
     const response = await POST(event("order.paid", order(overrides)));
     expect(response.status).toBe(202);
-    expect(updates()).toHaveLength(0);
+    expect(orders()).toHaveLength(0);
   });
 
   it("order.paid with an absent customer external id still unlocks", async () => {
     const response = await POST(event("order.paid", order({ customer: { external_id: null } })));
     expect(response.status).toBe(200);
-    expect(updates()).toHaveLength(1);
+    expect(orders()).toHaveLength(1);
   });
 
   it("order.paid for a roast that does not exist changes nothing", async () => {
     db.readResult = { data: null, error: null };
     expect((await POST(event("order.paid", order()))).status).toBe(202);
-    expect(updates()).toHaveLength(0);
+    expect(orders()).toHaveLength(0);
   });
 
-  it("a full refund by status locks the roast", async () => {
+  it("a full refund by status records the order as refunded", async () => {
+    db.rpcResult = { data: 0, error: null };
     const response = await POST(event("order.refunded", order({ status: "refunded", refundable_amount: 0 })));
     expect(response.status).toBe(200);
-    expect(updates()[0]).toMatchObject({
-      values: { is_paid: false },
-      filters: [
-        ["eq", "id", ROAST],
-        ["eq", "is_paid", true],
-      ],
-    });
+    expect(updates()).toHaveLength(0);
+    expect(orders()[0]?.args).toEqual({ p_order_id: "order-1", p_roast_id: ROAST, p_user_id: OWNER, p_status: "refunded" });
     expect(logMetric).toHaveBeenCalledWith(expect.objectContaining({ op: "order.refunded", status: "locked" }));
   });
 
-  it("a full refund by refundable_amount 0 locks the roast", async () => {
+  it("a full refund by refundable_amount 0 records the order as refunded", async () => {
     const response = await POST(event("order.refunded", order({ status: "paid", refundable_amount: 0 })));
     expect(response.status).toBe(200);
-    expect(updates()).toHaveLength(1);
+    expect(orders()[0]?.args).toMatchObject({ p_status: "refunded" });
   });
 
   it("a partial refund changes nothing", async () => {
@@ -196,7 +208,7 @@ describe("POST /api/webhook/polar", () => {
       event("order.refunded", order({ status: "partially_refunded", refundable_amount: 200 })),
     );
     expect(response.status).toBe(202);
-    expect(updates()).toHaveLength(0);
+    expect(orders()).toHaveLength(0);
   });
 
   it("a refund for another product changes nothing", async () => {
@@ -204,7 +216,7 @@ describe("POST /api/webhook/polar", () => {
       event("order.refunded", order({ status: "refunded", refundable_amount: 0, product_id: "other" })),
     );
     expect(response.status).toBe(202);
-    expect(updates()).toHaveLength(0);
+    expect(orders()).toHaveLength(0);
   });
 
   it("500 when the roast cannot be read, so Polar retries", async () => {
@@ -213,8 +225,8 @@ describe("POST /api/webhook/polar", () => {
     expect(logMetric).toHaveBeenCalledWith(expect.objectContaining({ status: "error" }));
   });
 
-  it("500 when the update fails, so Polar retries", async () => {
-    db.writeResult = { error: { message: "boom" } };
+  it("500 when the order cannot be recorded, so Polar retries", async () => {
+    db.rpcResult = { data: null, error: { message: "boom" } };
     expect((await POST(event("order.paid", order()))).status).toBe(500);
   });
 
