@@ -107,7 +107,7 @@ describe("legal and changelog", () => {
 
   it("lists changes newest first", () => {
     const dates = CHANGELOG.map((e) => e.date);
-    expect(dates[0]).toBe("2026-12-07");
+    expect(dates[0]).toBe("2026-12-10");
     expect(dates.at(-1)).toBe("2026-12-02");
     expect([...dates].sort().reverse()).toEqual(dates);
     expect(new Set(dates).size).toBe(dates.length);
