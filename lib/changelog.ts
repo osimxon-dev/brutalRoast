@@ -6,6 +6,13 @@ export type ChangelogEntry = { date: string; items: string[] };
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-10",
+    items: [
+      "A wider layout across the site, with new scroll effects on the home page.",
+      "Sign out moved into an account menu, and your email no longer shows in the header.",
+    ],
+  },
+  {
     date: "2026-12-07",
     items: [
       "A cleaner result page that is easier to scan.",
