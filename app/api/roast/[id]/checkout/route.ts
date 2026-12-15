@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { appUrl } from "@/lib/app-url";
 import { logMetric } from "@/lib/metric";
 import { createRoastCheckout } from "@/lib/polar";
 import { polarConfig } from "@/lib/polar-config";
@@ -18,10 +19,9 @@ function fail(error: string, status: number) {
  * boshqa muhitda so'rov manzilidan: preview production'ga qaytmasligi uchun.
  */
 function returnOrigin(request: Request, env: Record<string, string | undefined> = process.env): string {
-  const configured = env.NEXT_PUBLIC_APP_URL?.trim();
-  if (env.VERCEL_ENV?.trim() === "production" && configured) {
+  if (env.VERCEL_ENV?.trim() === "production" && env.NEXT_PUBLIC_APP_URL?.trim()) {
     try {
-      return new URL(configured).origin;
+      return new URL(appUrl(env)).origin;
     } catch {
       // Noto'g'ri yozilgan manzil: so'rov manziliga qaytamiz.
     }

@@ -132,6 +132,19 @@ describe("POST /api/roast/[id]/checkout", () => {
     );
   });
 
+  it("in production, accepts NEXT_PUBLIC_APP_URL without a protocol", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("POLAR_SERVER", "production");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "brutalroast.vercel.app");
+    const response = await call(ID, `https://other-host.example/api/roast/${ID}/checkout`);
+
+    expect(response.status).toBe(200);
+    expect(mocks.createRoastCheckout).toHaveBeenCalledWith(
+      expect.objectContaining({ server: "production" }),
+      expect.objectContaining({ origin: "https://brutalroast.vercel.app" }),
+    );
+  });
+
   it("carries Cache-Control: private, no-store on errors too", async () => {
     mocks.getCurrentUser.mockResolvedValue(null);
     expect((await call()).headers.get("Cache-Control")).toBe("private, no-store");
