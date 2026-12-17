@@ -7,7 +7,7 @@ import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import type { NavLink, NavMenu } from "@/lib/site-nav";
 
 const itemClass =
-  "group inline-flex min-h-11 items-center gap-1 px-3 text-[0.8125rem] text-fg/80 transition-colors hover:text-fg data-[popup-open]:text-fg data-[active]:text-fg";
+  "group inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-fg lg:px-3 transition-colors hover:text-fg data-[popup-open]:text-fg data-[popup-open]:underline underline-offset-4 data-[active]:text-fg";
 
 /**
  * apple.com uslubidagi menyu (spec 9-bo'lim): hover yoki bosish bilan panel ostidan butun kenglikda quti tushadi.
@@ -71,10 +71,10 @@ export function DesktopMenu({
 
 function MenuPanel({ menu }: { menu: NavMenu }) {
   return (
-    <div className="mx-auto grid w-full max-w-[80rem] grid-cols-[1.4fr_1fr_1fr] gap-10 px-5 pt-10 pb-14 sm:px-6 lg:px-10">
+    <div data-lenis-prevent className={`mx-auto grid max-h-[calc(100dvh_-_var(--header-space))] w-full max-w-[80rem] gap-6 overflow-y-auto px-5 py-6 sm:px-6 lg:gap-10 lg:px-10 lg:py-8 ${menu.groups.length === 2 ? "grid-cols-2" : "grid-cols-[1.4fr_1fr_1fr]"}`}>
       {menu.groups.map((g) => (
         <div key={g.heading}>
-          <p className="text-xs text-fg2">{g.heading}</p>
+          <p className="text-sm font-medium text-fg">{g.heading}</p>
           <ul className={g.size === "large" ? "mt-3 space-y-1" : "mt-3"}>
             {g.links.map((l) => (
               <li key={`${l.label}${l.href}`}>
@@ -83,12 +83,12 @@ function MenuPanel({ menu }: { menu: NavMenu }) {
                   closeOnClick
                   className={
                     g.size === "large"
-                      ? "inline-flex min-h-10 items-baseline text-2xl font-semibold tracking-[-0.02em] text-fg hover:underline"
-                      : "inline-flex min-h-8 items-center text-[0.8125rem] font-semibold text-fg/85 hover:text-fg hover:underline"
+                      ? "inline-flex min-h-10 max-w-full flex-wrap items-baseline text-xl lg:text-2xl font-semibold tracking-[-0.02em] text-fg hover:underline"
+                      : "inline-flex min-h-9 max-w-full flex-wrap items-center text-sm font-medium text-fg hover:text-fg hover:underline"
                   }
                 >
                   {l.label}
-                  {l.note && <span className="ml-2 text-xs font-normal tracking-normal text-fg2">{l.note}</span>}
+                  {l.note && <span className="ml-2 text-sm font-normal tracking-normal text-fg">{l.note}</span>}
                 </NavigationMenu.Link>
               </li>
             ))}

@@ -73,15 +73,15 @@ export function SiteHeaderFrame({
       className="sticky top-0 z-40"
     >
       <div ref={barRef} className="glass-bar relative z-10">
-        <div className="mx-auto flex h-12 w-full max-w-[80rem] items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-12 w-full max-w-[80rem] items-center justify-between gap-2 px-5 lg:gap-4 sm:px-6 lg:px-10">
           {logo}
           <DesktopMenu menus={menus} links={links} anchor={barRef} />
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-3 md:flex">
             {accountHeader}
             <Link
               href="/roast"
               // Ko'rinishi 32px, bosiladigan joy ::before bilan 44px.
-              className="btn-primary relative min-h-8 px-3.5 text-[0.8125rem] before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']"
+              className="btn-primary relative min-h-8 px-3 text-sm lg:px-4 before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']"
             >
               Roast my page
             </Link>
