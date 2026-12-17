@@ -15,15 +15,15 @@ export default function ModelsPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[80rem] px-5 py-16 sm:px-6 lg:px-10 md:py-24">
-          <h1 className="headline text-[clamp(2.75rem,6vw,4.5rem)]">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-12 sm:px-6 md:py-16 lg:px-10">
+          <h1 className="headline text-4xl md:text-5xl lg:text-6xl">
             {MODELS.length} models from {VENDORS.length} labs.
           </h1>
-          <p className="mt-5 max-w-2xl text-[1.1875rem] text-fg2">
+          <p className="mt-4 max-w-2xl text-lg leading-7 text-fg2">
             A roast starts with a model that can read your page. One writes your roasts today. The rest are listed so
             you can see what a switch would change.
           </p>
-          <div className="mt-14">
+          <div className="mt-8 md:mt-10">
             <ModelsExplorer />
           </div>
         </div>
