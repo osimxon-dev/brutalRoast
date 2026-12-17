@@ -152,12 +152,12 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
       className="zoom"
       style={{ "--si": si, "--sd": sd } as CSSProperties}
     >
-      <div className="zoom-stage">
+      <div className="zoom-stage pt-[calc(var(--header-space)+2rem)] md:pt-[calc(var(--header-space)+3rem)]">
         <div ref={heroRef} className="zoom-hero mx-auto w-full max-w-[80rem] px-5 text-center sm:px-6 lg:px-10">
           <h1
             id="hero-title"
             style={{ "--i": 0 } as CSSProperties}
-            className="headline rise text-[clamp(2.75rem,8.4vw,8rem)] tracking-[-0.05em]"
+            className="headline rise text-5xl md:text-7xl lg:text-8xl tracking-[-0.05em]"
           >
             Every reason people{" "}
             <span className="mark">
@@ -174,18 +174,18 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
           </h1>
           <p
             style={{ "--i": 1 } as CSSProperties}
-            className="rise mx-auto mt-6 max-w-2xl text-[clamp(1.1875rem,2.2vw,1.75rem)] leading-snug tracking-[-0.02em] text-fg2"
+            className="rise mx-auto mt-4 max-w-2xl text-lg md:text-xl leading-snug tracking-[-0.02em] text-fg2"
           >
             Paste a URL. Get a score out of 10 and the exact fix.
           </p>
-          <div style={{ "--i": 2 } as CSSProperties} className="rise mx-auto mt-9 max-w-2xl">
+          <div style={{ "--i": 2 } as CSSProperties} className="rise mx-auto mt-6 max-w-2xl md:mt-8">
             <RoastForm />
           </div>
           <a
             href="#example"
             onClick={onExample}
             style={{ "--i": 3 } as CSSProperties}
-            className="link-more rise mt-2 text-[1.0625rem]"
+            className="link-more rise mt-2 text-base"
           >
             See an example
             <ChevronRight className="size-4" />
@@ -195,7 +195,7 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
           ref={cardRef}
           onPointerMove={onPointerMove}
           onPointerLeave={onPointerLeave}
-          className="zoom-card mx-auto w-[calc(100%-2rem)] max-w-[1240px] md:w-[92%]">
+          className="zoom-card mx-auto mt-8 w-[calc(100%_-_2.5rem)] max-w-[75rem] sm:w-[calc(100%_-_3rem)] lg:mt-10 lg:w-[calc(100%_-_5rem)]">
           {children}
         </div>
       </div>

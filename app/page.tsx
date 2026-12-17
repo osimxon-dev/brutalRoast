@@ -15,6 +15,10 @@ const NO_SCRIPT_CSS = `
 .zoom-stage{position:relative!important;height:auto!important;overflow:visible!important;padding-bottom:5rem!important}
 .zoom-hero,.zoom-card,.zoom-score,.zoom-pt-0,.zoom-pt-1,.zoom-pt-2,.zoom-locked{opacity:1!important;transform:none!important}
 .zoom-score-ghost{display:none!important}
+.steps{height:auto!important}
+.steps-stage{position:static!important;height:auto!important;display:block!important;padding-top:0!important}
+.steps-visual,.steps-line{display:none!important}
+.steps-stage > div{padding-block:4rem!important}
 `;
 
 export default function Home() {
