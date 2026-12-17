@@ -140,7 +140,7 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
     if (!geo.current.motion) return;
     e.preventDefault();
     const { top, range } = sectionBounds();
-    scrollToY(top + range * 0.9, true);
+    scrollToY(top + range, true);
   }
 
   const [si, sd] = score.toFixed(1).split(".");
