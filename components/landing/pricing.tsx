@@ -19,20 +19,20 @@ export function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="mx-auto w-full max-w-[80rem] px-5 py-24 sm:px-6 lg:px-10 md:py-36"
+      className="mx-auto w-full max-w-[80rem] px-5 py-16 sm:px-6 md:py-24 lg:px-10"
     >
-      <div className="grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16 lg:gap-24">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
         <Reveal>
-          <p className="text-[1.0625rem] font-medium text-fg2">Pricing</p>
-          <h2 id="pricing-title" className="headline mt-3 text-[clamp(2.5rem,5.6vw,4.75rem)]">
+          <p className="text-sm font-medium text-fg2">Pricing</p>
+          <h2 id="pricing-title" className="headline mt-3 text-3xl md:text-4xl lg:text-5xl">
             Free to start.
           </h2>
-          <p className="mt-5 max-w-md text-[1.1875rem] text-fg2">
+          <p className="mt-4 max-w-md text-lg leading-7 text-fg2">
             {enabled
               ? "The roast costs nothing. The full fix is $5, once per roast."
               : "The roast costs nothing. The full fix is on its way."}
           </p>
-          <Link href="/pricing" className="link-more mt-4 text-[1.0625rem]">
+          <Link href="/pricing" className="link-more mt-4 text-base">
             Pricing details
             <ChevronRight className="size-4" aria-hidden />
           </Link>
@@ -40,15 +40,15 @@ export function Pricing() {
         <Reveal delay={120}>
           <dl className="divide-y divide-line border-y border-line">
             {rows.map((r) => (
-              <div key={r.name} className="grid gap-x-8 gap-y-1 py-7 sm:grid-cols-[8rem_1fr] md:py-9">
+              <div key={r.name} className="grid gap-x-5 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] lg:py-6">
                 <dt>
                   <span className="block text-2xl font-semibold tracking-[-0.025em]">{r.name}</span>
                   <span className="mt-1 block text-fg2">
-                    <span className="headline text-3xl text-fg">{r.price}</span>
-                    {r.note && <span className="ml-2 text-[0.9375rem]">{r.note}</span>}
+                    <span className="headline text-3xl text-fg tabular-nums">{r.price}</span>
+                    {r.note && <span className="mt-1 block text-sm leading-5">{r.note}</span>}
                   </span>
                 </dt>
-                <dd className="text-[1.0625rem] text-fg2 sm:pt-1">{r.text}</dd>
+                <dd className="text-base leading-7 text-fg2 sm:pt-1">{r.text}</dd>
               </div>
             ))}
           </dl>

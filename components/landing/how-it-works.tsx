@@ -33,27 +33,27 @@ export function HowItWorks({ modelName }: { modelName: string }) {
   return (
     <section ref={ref} id="how" aria-labelledby="how-title" data-step="0" className="steps">
       <div className="steps-stage">
-        <div className="mx-auto w-full max-w-[80rem] px-5 py-24 sm:px-6 lg:px-10 md:py-0">
-          <div className="grid items-center gap-14 md:grid-cols-[1fr_1.1fr] md:gap-16 lg:gap-24">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-16 sm:px-6 md:py-24 md:motion-safe:py-0 lg:px-10">
+          <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr] lg:gap-12">
             <div>
               <Reveal>
-                <p className="text-[1.0625rem] font-medium text-fg2">How it works</p>
-                <h2 id="how-title" className="headline mt-3 text-[clamp(2.5rem,5.6vw,4.75rem)]">
+                <p className="text-sm font-medium text-fg2">How it works</p>
+                <h2 id="how-title" className="headline mt-3 text-3xl md:text-4xl lg:text-5xl">
                   Paste. Read. Fix.
                 </h2>
               </Reveal>
-              <ol className="relative mt-12 space-y-9 md:mt-14 md:space-y-10 md:pl-8">
+              <ol className="relative mt-6 space-y-5 md:pl-6 lg:space-y-6">
                 <span aria-hidden className="absolute top-1 bottom-1 left-0 hidden w-px bg-line md:block" />
                 <span aria-hidden className="steps-line absolute top-1 bottom-1 left-0 hidden w-px bg-fg md:block" />
                 {STEPS.map((s, i) => (
-                  <Reveal as="li" key={s.title} delay={i * 80} className={`step-item step-${i}`}>
-                    <p className="text-[0.9375rem] font-medium text-fg2 tabular-nums">0{i + 1}</p>
-                    <h3 className="mt-1 text-[clamp(1.75rem,3vw,2.5rem)] tracking-[-0.03em]">{s.title}</h3>
-                    <p className="mt-2 max-w-md text-[1.0625rem] text-fg2">{s.text}</p>
+                  <Reveal as="li" key={s.title} delay={i * 80}>
+                    <p className="text-sm font-medium text-fg2 tabular-nums">0{i + 1}</p>
+                    <h3 className="mt-1 text-2xl lg:text-3xl tracking-[-0.03em]">{s.title}</h3>
+                    <p className="mt-1 max-w-md text-base leading-7 text-fg2">{s.text}</p>
                   </Reveal>
                 ))}
               </ol>
-              <Link href="/how-it-works" className="link-more mt-8 text-[1.0625rem] md:ml-8">
+              <Link href="/how-it-works" className="link-more mt-4 text-base md:ml-6">
                 How a roast works
                 <ChevronRight className="size-4" aria-hidden />
               </Link>

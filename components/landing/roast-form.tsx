@@ -73,11 +73,11 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
 
   return (
     <form onSubmit={onSubmit} className="w-full text-left" noValidate>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:bg-bg2 sm:p-1.5 sm:transition-colors sm:duration-200 sm:focus-within:bg-bg3 sm:focus-within:ring-1 sm:focus-within:ring-line">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:rounded-full sm:bg-bg2 sm:p-1.5 sm:transition-colors sm:duration-200 sm:focus-within:bg-bg3">
         <label htmlFor={id} className="sr-only">
           Site address
         </label>
-        <div className="flex h-14 min-w-0 items-center rounded-full bg-bg2 px-5 transition-shadow duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-link sm:h-12 sm:flex-1 sm:bg-transparent sm:pr-2">
+        <div className="flex h-12 min-w-0 items-center rounded-full border border-fg2 bg-bg2 px-5 transition-shadow duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-link sm:flex-1 sm:bg-transparent sm:pr-2">
           <span className="hidden text-fg2 sm:block">https://</span>
           <input
             id={id}
@@ -93,14 +93,14 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
             className="h-full min-w-0 flex-1 bg-transparent text-[1.0625rem] text-fg placeholder:text-fg2 focus-visible:outline-none disabled:opacity-60 sm:pl-0.5"
           />
         </div>
-        <button type="submit" disabled={loading} className="btn-primary group h-14 px-6 text-[1.0625rem] sm:h-12">
+        <button type="submit" disabled={loading} className="btn-primary group h-12 w-full px-6 text-[1.0625rem] sm:w-auto sm:shrink-0">
           {loading ? (
             <Loader2 className="size-5 animate-spin" aria-hidden />
           ) : null}
           {loading ? "Roasting" : "Roast it"}
           {!loading && (
             <ArrowRight
-              className={`-mr-1 size-4 transition-[transform,opacity] duration-200 group-hover:translate-x-0.5 ${url.trim() ? "opacity-100" : "opacity-40"}`}
+              className={`-mr-1 size-4 transition-[transform,opacity] duration-200 motion-safe:group-hover:translate-x-0.5 ${url.trim() ? "opacity-100" : "opacity-40"}`}
               aria-hidden
             />
           )}
@@ -127,12 +127,12 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
         </div>
       )}
       {loading && (
-        <p role="status" aria-live="polite" className="mt-4 text-[0.9375rem] text-fg2 sm:pl-5">
+        <p role="status" aria-live="polite" className="mt-3 text-sm leading-5 wrap-anywhere text-fg2 sm:pl-5">
           {slow ? "Still working. Good roasts take time." : MESSAGES[msgIndex]}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-4 text-[0.9375rem] font-medium text-accent-text sm:pl-5">
+        <p id={`${id}-error`} role="alert" className="mt-3 text-sm leading-5 wrap-anywhere font-medium text-accent-text sm:pl-5">
           {error}
         </p>
       )}
