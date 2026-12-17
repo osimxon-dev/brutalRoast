@@ -40,7 +40,7 @@ export function ReportScore({ value }: { value: number }) {
 
 // Ikkinchi darajali harakatlar: oq kapsula, ingichka chegara. Asosiy qora tugma sahifada bitta.
 const actionClass =
-  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-bg px-4 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-bg2";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-fg2 bg-bg px-4 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-bg2";
 
 export function ReportShare({ url }: { url: string }) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
@@ -81,7 +81,7 @@ export function ReportShare({ url }: { url: string }) {
       {copyState === "manual" && (
         <input
           aria-label="Report link"
-          className="mt-2 min-h-11 w-full rounded-xl border border-line bg-bg px-4 text-[0.9375rem] text-fg"
+          className="mt-2 min-h-11 w-full rounded-xl border border-fg2 bg-bg px-4 text-[0.9375rem] text-fg"
           value={url}
           readOnly
           onFocus={(event) => event.currentTarget.select()}
