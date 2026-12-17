@@ -95,7 +95,7 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
         </div>
         <button type="submit" disabled={loading} className="btn-primary group h-12 w-full px-6 text-[1.0625rem] sm:w-auto sm:shrink-0">
           {loading ? (
-            <Loader2 className="size-5 animate-spin" aria-hidden />
+            <Loader2 className="size-5 motion-safe:animate-spin" aria-hidden />
           ) : null}
           {loading ? "Roasting" : "Roast it"}
           {!loading && (
@@ -116,7 +116,7 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
             value={model}
             onChange={(e) => setModel(e.target.value)}
             disabled={loading}
-            className="h-11 min-w-0 rounded-full border border-line bg-bg px-4 text-[0.9375rem] text-fg disabled:opacity-60"
+            className="h-11 min-w-0 rounded-full border border-fg2 bg-bg px-4 text-[0.9375rem] text-fg disabled:opacity-60"
           >
             {models.map((m) => (
               <option key={m.slug} value={m.slug}>
