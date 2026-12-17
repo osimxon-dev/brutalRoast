@@ -283,8 +283,10 @@
   .btn-primary:hover {
     opacity: 0.85;
   }
-  .btn-primary:active:not(:disabled) {
-    transform: scale(0.97);
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.97);
+    }
   }
   .btn-primary:disabled,
   .btn-primary[aria-disabled="true"] {
@@ -310,8 +312,10 @@
   .link-more > svg {
     transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .link-more:hover > svg {
-    transform: translateX(3px);
+  @media (prefers-reduced-motion: no-preference) {
+    .link-more:hover > svg {
+      transform: translateX(3px);
+    }
   }
 
   /* Karta: bg2, katta radius, soya va chegara yo'q. */
