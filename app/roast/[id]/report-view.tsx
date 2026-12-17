@@ -21,13 +21,13 @@ export function ReportView({ roast, shareUrl, fullFix }: Props) {
   return (
     <main id="main" className="flex-1">
       <div className="mx-auto w-full max-w-[80rem] px-5 py-8 sm:px-6 lg:px-10 md:py-12">
-        <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-fg2">
+        <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-sm text-fg2">
           Roast report for
           <a
             href={site.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 max-w-full items-center gap-1 font-medium text-fg hover:underline hover:underline-offset-4"
+            className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-1 font-medium text-fg hover:underline hover:underline-offset-4"
           >
             <span className="truncate">{site.host}</span>
             <ArrowUpRight className="size-4 shrink-0" aria-hidden />
@@ -36,10 +36,10 @@ export function ReportView({ roast, shareUrl, fullFix }: Props) {
         </p>
 
         <article aria-labelledby="verdict" className="card mt-4 p-4 sm:p-6 lg:p-8">
-          <div className="grid gap-4 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
             <div className="min-w-0">
               <ReportScore value={roast.score} />
-              <p className="mt-3 text-xl font-semibold tracking-[-0.02em] wrap-anywhere">{roast.score_label}</p>
+              <p className="mt-2 text-xl font-semibold tracking-[-0.02em] wrap-anywhere">{roast.score_label}</p>
             </div>
             <h1
               id="verdict"
@@ -70,9 +70,9 @@ export function ReportView({ roast, shareUrl, fullFix }: Props) {
         </article>
 
         {/* Avval natija, keyin harakatlar: bitta asosiy tugma va ikkinchi darajali ulashish. */}
-        <div className="mt-12 flex flex-col items-center gap-6 text-center">
-          <div className="flex flex-col items-center gap-3">
-            <Link href="/roast" className="btn-primary">
+        <div className="mt-8 flex flex-col items-center gap-4 text-center md:mt-10">
+          <div className="flex w-full flex-col items-center gap-3 sm:w-auto">
+            <Link href="/roast" className="btn-primary w-full sm:w-auto">
               Roast another page
             </Link>
             <p className="text-[0.9375rem] text-fg2">It only stings the first time.</p>

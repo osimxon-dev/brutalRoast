@@ -17,13 +17,13 @@ type Props = {
 
 function LockedTitles() {
   return (
-    <ul className="mt-4 grid gap-6 sm:grid-cols-3">
+    <ul className="mt-4 grid gap-4 sm:grid-cols-3">
       {LOCKED.map((title) => (
         <li key={title}>
           <p className="text-[0.9375rem] font-medium">{title}</p>
           <span aria-hidden className="mt-3 block h-2 w-11/12 rounded-full bg-line" />
-          <span aria-hidden className="mt-2 block h-2 w-3/4 rounded-full bg-line" />
-          <span aria-hidden className="mt-2 block h-2 w-5/6 rounded-full bg-line" />
+          <span aria-hidden className="mt-2 hidden h-2 sm:block w-3/4 rounded-full bg-line" />
+          <span aria-hidden className="mt-2 hidden h-2 sm:block w-5/6 rounded-full bg-line" />
         </li>
       ))}
     </ul>
@@ -37,12 +37,12 @@ function LockedTitles() {
 export function FullFix({ state, roastId, solution }: Props) {
   if (state === "unlocked" && solution) {
     return (
-      <section aria-labelledby="full-fix-title" className="mt-3 rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
+      <section aria-labelledby="full-fix-title" className="mt-4 rounded-[1.25rem] bg-bg3 p-4 lg:p-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h2 id="full-fix-title" className="text-lg font-semibold tracking-[-0.02em]">
+          <h2 id="full-fix-title" className="text-xl font-semibold tracking-[-0.02em]">
             The full fix
           </h2>
-          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] font-medium text-fg2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-sm font-medium text-fg2">
             <Check aria-hidden className="size-3.5" /> Unlocked
           </span>
         </div>
@@ -52,13 +52,13 @@ export function FullFix({ state, roastId, solution }: Props) {
   }
 
   return (
-    <section aria-labelledby="full-fix-title" className="mt-3 rounded-[1.25rem] bg-bg3 p-5 sm:p-6">
+    <section aria-labelledby="full-fix-title" className="mt-4 rounded-[1.25rem] bg-bg3 p-4 lg:p-6">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-        <h2 id="full-fix-title" className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em]">
-          <Lock className="size-4" aria-hidden />
+        <h2 id="full-fix-title" className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.02em]">
+          <Lock className="size-4 shrink-0" aria-hidden />
           The full fix
           {(state === "coming-soon" || state === "unlocked") && (
-            <span className="ml-1 rounded-full border border-line px-2.5 py-0.5 text-[0.8125rem] font-medium tracking-normal text-fg2">
+            <span className="ml-1 rounded-full border border-line px-2.5 py-0.5 text-sm font-medium tracking-normal text-fg2">
               Coming soon
             </span>
           )}
@@ -78,18 +78,18 @@ export function FullFix({ state, roastId, solution }: Props) {
       )}
 
       {state === "unlock" && (
-        <div className="mt-6">
+        <div className="mt-5 border-t border-line pt-5">
           <UnlockButton roastId={roastId} />
-          <p className="mt-3 text-[0.9375rem] text-fg2">
+          <p className="mt-3 text-sm leading-5 text-fg2">
             One-time payment. Full refund within 14 days. Checkout by Polar.
           </p>
         </div>
       )}
       {state === "not-owner" && (
-        <p className="mt-6 text-[0.9375rem] text-fg2">Only the person who ran this roast can unlock the full fix.</p>
+        <p className="mt-6 text-sm leading-5 text-fg2">Only the person who ran this roast can unlock the full fix.</p>
       )}
       {state === "signed-out" && (
-        <p className="mt-6 text-[0.9375rem] text-fg2">
+        <p className="mt-6 text-sm leading-5 text-fg2">
           Ran this roast? Sign in to unlock the full fix.{" "}
           <Link
             href={{ pathname: "/login", query: { next: `/roast/${roastId}` } }}
