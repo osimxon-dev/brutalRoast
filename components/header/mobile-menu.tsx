@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getLenis } from "@/components/smooth-scroll";
 import type { NavLink, NavMenu } from "@/lib/site-nav";
 
 type Props = { open: boolean; onClose: () => void; menus: NavMenu[]; links: NavLink[]; account: ReactNode };
@@ -28,6 +29,7 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
     firstRef.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    getLenis()?.stop();
     const wide = window.matchMedia("(min-width: 768px)");
 
     function onKey(e: KeyboardEvent) {
@@ -40,6 +42,7 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
     wide.addEventListener("change", onWide);
     return () => {
       document.body.style.overflow = prev;
+      getLenis()?.start();
       document.removeEventListener("keydown", onKey);
       wide.removeEventListener("change", onWide);
     };
@@ -60,6 +63,7 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
+      data-lenis-prevent
       className="fixed inset-0 overflow-y-auto bg-bg px-8 pt-20 pb-12 md:hidden"
     >
       {current ? (

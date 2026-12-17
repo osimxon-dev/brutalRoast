@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { RoastForm } from "@/components/landing/roast-form";
+import { scrollToY } from "@/components/smooth-scroll";
 import { zoomFrame } from "@/lib/report-zoom";
 import { useScrollProgress } from "@/lib/use-scroll-progress";
 
@@ -129,8 +130,8 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
       const { top, range } = sectionBounds();
       // progress.current hali eski bo'lishi mumkin: holatni hozirgi scroll'dan hisoblaymiz.
       const p = Math.min(1, Math.max(0, (window.scrollY - top) / Math.max(1, range)));
-      if (inHero && p > 0.05) window.scrollTo({ top, behavior: "instant" });
-      else if (inCard && p < 0.92) window.scrollTo({ top: top + range, behavior: "instant" });
+      if (inHero && p > 0.05) scrollToY(top, false);
+      else if (inCard && p < 0.92) scrollToY(top + range, false);
     });
   }
 
@@ -139,7 +140,7 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
     if (!geo.current.motion) return;
     e.preventDefault();
     const { top, range } = sectionBounds();
-    window.scrollTo({ top: top + range * 0.9, behavior: "smooth" });
+    scrollToY(top + range * 0.9, true);
   }
 
   const [si, sd] = score.toFixed(1).split(".");
