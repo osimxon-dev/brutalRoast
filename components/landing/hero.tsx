@@ -153,12 +153,12 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
       className="zoom"
       style={{ "--si": si, "--sd": sd } as CSSProperties}
     >
-      <div className="zoom-stage pt-[calc(var(--header-space)+2rem)] md:pt-[calc(var(--header-space)+3rem)]">
+      <div className="zoom-stage pt-[calc(var(--header-space)+1rem)] md:pt-[calc(var(--header-space)+3rem)]">
         <div ref={heroRef} className="zoom-hero mx-auto w-full max-w-[80rem] px-5 text-center sm:px-6 lg:px-10">
           <h1
             id="hero-title"
             style={{ "--i": 0 } as CSSProperties}
-            className="headline rise text-5xl md:text-7xl lg:text-8xl tracking-[-0.05em]"
+            className="headline rise text-4xl sm:text-5xl md:text-7xl lg:text-8xl tracking-[-0.05em]"
           >
             Every reason people{" "}
             <span className="mark">
@@ -179,7 +179,7 @@ export function Hero({ score, children }: { score: number; children: ReactNode }
           >
             Paste a URL. Get a score out of 10 and the exact fix.
           </p>
-          <div style={{ "--i": 2 } as CSSProperties} className="rise mx-auto mt-6 max-w-2xl md:mt-8">
+          <div style={{ "--i": 2 } as CSSProperties} className="rise mx-auto mt-4 max-w-2xl md:mt-6">
             <RoastForm />
           </div>
           <a
