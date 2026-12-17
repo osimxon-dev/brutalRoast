@@ -20,7 +20,7 @@ export function ReportView({ roast, shareUrl, fullFix }: Props) {
 
   return (
     <main id="main" className="flex-1">
-      <div className="mx-auto w-full max-w-[80rem] px-5 py-10 sm:px-6 lg:px-10 md:py-16">
+      <div className="mx-auto w-full max-w-[80rem] px-5 py-8 sm:px-6 lg:px-10 md:py-12">
         <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-fg2">
           Roast report for
           <a
@@ -35,32 +35,32 @@ export function ReportView({ roast, shareUrl, fullFix }: Props) {
           </a>
         </p>
 
-        <article aria-labelledby="verdict" className="card mt-4 p-6 sm:p-10 lg:p-12">
-          <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-start md:gap-14">
-            <div>
+        <article aria-labelledby="verdict" className="card mt-4 p-4 sm:p-6 lg:p-8">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+            <div className="min-w-0">
               <ReportScore value={roast.score} />
               <p className="mt-3 text-xl font-semibold tracking-[-0.02em] wrap-anywhere">{roast.score_label}</p>
             </div>
             <h1
               id="verdict"
-              className="text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.2] font-semibold tracking-[-0.03em] text-fg wrap-anywhere md:pt-3"
+              className="min-w-0 text-2xl leading-tight lg:text-3xl font-semibold tracking-[-0.03em] text-fg wrap-anywhere md:pt-3"
             >
               {roast.savage_summary}
             </h1>
           </div>
 
-          <section aria-labelledby="free-roast" className="mt-10">
+          <section aria-labelledby="free-roast" className="mt-6 lg:mt-8">
             <h2 id="free-roast" className="text-[0.9375rem] font-medium text-fg2">
               Where your page falls short
             </h2>
-            <ol className="mt-4 grid gap-3 md:grid-cols-3">
+            <ol className="mt-4 grid gap-3 lg:grid-cols-3">
               {roast.free_points.map((point, index) => (
-                <li key={index} className="min-w-0 rounded-[1.25rem] bg-bg3 p-5 wrap-anywhere sm:p-6">
+                <li key={index} className="min-w-0 rounded-[1.25rem] bg-bg3 p-4 wrap-anywhere lg:p-5">
                   <span className="inline-flex size-7 items-center justify-center rounded-full bg-accent/10 text-accent">
                     <X className="size-4" strokeWidth={2.5} aria-hidden />
                   </span>
                   <h3 className="mt-4 text-lg leading-snug font-semibold tracking-[-0.02em]">{point.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg2">{point.roast}</p>
+                  <p className="mt-2 text-base leading-7 text-fg2">{point.roast}</p>
                 </li>
               ))}
             </ol>
