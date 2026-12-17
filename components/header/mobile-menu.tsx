@@ -64,7 +64,7 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
         if (e.target === e.currentTarget) onClose();
       }}
       data-lenis-prevent
-      className="fixed inset-0 overflow-y-auto bg-bg px-8 pt-20 pb-12 md:hidden"
+      className="fixed inset-0 overflow-y-auto bg-bg px-5 pt-16 pb-8 sm:px-6 md:hidden"
     >
       {current ? (
         <nav
@@ -87,17 +87,17 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
           <h2 id="mobile-menu-section" className="headline mt-2 text-[2rem] text-fg">
             {current.label}
           </h2>
-          <div className="mt-6 space-y-8">
+          <div className="mt-5 space-y-6">
             {current.groups.map((g) => (
               <div key={g.heading}>
-                <p className="text-[0.8125rem] text-fg2">{g.heading}</p>
+                <p className="text-sm text-fg2">{g.heading}</p>
                 <ul className="mt-1">
                   {g.links.map((l) => (
                     <li key={`${l.label}${l.href}`}>
                       <Link
                         href={l.href}
                         onClick={onClose}
-                        className="inline-flex min-h-11 items-center text-lg font-semibold text-fg"
+                        className="inline-flex min-h-11 w-full flex-wrap items-center text-lg font-semibold text-fg"
                       >
                         {l.label}
                         {l.note && <span className="ml-2 text-sm font-normal text-fg2">{l.note}</span>}
@@ -114,7 +114,7 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
           aria-label="Mobile"
           className={returnTo ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-6 motion-safe:duration-200" : undefined}
         >
-          <ul className="flex flex-col">
+          <ul className="flex flex-col divide-y divide-line">
             {menus.map((m, i) => (
               <li key={m.label}>
                 <button
@@ -125,7 +125,7 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
                   }}
                   type="button"
                   onClick={() => setSection(m.label)}
-                  className="headline flex min-h-14 w-full items-center justify-between text-[2rem] text-fg"
+                  className="headline flex min-h-14 w-full items-center justify-between text-3xl text-fg"
                 >
                   {m.label}
                   <ChevronRight className="size-6 text-fg2" aria-hidden />
@@ -134,16 +134,16 @@ function MenuSheet({ onClose, menus, links, account }: Props) {
             ))}
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={onClose} className="headline inline-flex min-h-14 items-center text-[2rem] text-fg">
+                <Link href={l.href} onClick={onClose} className="headline inline-flex min-h-14 w-full items-center text-3xl text-fg">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/roast" onClick={onClose} className="btn-primary mt-8 w-full">
+          <Link href="/roast" onClick={onClose} className="btn-primary mt-6 w-full">
             Roast my page
           </Link>
-          <div className="mt-8 border-t border-line pt-6">{account}</div>
+          <div className="mt-6 border-t border-line pt-6">{account}</div>
         </nav>
       )}
     </div>
