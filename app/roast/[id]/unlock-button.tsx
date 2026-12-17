@@ -42,11 +42,11 @@ export function UnlockButton({ roastId }: { roastId: string }) {
 
   return (
     <div>
-      <button type="button" onClick={unlock} disabled={pending} className="btn-primary">
+      <button type="button" onClick={unlock} disabled={pending} className="btn-primary w-full sm:w-auto">
         {pending ? "Opening checkout…" : "Unlock for $5"}
       </button>
       {error && (
-        <p role="alert" className="mt-3 text-[0.9375rem] text-accent-text">
+        <p role="alert" className="mt-3 text-[0.9375rem] text-accent-text wrap-anywhere">
           {error}
         </p>
       )}

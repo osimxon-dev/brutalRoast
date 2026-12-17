@@ -29,7 +29,7 @@ export function ReportScore({ value }: { value: number }) {
       <span className="sr-only">{value.toFixed(1)} out of 10</span>
       <span
         aria-hidden="true"
-        className="headline block text-[clamp(4.5rem,10vw,8rem)] leading-none whitespace-nowrap text-accent tabular-nums"
+        className="headline block text-7xl md:text-8xl lg:text-9xl leading-none whitespace-nowrap text-accent tabular-nums"
       >
         {displayed.toFixed(1)}
         <span className="ml-[0.12em] text-[0.28em] tracking-[-0.01em] text-fg2">/10</span>
@@ -40,7 +40,7 @@ export function ReportScore({ value }: { value: number }) {
 
 // Ikkinchi darajali harakatlar: oq kapsula, ingichka chegara. Asosiy qora tugma sahifada bitta.
 const actionClass =
-  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-fg2 bg-bg px-4 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-bg2";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-fg2 bg-bg px-4 text-base font-medium text-fg transition-colors hover:bg-bg2";
 
 export function ReportShare({ url }: { url: string }) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
@@ -60,8 +60,8 @@ export function ReportShare({ url }: { url: string }) {
   }
 
   return (
-    <div className="w-full max-w-md">
-      <div role="group" aria-label="Share this report" className="flex flex-wrap justify-center gap-2">
+    <div className="w-full max-w-2xl">
+      <div role="group" aria-label="Share this report" className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:justify-center">
         <a href={x.href} target="_blank" rel="noopener noreferrer" className={actionClass}>
           Share on X <ArrowUpRight aria-hidden="true" className="size-4" />
           <span className="sr-only">(opens in a new tab)</span>
@@ -81,7 +81,7 @@ export function ReportShare({ url }: { url: string }) {
       {copyState === "manual" && (
         <input
           aria-label="Report link"
-          className="mt-2 min-h-11 w-full rounded-xl border border-fg2 bg-bg px-4 text-[0.9375rem] text-fg"
+          className="mt-2 min-h-11 w-full rounded-xl border border-fg2 bg-bg px-4 text-base text-fg"
           value={url}
           readOnly
           onFocus={(event) => event.currentTarget.select()}
