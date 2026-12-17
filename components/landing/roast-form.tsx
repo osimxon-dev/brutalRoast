@@ -127,12 +127,12 @@ export function RoastForm({ models }: { models?: ModelOption[] }) {
         </div>
       )}
       {loading && (
-        <p role="status" aria-live="polite" className="mt-3 text-sm leading-5 wrap-anywhere text-fg2 sm:pl-5">
+        <p role="status" aria-live="polite" className="mt-3 rounded-2xl bg-bg2 p-4 text-sm leading-5 wrap-anywhere text-fg2">
           {slow ? "Still working. Good roasts take time." : MESSAGES[msgIndex]}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-3 text-sm leading-5 wrap-anywhere font-medium text-accent-text sm:pl-5">
+        <p id={`${id}-error`} role="alert" className="mt-3 rounded-2xl border border-accent-text bg-bg2 p-4 text-sm leading-5 wrap-anywhere font-medium text-accent-text">
           {error}
         </p>
       )}
