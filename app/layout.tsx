@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/smooth-scroll";
 
 // Apple qurilmalarida tizim shrifti (SF), boshqalarida Inter: --font-sans ichida ketma-ketlik.
 const inter = Inter({
@@ -25,7 +26,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+      {/* min-h-svh: Lenis CSS html va body balandligini auto qiladi, min-h-full ishlamay qoladi. */}
+      <body className="flex min-h-svh flex-col">
+        <SmoothScroll />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
