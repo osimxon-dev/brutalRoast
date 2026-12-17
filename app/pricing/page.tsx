@@ -19,26 +19,26 @@ export default function PricingPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-[80rem] px-5 py-16 sm:px-6 lg:px-10 md:py-24">
-          <h1 className="headline text-[clamp(2.75rem,6vw,4.5rem)]">Pricing.</h1>
-          <p className="mt-5 max-w-2xl text-[1.1875rem] text-fg2">
+        <div className="mx-auto w-full max-w-[80rem] px-5 py-12 sm:px-6 md:py-16 lg:px-10">
+          <h1 className="headline text-4xl md:text-5xl lg:text-6xl">Pricing.</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-7 text-fg2">
             {paymentsEnabled()
               ? "The roast costs nothing. The full fix is a one-time $5 per roast."
               : "The roast costs nothing. The full fix is on its way, and it will be a one-time $5 per roast."}
           </p>
 
-          <div className="mt-14 md:mt-20">
+          <div className="mt-8 md:mt-12">
             <PricingPlans headingLevel={2} />
           </div>
 
-          <section aria-labelledby="pricing-faq-title" className="mt-28 md:mt-36">
-            <h2 id="pricing-faq-title" className="headline text-[clamp(2rem,4.5vw,3.25rem)]">
+          <section aria-labelledby="pricing-faq-title" className="mt-16 max-w-3xl md:mt-24">
+            <h2 id="pricing-faq-title" className="headline text-3xl md:text-4xl lg:text-5xl">
               Questions about pricing.
             </h2>
-            <div className="mt-10">
+            <div className="mt-6">
               <FaqList items={payments.items} />
             </div>
-            <Link href="/faq" className="link-more mt-6 text-[1.0625rem]">
+            <Link href="/faq" className="link-more mt-4 text-base">
               All questions
               <ChevronRight className="size-4" aria-hidden />
             </Link>
