@@ -62,11 +62,19 @@ export function PricingPlans({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
           <span className="text-sm leading-5 text-fg2">per roast, one-time</span>
         </p>
         <List items={FULL} />
-        <p className="mt-auto pt-8 text-sm text-fg2">
-          {enabled
-            ? "Unlock it from the report of any roast you run. Full refund within 14 days."
-            : "Payments are not live yet. The free roast works today."}
-        </p>
+        {enabled ? (
+          <div className="mt-auto pt-8">
+            {/* To'lov roast'ga bog'langan: tugma avval roast'ga olib boradi, unlock hisobotda. */}
+            <Link href="/roast" className="btn-primary w-full sm:w-auto">
+              Get the full fix for $5
+            </Link>
+            <p className="mt-3 text-sm text-fg2">
+              Unlock it from the report of any roast you run. Full refund within 14 days.
+            </p>
+          </div>
+        ) : (
+          <p className="mt-auto pt-8 text-sm text-fg2">Payments are not live yet. The free roast works today.</p>
+        )}
       </article>
     </div>
   );
